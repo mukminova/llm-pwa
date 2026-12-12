@@ -24,8 +24,8 @@
     { "label": "pytest documentation", "url": "https://docs.pytest.org/en/stable/", "section": "Get Started", "note": "Как писать и запускать тесты." }
   ],
   "commands": {
-    "macos": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install -r requirements.txt",
-    "linux": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install -r requirements.txt"
+    "macos": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install numpy pytest",
+    "linux": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install numpy pytest"
   },
   "resourceLimits": "Все примеры модуля работают на CPU; для уроков достаточно CPython 3.9+ и NumPy. Лабораторная использует только стандартную библиотеку."
 }

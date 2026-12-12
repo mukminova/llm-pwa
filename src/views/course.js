@@ -9,7 +9,7 @@ function introCards() {
       kind: 'about',
       title: 'О курсе',
       subtitle: 'Зачем нужен путь от основ ML до эксплуатации LLM-системы',
-      href: '#/about',
+      href: '/about',
       status: '<span class="status new"><span>Доступно</span></span>',
     },
     {
@@ -60,10 +60,18 @@ function moduleCard(module, ctx) {
   const done = required.filter((item) => ctx.completedIds.has(item.id)).length;
   const total = required.length;
   const progress = moduleProgress(module, ctx.completedIds);
-  const firstNotDone = required.find((item) => !ctx.completedIds.has(item.id));
-  const state = firstNotDone ? 'in-progress' : 'done';
-  if (done === 0) {
-    return `<a class="card" href="#/modules/${module.id}">
+  const anyActive = required.some((item) => {
+    const state = itemState(
+      item,
+      ctx.completionByItem.get(item.id),
+      ctx.attemptsByItem.get(item.id) || [],
+      ctx.draftsByItem.get(item.id),
+    );
+    return state !== 'not-started';
+  });
+  const state = done === total ? 'done' : 'in-progress';
+  if (!anyActive) {
+    return `<a class="card" href="/modules/${module.id}">
       <div class="card-art">${moduleArt(module.number)}</div>
       <h3 class="card-title">${escapeHtml(module.title)}</h3>
       <p class="card-subtitle">${escapeHtml(module.subtitle)}</p>
@@ -74,7 +82,7 @@ function moduleCard(module, ctx) {
       </div>
     </a>`;
   }
-  return `<a class="card" href="#/modules/${module.id}">
+    return `<a class="card" href="/modules/${module.id}">
     <div class="card-art">${moduleArt(module.number)}</div>
     <h3 class="card-title">${escapeHtml(module.title)}</h3>
     <p class="card-subtitle">${escapeHtml(module.subtitle)}</p>
@@ -95,9 +103,9 @@ export function renderCourse(ctx) {
   if (!next) {
     action = `<button class="primary-btn" type="button" disabled>Опубликованное пройдено</button>`;
   } else if (total.done === 0) {
-    action = `<a class="primary-btn" href="#/modules/${next.moduleId}/items/${next.id}">Начать</a>`;
+    action = `<a class="primary-btn" href="/modules/${next.moduleId}/items/${next.id}">Начать</a>`;
   } else {
-    action = `<a class="primary-btn" href="#/modules/${next.moduleId}/items/${next.id}">Продолжить · ${escapeHtml(next.title)}</a>`;
+    action = `<a class="primary-btn" href="/modules/${next.moduleId}/items/${next.id}">Продолжить · ${escapeHtml(next.title)}</a>`;
   }
 
   return `

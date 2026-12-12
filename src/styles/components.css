@@ -453,7 +453,7 @@ a.card:hover {
   color: var(--accent);
   cursor: pointer;
   font-size: 13px;
-  min-height: 32px;
+  min-height: 44px;
   padding: 2px 8px;
   border-radius: 6px;
 }
@@ -750,5 +750,32 @@ textarea.field {
 
 .sources li {
   margin: 6px 0;
+}
+
+.module-extra {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 8px clamp(16px, 3.5%, 48px) 48px;
+}
+
+.module-section {
+  margin-top: 28px;
+}
+
+.module-section h2 {
+  font-size: 20px;
+}
+
+.cmd {
+  background: #FBFBFB;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  font-size: 14.5px;
+}
+
+.cmd code {
+  font-family: var(--mono);
 }
 

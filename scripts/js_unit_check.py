@@ -47,6 +47,7 @@ function makeCourse(n) {
 function comp(ids) { return new Set(ids); }
 check('0 из 100', function () { var p = courseProgress(makeCourse(20), comp([])); eq([p.done, p.percent], [0, 0]); });
 check('5 из 100 = 5 %', function () { var p = courseProgress(makeCourse(20), comp(['01-01','01-02','01-03','01-04','01-05'])); eq([p.done, p.percent], [5, 5]); });
+check('4 из 100 = 4 %', function () { var p = courseProgress(makeCourse(20), comp(['01-01','01-02','01-03','01-04'])); eq([p.done, p.percent], [4, 4]); });
 check('99 из 100 = 99 %', function () {
   var c = makeCourse(20); var all = []; c.modules.forEach(function (m) { m.items.forEach(function (i) { all.push(i.id); }); });
   var p = courseProgress(c, comp(all.filter(function (id) { return id !== '20-05'; })));

@@ -103,9 +103,9 @@ export function renderLesson(ctx, item, lesson, markdown) {
   const head = `
     <div class="item-head">
       <p class="breadcrumb">${breadcrumb([
-        { label: 'Курс', href: '#/course' },
-        { label: module.title, href: `#/modules/${module.id}` },
-        { label: item.title, href: `#/modules/${module.id}/items/${item.id}` },
+        { label: 'Курс', href: '/course' },
+        { label: module.title, href: `/modules/${module.id}` },
+        { label: item.title, href: `/modules/${module.id}/items/${item.id}` },
       ])}</p>
       <h1>${escapeHtml(item.title)}</h1>
       <p class="item-time">${item.minutes} минут</p>
@@ -119,11 +119,11 @@ export function renderLesson(ctx, item, lesson, markdown) {
 
   const actions = `
     <div class="lesson-actions">
-      <a class="btn" href="#/modules/${module.id}">Назад</a>
+      <a class="btn" href="/modules/${module.id}">Назад</a>
       <button class="btn primary" type="button" data-action="finish-lesson" data-item="${item.id}"${passed && !completed ? '' : ' disabled'}>
         ${completed ? 'Урок пройден' : 'Завершить урок'}
       </button>
-      ${nextItem ? `<a class="btn" href="#/modules/${module.id}/items/${nextItem.id}">Далее</a>` : ''}
+      ${nextItem ? `<a class="btn" href="/modules/${module.id}/items/${nextItem.id}">Далее</a>` : ''}
     </div>`;
 
   return `<div class="item-page">

@@ -11,8 +11,9 @@ import { renderAbout, renderPractice, renderProgress, renderSettings, renderNotF
 
 let ctx = null;
 let lastSave = 0;
-let currentRouteName = null;
+let currentPath = '/';
 const scrollMemory = new Map();
+let scrollSaveTimer = null;
 
 async function loadState() {
   const [course, completions, attempts, drafts] = await Promise.all([
@@ -21,8 +22,9 @@ async function loadState() {
     db.getAll('attempts'),
     db.getAll('drafts'),
   ]);
-  const completionByItem = new Map(completions.map((c) => [c.itemId, c]));
-  const completedIds = new Set(completions.map((c) => c.itemId));
+  const currentCompletions = completions.filter((c) => c.courseVersion === course.courseVersion);
+  const completionByItem = new Map(currentCompletions.map((c) => [c.itemId, c]));
+  const completedIds = new Set(currentCompletions.map((c) => c.itemId));
   const attemptsByItem = new Map();
   for (const attempt of attempts) {
     if (!attemptsByItem.has(attempt.itemId)) attemptsByItem.set(attempt.itemId, []);
@@ -42,8 +44,8 @@ async function loadState() {
   };
 }
 
-function parseRoute(hash) {
-  const clean = hash.replace(/^#/, '').split('?')[0];
+function parseRoute(pathname) {
+  const clean = pathname.split('?')[0];
   const parts = clean.split('/').filter(Boolean);
   if (parts.length === 0 || (parts.length === 1 && parts[0] === 'course')) return { name: 'course' };
   if (parts[0] === 'modules' && parts[2] === 'items' && parts[3]) return { name: 'item', moduleId: parts[1], itemId: parts[3] };
@@ -65,10 +67,10 @@ function navActive(name) {
 function renderNav(name) {
   const active = navActive(name);
   const items = [
-    ['course', 'Курс', '#/course'],
-    ['practice', 'Практика', '#/practice'],
-    ['progress', 'Прогресс', '#/progress'],
-    ['settings', 'Настройки', '#/settings'],
+    ['course', 'Курс', '/course'],
+    ['practice', 'Практика', '/practice'],
+    ['progress', 'Прогресс', '/progress'],
+    ['settings', 'Настройки', '/settings'],
   ];
   return `<header class="topnav"><nav class="wrap topnav-inner" aria-label="Основная навигация">
     ${items.map(([id, label, href]) =>
@@ -81,6 +83,7 @@ async function renderItem(route) {
   if (!item) return renderNotFound();
   const module = ctx.course.modules.find((m) => m.id === route.moduleId);
   if (!module || !module.published) return renderNotFound();
+  await markOpened(item);
   ctx.currentItem = item;
   const content = await loadContent(item);
   if (!content) return renderNotFound();
@@ -94,9 +97,19 @@ async function renderItem(route) {
   return renderNotFound();
 }
 
+async function markOpened(item) {
+  if (ctx.completedIds.has(item.id)) return;
+  const attempts = ctx.attemptsByItem.get(item.id) || [];
+  if (attempts.some((attempt) => attempt.kind === 'open')) return;
+  const attempt = { id: uid(), itemId: item.id, kind: 'open', submittedAt: Date.now() };
+  await db.saveAttempt(attempt);
+  if (!ctx.attemptsByItem.has(item.id)) ctx.attemptsByItem.set(item.id, []);
+  ctx.attemptsByItem.get(item.id).push(attempt);
+}
+
 async function render() {
-  const route = parseRoute(location.hash);
-  currentRouteName = route.name;
+  const route = parseRoute(location.pathname);
+  currentPath = location.pathname;
   const app = document.getElementById('app');
   let html;
   let title = 'LLM-инженер';
@@ -105,7 +118,7 @@ async function render() {
     title = 'Программа курса · LLM-инженер';
   } else if (route.name === 'module') {
     const module = ctx.course.modules.find((m) => m.id === route.moduleId);
-    html = renderModule(ctx, route.moduleId);
+    html = await renderModule(ctx, route.moduleId);
     title = module ? `${module.title} · LLM-инженер` : 'Модуль не найден';
   } else if (route.name === 'item') {
     html = await renderItem(route);
@@ -129,6 +142,14 @@ async function render() {
   }
   app.innerHTML = `${renderNav(route.name)}<main id="main">${html}</main>`;
   document.title = title;
+  if (route.name === 'course') {
+    window.scrollTo(0, scrollMemory.get('/course') ?? 0);
+  } else if (route.name === 'item') {
+    const saved = localStorage.getItem(`scroll:${route.moduleId}:${route.itemId}`);
+    window.scrollTo(0, saved !== null ? Number(saved) : 0);
+  } else {
+    window.scrollTo(0, 0);
+  }
 }
 
 async function refresh() {
@@ -306,7 +327,42 @@ async function importLabReport(input) {
   document.querySelectorAll('.tab-panel').forEach((el) => { el.hidden = el.dataset.panel !== 'solution'; });
 }
 
+async function navigate(path) {
+  if (scrollSaveTimer) {
+    clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = null;
+  }
+  const route = parseRoute(location.pathname);
+  if (route.name === 'course') {
+    scrollMemory.set('/course', window.scrollY);
+  } else if (route.name === 'item') {
+    localStorage.setItem(`scroll:${route.moduleId}:${route.itemId}`, String(window.scrollY));
+  }
+  history.pushState({}, '', path);
+  await render();
+}
+
 document.addEventListener('click', async (event) => {
+  const hashAnchor = event.target.closest('a[href^="#"]');
+  if (hashAnchor) {
+    const id = hashAnchor.getAttribute('href').slice(1);
+    const element = document.getElementById(id);
+    if (element) {
+      element.setAttribute('tabindex', '-1');
+      element.focus({ preventScroll: true });
+    }
+    return;
+  }
+
+  if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    const pathAnchor = event.target.closest('a[href^="/"]');
+    if (pathAnchor && !pathAnchor.target) {
+      event.preventDefault();
+      await navigate(pathAnchor.getAttribute('href'));
+      return;
+    }
+  }
+
   const target = event.target.closest('[data-action]');
   if (!target) return;
   const action = target.dataset.action;
@@ -314,23 +370,8 @@ document.addEventListener('click', async (event) => {
     await copyCode(target);
     return;
   }
-  if (action === 'submit-exercise') {
-    event.preventDefault();
-    await submitExercise(target);
-    return;
-  }
-  if (action === 'submit-review') {
-    event.preventDefault();
-    await submitReview(target, Number(target.dataset.q));
-    return;
-  }
   if (action === 'finish-lesson') {
     await finishLesson(target.dataset.item);
-    return;
-  }
-  if (action === 'submit-test') {
-    event.preventDefault();
-    await submitTest(target);
     return;
   }
   if (action === 'retry-test') {
@@ -352,6 +393,22 @@ document.addEventListener('click', async (event) => {
     const result = await labDispatch(ctx, action, target);
     if (result === 'rerender') await refresh();
     return;
+  }
+});
+
+document.addEventListener('submit', async (event) => {
+  const form = event.target.closest ? event.target.closest('form') : null;
+  if (!form || !form.dataset.action) return;
+  const action = form.dataset.action;
+  if (action === 'submit-exercise') {
+    event.preventDefault();
+    await submitExercise(form);
+  } else if (action === 'submit-review') {
+    event.preventDefault();
+    await submitReview(form, Number(form.dataset.q));
+  } else if (action === 'submit-test') {
+    event.preventDefault();
+    await submitTest(form);
   }
 });
 
@@ -379,13 +436,23 @@ document.addEventListener('change', async (event) => {
   }
 });
 
-window.addEventListener('hashchange', () => {
-  const next = parseRoute(location.hash).name;
-  if (currentRouteName) scrollMemory.set(currentRouteName, window.scrollY);
-  render().then(() => {
-    const targetY = next === 'course' ? (scrollMemory.get('course') ?? 0) : 0;
-    window.scrollTo(0, targetY);
-  }).catch((error) => {
+window.addEventListener('scroll', () => {
+  const route = parseRoute(location.pathname);
+  if (route.name === 'course') {
+    scrollMemory.set('/course', window.scrollY);
+    return;
+  }
+  if (route.name === 'item') {
+    if (scrollSaveTimer) return;
+    scrollSaveTimer = setTimeout(() => {
+      scrollSaveTimer = null;
+      localStorage.setItem(`scroll:${route.moduleId}:${route.itemId}`, String(window.scrollY));
+    }, 300);
+  }
+});
+
+window.addEventListener('popstate', () => {
+  render().catch((error) => {
     document.getElementById('app').innerHTML =
       `<div class="panel"><h1>Ошибка</h1><p>${escapeHtml(error.message)}</p></div>`;
   });
@@ -402,7 +469,7 @@ async function boot() {
     document.getElementById('app').innerHTML =
       `<div class="panel"><h1>Не удалось запустить приложение</h1>
       <p>${escapeHtml(error.message)}</p>
-      <p>Запускайте через локальный сервер: <code>python3 -m http.server 8000</code>, затем откройте http://localhost:8000.</p></div>`;
+      <p>Запускайте через локальный сервер: <code>python3 serve.py 8000</code>, затем откройте http://localhost:8000.</p></div>`;
   }
 }
 

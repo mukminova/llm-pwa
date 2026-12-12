@@ -70,9 +70,9 @@ export async function renderLab(ctx, item, lab) {
   const head = `
     <div class="item-head">
       <p class="breadcrumb">${breadcrumb([
-        { label: 'Курс', href: '#/course' },
-        { label: module.title, href: `#/modules/${module.id}` },
-        { label: item.title, href: `#/modules/${module.id}/items/${item.id}` },
+        { label: 'Курс', href: '/course' },
+        { label: module.title, href: `/modules/${module.id}` },
+        { label: item.title, href: `/modules/${module.id}/items/${item.id}` },
       ])}</p>
       <h1>${escapeHtml(item.title)}</h1>
       <p class="item-time">${item.minutes} минут</p>

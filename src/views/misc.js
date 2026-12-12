@@ -15,7 +15,7 @@ export function renderAbout() {
     <p>Сквозной проект — «Ассистент по документации» вымышленного сервиса обработки
     событий: версии API, XML-примеры, ADR, миграции, повторная доставка и инциденты.
     Приложение работает локально, без регистрации и платного API.</p>
-    <p><a href="#/course">Вернуться к каталогу</a></p>
+    <p><a href="/course">Вернуться к каталогу</a></p>
   </div>`;
 }
 
@@ -28,7 +28,7 @@ export function renderPractice(ctx) {
     const state = itemState(item, completion, attempts, draft);
     const label = item.kind === 'lesson' ? 'Урок' : item.kind === 'lab' ? 'Лабораторная' : 'Тест';
     return `<li>
-      <a href="#/modules/${module.id}/items/${item.id}">
+      <a href="/modules/${module.id}/items/${item.id}">
         <span>${statusIcon(state)}</span>
         <span>${escapeHtml(item.title)} <span class="muted">(${label})</span></span>
       </a>
@@ -86,7 +86,7 @@ export function renderNotFound() {
   return `<div class="panel">
     <h1>Страница не найдена</h1>
     <p>Такого адреса нет в приложении.</p>
-    <p><a href="#/course">Вернуться к каталогу</a></p>
+    <p><a href="/course">Вернуться к каталогу</a></p>
   </div>`;
 }
 

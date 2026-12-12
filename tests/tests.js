@@ -52,6 +52,13 @@ check('5 из 100 даёт 5 %', () => {
   eq(p.percent, 5);
 });
 
+check('4 из 100 даёт 4 %', () => {
+  const course = makeCourse(20);
+  const p = progress.courseProgress(course, completions(['01-01', '01-02', '01-03', '01-04']));
+  eq(p.done, 4);
+  eq(p.percent, 4);
+});
+
 check('99 из 100 даёт 99 %, курс не завершён', () => {
   const course = makeCourse(20);
   const all = course.modules.flatMap((m) => m.items.map((i) => i.id));
