@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "courseVersion": "1.0.0",
+  "title": "LLM-инженер",
+  "totalMinutes": 19200,
+  "modules": [
+    {
+      "id": "01",
+      "number": 1,
+      "weeks": [1, 2],
+      "title": "Python для JVM-разработчика",
+      "subtitle": "Типы и окружение · генераторы и JSONL · NumPy и pytest",
+      "minutes": 960,
+      "published": true,
+      "prerequisites": [],
+      "items": [
+        {"id": "01-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Типы и окружение", "contentPath": "lessons/lesson-01-01.json"},
+        {"id": "01-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Генераторы и JSONL", "contentPath": "lessons/lesson-01-02.json"},
+        {"id": "01-03", "kind": "lesson", "required": true, "minutes": 120, "title": "NumPy, формы массивов и pytest", "contentPath": "lessons/lesson-01-03.json"},
+        {"id": "01-04", "kind": "lab", "required": true, "minutes": 480, "title": "Повторная доставка документа", "contentPath": "lab/lab.json"},
+        {"id": "01-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 01", "contentPath": "test/test.json"}
+      ]
+    },
+    {
+      "id": "02",
+      "number": 2,
+      "weeks": [3, 4],
+      "title": "Линейная алгебра",
+      "subtitle": "Векторы и нормы · матрицы и broadcasting · косинус и проекции",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["01"],
+      "items": [
+        {"id": "02-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Векторы и нормы", "contentPath": null},
+        {"id": "02-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Матричное умножение и broadcasting", "contentPath": null},
+        {"id": "02-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Косинус и проекции", "contentPath": null},
+        {"id": "02-04", "kind": "lab", "required": true, "minutes": 480, "title": "Поиск top-k на векторах", "contentPath": null},
+        {"id": "02-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 02", "contentPath": null}
+      ]
+    },
+    {
+      "id": "03",
+      "number": 3,
+      "weeks": [5, 6],
+      "title": "Вероятности",
+      "subtitle": "Условная вероятность · энтропия и cross-entropy · softmax и perplexity",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["02"],
+      "items": [
+        {"id": "03-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Условная вероятность и оценки частот", "contentPath": null},
+        {"id": "03-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Логарифмы, энтропия и cross-entropy", "contentPath": null},
+        {"id": "03-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Softmax и perplexity", "contentPath": null},
+        {"id": "03-04", "kind": "lab", "required": true, "minutes": 480, "title": "Биграммная модель со сглаживанием", "contentPath": null},
+        {"id": "03-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 03", "contentPath": null}
+      ]
+    },
+    {
+      "id": "04",
+      "number": 4,
+      "weeks": [7, 8],
+      "title": "Оптимизация",
+      "subtitle": "Производная и градиент · цепное правило · SGD и регуляризация",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["03"],
+      "items": [
+        {"id": "04-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Производная и градиент", "contentPath": null},
+        {"id": "04-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Цепное правило", "contentPath": null},
+        {"id": "04-03", "kind": "lesson", "required": true, "minutes": 120, "title": "SGD, learning rate и регуляризация", "contentPath": null},
+        {"id": "04-04", "kind": "lab", "required": true, "minutes": 480, "title": "Логистическая регрессия на NumPy", "contentPath": null},
+        {"id": "04-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 04", "contentPath": null}
+      ]
+    },
+    {
+      "id": "05",
+      "number": 5,
+      "weeks": [9, 10],
+      "title": "Классический ML и NLP",
+      "subtitle": "Разметка и утечки · TF-IDF и классификация · метрики и дисбаланс",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["04"],
+      "items": [
+        {"id": "05-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Разметка и утечки", "contentPath": null},
+        {"id": "05-02", "kind": "lesson", "required": true, "minutes": 120, "title": "TF-IDF и классификация", "contentPath": null},
+        {"id": "05-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Precision, recall, F1 и дисбаланс", "contentPath": null},
+        {"id": "05-04", "kind": "lab", "required": true, "minutes": 480, "title": "Классификация запросов по типу", "contentPath": null},
+        {"id": "05-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 05", "contentPath": null}
+      ]
+    },
+    {
+      "id": "06",
+      "number": 6,
+      "weeks": [11, 12],
+      "title": "PyTorch",
+      "subtitle": "Тензоры и autograd · MLP и функции потерь · DataLoader и checkpoint",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["05"],
+      "items": [
+        {"id": "06-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Тензоры и autograd", "contentPath": null},
+        {"id": "06-02", "kind": "lesson", "required": true, "minutes": 120, "title": "MLP и функции потерь", "contentPath": null},
+        {"id": "06-03", "kind": "lesson", "required": true, "minutes": 120, "title": "DataLoader, train/eval и checkpoint", "contentPath": null},
+        {"id": "06-04", "kind": "lab", "required": true, "minutes": 480, "title": "Переобучение маленькой сети", "contentPath": null},
+        {"id": "06-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 06", "contentPath": null}
+      ]
+    },
+    {
+      "id": "07",
+      "number": 7,
+      "weeks": [13, 14],
+      "title": "Токенизация",
+      "subtitle": "Unicode и байты · BPE и словарь · embedding и батчи",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["06"],
+      "items": [
+        {"id": "07-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Unicode и байты", "contentPath": null},
+        {"id": "07-02", "kind": "lesson", "required": true, "minutes": 120, "title": "BPE и словарь", "contentPath": null},
+        {"id": "07-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Embedding lookup, padding и батчи", "contentPath": null},
+        {"id": "07-04", "kind": "lab", "required": true, "minutes": 480, "title": "Байтовый BPE", "contentPath": null},
+        {"id": "07-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 07", "contentPath": null}
+      ]
+    },
+    {
+      "id": "08",
+      "number": 8,
+      "weeks": [15, 16],
+      "title": "Attention",
+      "subtitle": "Q, K, V и масштабирование · маски · головы и позиции",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["07"],
+      "items": [
+        {"id": "08-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Q, K, V и масштабирование", "contentPath": null},
+        {"id": "08-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Causal mask и padding mask", "contentPath": null},
+        {"id": "08-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Несколько голов и позиционная информация", "contentPath": null},
+        {"id": "08-04", "kind": "lab", "required": true, "minutes": 480, "title": "Вычисление attention на бумаге и в PyTorch", "contentPath": null},
+        {"id": "08-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 08", "contentPath": null}
+      ]
+    },
+    {
+      "id": "09",
+      "number": 9,
+      "weeks": [17, 18],
+      "title": "Transformer с нуля",
+      "subtitle": "Residual и FFN · decoder-only · pretraining и валидация",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["08"],
+      "items": [
+        {"id": "09-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Residual, нормализация и FFN", "contentPath": null},
+        {"id": "09-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Decoder-only и сдвиг целей", "contentPath": null},
+        {"id": "09-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Pretraining и валидация", "contentPath": null},
+        {"id": "09-04", "kind": "lab", "required": true, "minutes": 480, "title": "Мини-GPT из двух блоков", "contentPath": null},
+        {"id": "09-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 09", "contentPath": null}
+      ]
+    },
+    {
+      "id": "10",
+      "number": 10,
+      "weeks": [19, 20],
+      "title": "Генерация",
+      "subtitle": "Greedy и sampling · temperature и top-k/top-p · KV-кеш",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["09"],
+      "items": [
+        {"id": "10-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Greedy и sampling", "contentPath": null},
+        {"id": "10-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Temperature, top-k и top-p", "contentPath": null},
+        {"id": "10-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Prefill, decode и KV-кеш", "contentPath": null},
+        {"id": "10-04", "kind": "lab", "required": true, "minutes": 480, "title": "Два декодера и KV-кеш", "contentPath": null},
+        {"id": "10-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 10", "contentPath": null}
+      ]
+    },
+    {
+      "id": "11",
+      "number": 11,
+      "weeks": [21, 22],
+      "title": "Готовые модели",
+      "subtitle": "Веса, лицензия и память · Transformers и chat template · few-shot",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["10"],
+      "items": [
+        {"id": "11-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Выбор весов, лицензия и память", "contentPath": null},
+        {"id": "11-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Transformers и chat template", "contentPath": null},
+        {"id": "11-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Few-shot, бюджет контекста и JSON Schema", "contentPath": null},
+        {"id": "11-04", "kind": "lab", "required": true, "minutes": 480, "title": "Извлечение типа события и версии API", "contentPath": null},
+        {"id": "11-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 11", "contentPath": null}
+      ]
+    },
+    {
+      "id": "12",
+      "number": 12,
+      "weeks": [23, 24],
+      "title": "Оценка LLM",
+      "subtitle": "Эталон и рубрики · авто и ручные оценки · парные сравнения",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["11"],
+      "items": [
+        {"id": "12-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Эталонный набор и рубрики", "contentPath": null},
+        {"id": "12-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Автоматические и ручные оценки", "contentPath": null},
+        {"id": "12-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Парные сравнения, bootstrap и регрессии", "contentPath": null},
+        {"id": "12-04", "kind": "lab", "required": true, "minutes": 480, "title": "Набор из 60 синтетических вопросов", "contentPath": null},
+        {"id": "12-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 12", "contentPath": null}
+      ]
+    },
+    {
+      "id": "13",
+      "number": 13,
+      "weeks": [25, 26],
+      "title": "Поиск",
+      "subtitle": "Лексический поиск · dense embeddings · PostgreSQL и HNSW",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["12"],
+      "items": [
+        {"id": "13-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Лексический поиск", "contentPath": null},
+        {"id": "13-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Dense embeddings и метрики близости", "contentPath": null},
+        {"id": "13-03", "kind": "lesson", "required": true, "minutes": 120, "title": "PostgreSQL, pgvector, HNSW", "contentPath": null},
+        {"id": "13-04", "kind": "lab", "required": true, "minutes": 480, "title": "Сравнение точного и приближённого поиска", "contentPath": null},
+        {"id": "13-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 13", "contentPath": null}
+      ]
+    },
+    {
+      "id": "14",
+      "number": 14,
+      "weeks": [27, 28],
+      "title": "RAG",
+      "subtitle": "Парсинг и деление · гибридный поиск и RRF · контекст и цитаты",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["13"],
+      "items": [
+        {"id": "14-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Парсинг и деление по структуре", "contentPath": null},
+        {"id": "14-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Гибридный поиск, RRF и reranking", "contentPath": null},
+        {"id": "14-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Контекст, цитаты и отказ", "contentPath": null},
+        {"id": "14-04", "kind": "lab", "required": true, "minutes": 480, "title": "Сравнение стратегий разбиения", "contentPath": null},
+        {"id": "14-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 14", "contentPath": null}
+      ]
+    },
+    {
+      "id": "15",
+      "number": 15,
+      "weeks": [29, 30],
+      "title": "Инструменты и агенты",
+      "subtitle": "Контракт вызова · конечный автомат · MCP и разрешения",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["14"],
+      "items": [
+        {"id": "15-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Контракт вызова", "contentPath": null},
+        {"id": "15-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Конечный автомат и ограниченный цикл", "contentPath": null},
+        {"id": "15-03", "kind": "lesson", "required": true, "minutes": 120, "title": "MCP, таймауты и разрешения", "contentPath": null},
+        {"id": "15-04", "kind": "lab", "required": true, "minutes": 480, "title": "Доступ к двум локальным функциям", "contentPath": null},
+        {"id": "15-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 15", "contentPath": null}
+      ]
+    },
+    {
+      "id": "16",
+      "number": 16,
+      "weeks": [31, 32],
+      "title": "Дообучение",
+      "subtitle": "Промпт, RAG или SFT · LoRA и маскирование loss · DPO",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["15"],
+      "items": [
+        {"id": "16-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Выбор между промптом, RAG и SFT", "contentPath": null},
+        {"id": "16-02", "kind": "lesson", "required": true, "minutes": 120, "title": "LoRA, QLoRA и маскирование loss", "contentPath": null},
+        {"id": "16-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Предпочтения, смысл DPO и риски деградации", "contentPath": null},
+        {"id": "16-04", "kind": "lab", "required": true, "minutes": 480, "title": "LoRA на крошечной модели", "contentPath": null},
+        {"id": "16-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 16", "contentPath": null}
+      ]
+    },
+    {
+      "id": "17",
+      "number": 17,
+      "weeks": [33, 34],
+      "title": "Инференс",
+      "subtitle": "Память весов и KV · квантизация · batching и backpressure",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["16"],
+      "items": [
+        {"id": "17-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Оценка памяти весов и KV", "contentPath": null},
+        {"id": "17-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Квантизация и точность", "contentPath": null},
+        {"id": "17-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Batching, очереди и backpressure", "contentPath": null},
+        {"id": "17-04", "kind": "lab", "required": true, "minutes": 480, "title": "Сравнение размеров батча", "contentPath": null},
+        {"id": "17-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 17", "contentPath": null}
+      ]
+    },
+    {
+      "id": "18",
+      "number": 18,
+      "weeks": [35, 36],
+      "title": "JVM-интеграция",
+      "subtitle": "Python inference API · Spring Boot и Kotlin · Kafka и миграции",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["17"],
+      "items": [
+        {"id": "18-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Python inference API", "contentPath": null},
+        {"id": "18-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Spring Boot, Kotlin и потоковая выдача", "contentPath": null},
+        {"id": "18-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Kafka, повторная индексация и миграции", "contentPath": null},
+        {"id": "18-04", "kind": "lab", "required": true, "minutes": 480, "title": "Compose со сквозным запросом", "contentPath": null},
+        {"id": "18-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 18", "contentPath": null}
+      ]
+    },
+    {
+      "id": "19",
+      "number": 19,
+      "weeks": [37, 38],
+      "title": "Эксплуатация",
+      "subtitle": "Источники и недоверенный контекст · трассировка и стоимость · SLO",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["18"],
+      "items": [
+        {"id": "19-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Доступ к источникам и недоверенный контекст", "contentPath": null},
+        {"id": "19-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Трассировка и стоимость", "contentPath": null},
+        {"id": "19-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Gatling, SLO и откат", "contentPath": null},
+        {"id": "19-04", "kind": "lab", "required": true, "minutes": 480, "title": "Нагрузочный тест", "contentPath": null},
+        {"id": "19-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 19", "contentPath": null}
+      ]
+    },
+    {
+      "id": "20",
+      "number": 20,
+      "weeks": [39, 40],
+      "title": "Защита проекта",
+      "subtitle": "Воспроизводимая сборка · финальное сравнение · демонстрация",
+      "minutes": 960,
+      "published": false,
+      "prerequisites": ["19"],
+      "items": [
+        {"id": "20-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Воспроизводимая сборка", "contentPath": null},
+        {"id": "20-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Финальное сравнение", "contentPath": null},
+        {"id": "20-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Демонстрация и архитектурное ревью", "contentPath": null},
+        {"id": "20-04", "kind": "lab", "required": true, "minutes": 480, "title": "Финальная оценка замороженной версии", "contentPath": null},
+        {"id": "20-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 20", "contentPath": null}
+      ]
+    }
+  ]
+}
+

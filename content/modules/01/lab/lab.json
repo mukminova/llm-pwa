@@ -1,0 +1,29 @@
+{
+  "id": "01-04",
+  "kind": "lab",
+  "title": "Повторная доставка документа",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "sample.jsonl", "path": "sample.jsonl", "kind": "data" },
+    { "name": "ingest.py", "path": "starter/ingest.py", "kind": "code" },
+    { "name": "test_ingest.py", "path": "starter/test_ingest.py", "kind": "code" }
+  ],
+  "referencePath": "reference/ingest.py",
+  "reportPrompt": "Опишите, как вы обработали невалидные строки, какой ключ выбрали для дедупликации и почему вторая версия документа должна остаться отдельной записью.",
+  "expectedMarkers": [
+    "принято:2",
+    "дубликатов:1",
+    "конфликтов:1",
+    "ошибок:2"
+  ],
+  "rubric": [
+    "CLI запускается командой python -m ingest sample.jsonl",
+    "Импорт даёт 2 принятых, 1 дубликат, 1 конфликт, 2 ошибки",
+    "Невалидная строка не останавливает импорт",
+    "Вторая версия документа сохраняется отдельной записью",
+    "Заполнен отчёт и указаны команды запуска"
+  ]
+}
+

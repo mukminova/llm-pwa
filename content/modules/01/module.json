@@ -1,0 +1,32 @@
+{
+  "id": "01",
+  "title": "Python для JVM-разработчика",
+  "subtitle": "Типы и окружение · генераторы и JSONL · NumPy и pytest",
+  "published": true,
+  "weeks": [1, 2],
+  "minutes": 960,
+  "glossary": [
+    { "term": "динамическая типизация", "definition": "Тип значения определяется в момент исполнения, а не объявляется заранее, как в Kotlin или Java." },
+    { "term": "объектная модель Python", "definition": "Всё — объект: числа, функции, классы и модули. Переменная — это имя, ссылающееся на объект." },
+    { "term": "неизменяемый объект (immutable)", "definition": "Объект, значение которого нельзя изменить после создания: int, float, str, tuple, frozenset." },
+    { "term": "генератор (generator)", "definition": "Итератор, который вычисляет значения лениво, по одному, через оператор yield, не держа всю последовательность в памяти." },
+    { "term": "JSONL", "definition": "Формат, где каждая строка — самостоятельный JSON-объект; удобен для потоковой обработки и корпусов." },
+    { "term": "контекстный менеджер (context manager)", "definition": "Конструкция with, гарантирующая освобождение ресурса, например закрытие файла, независимо от ошибок." },
+    { "term": "NumPy ndarray", "definition": "Многомерный однородный массив фиксированного типа с векторными операциями." },
+    { "term": "форма массива (shape)", "definition": "Кортеж размеров по осям, например (3, 4) — три строки и четыре столбца." },
+    { "term": "broadcasting", "definition": "Правило NumPy, позволяющее складывать массивы разных форм, дополняя оси размером 1 до общей формы." },
+    { "term": "pytest", "definition": "Фреймворк тестирования Python: функции test_*, фикстуры, параметризация и понятные отчёты об ошибках." }
+  ],
+  "sources": [
+    { "label": "The Python Tutorial", "url": "https://docs.python.org/3/tutorial/", "section": "An Informal Introduction to Python; Data Structures; Classes", "note": "Официальное введение в типы, структуры данных и классы." },
+    { "label": "Python Glossary", "url": "https://docs.python.org/3/glossary.html", "section": "iterable, iterator, generator, immutable", "note": "Точные определения терминов." },
+    { "label": "NumPy Quickstart", "url": "https://numpy.org/doc/stable/user/quickstart.html", "section": "The Basics; Broadcasting", "note": "Формы, dtype, оси и broadcasting." },
+    { "label": "pytest documentation", "url": "https://docs.pytest.org/en/stable/", "section": "Get Started", "note": "Как писать и запускать тесты." }
+  ],
+  "commands": {
+    "macos": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install -r requirements.txt",
+    "linux": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install -r requirements.txt"
+  },
+  "resourceLimits": "Все примеры модуля работают на CPU; для уроков достаточно CPython 3.9+ и NumPy. Лабораторная использует только стандартную библиотеку."
+}
+
