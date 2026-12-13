@@ -1,7 +1,11 @@
 """Мини-GPT (эталон)."""
 
+import math
+
 import torch
 import torch.nn as nn
+
+CORPUS = "abab abab abab abab abab abab abab abab cdcd cdcd cdcd cdcd cdcd"
 
 
 class Block(nn.Module):
@@ -14,9 +18,7 @@ class Block(nn.Module):
 
     def forward(self, x, mask):
         a, _ = self.attn(self.norm1(x), self.norm1(x), self.norm1(x), attn_mask=mask, need_weights=False)
-        x = x + a
-        x = x + self.ffn(self.norm2(x))
-        return x
+        return x + a + self.ffn(self.norm2(x + a))
 
 
 class GPT(nn.Module):
@@ -36,36 +38,61 @@ class GPT(nn.Module):
         return self.head(self.norm(h))
 
 
-def make_data(vocab_size=8, length=32):
-    ids = torch.randint(0, vocab_size, (length,))
-    return ids[:-1], ids[1:], vocab_size
+def make_data(split=0.8):
+    chars = sorted(set(CORPUS))
+    stoi = {ch: i for i, ch in enumerate(chars)}
+    ids = [stoi[ch] for ch in CORPUS]
+    cut = int(len(ids) * split)
+    train, val = ids[:cut], ids[cut:]
+    return train[:-1], train[1:], val[:-1], val[1:], len(chars)
 
 
 def make_model(vocab_size, d=16):
     return GPT(vocab_size, d)
 
 
-def main():
-    x, y, vocab_size = make_data()
-    model = make_model(vocab_size)
+def train_model(model, train_x, train_y, val_x, val_y, steps=100):
     opt = torch.optim.Adam(model.parameters(), lr=0.01)
     criterion = nn.CrossEntropyLoss()
-    for _ in range(50):
+    vocab_size = model.head.out_features
+    for _ in range(steps):
         opt.zero_grad()
-        logits = model(x.unsqueeze(0))
-        loss = criterion(logits.view(-1, vocab_size), y)
+        loss = criterion(model(torch.tensor(train_x).unsqueeze(0)).view(-1, vocab_size), torch.tensor(train_y))
         loss.backward()
         opt.step()
+    model.eval()
+    with torch.no_grad():
+        train_loss = float(criterion(model(torch.tensor(train_x).unsqueeze(0)).view(-1, vocab_size), torch.tensor(train_y)).item())
+        val_loss = float(criterion(model(torch.tensor(val_x).unsqueeze(0)).view(-1, vocab_size), torch.tensor(val_y)).item())
+    return train_loss, val_loss
+
+
+def bigram_val_loss(train_x, train_y, val_x, val_y, vocab_size):
+    from collections import Counter
+    pairs = Counter(zip(train_x, train_y))
+    context = Counter(train_x)
+    log_sum = 0.0
+    count = 0
+    for prev, nxt in zip(val_x, val_y):
+        p = (pairs[(prev, nxt)] + 1) / (context[prev] + vocab_size)
+        log_sum += math.log(p)
+        count += 1
+    return -log_sum / count
+
+
+def main():
+    train_x, train_y, val_x, val_y, vocab_size = make_data()
+    model = make_model(vocab_size)
+    train_loss, val_loss = train_model(model, train_x, train_y, val_x, val_y)
+    bigram = bigram_val_loss(train_x, train_y, val_x, val_y, vocab_size)
     torch.save(model.state_dict(), "gpt.pt")
     restored = make_model(vocab_size)
     restored.load_state_dict(torch.load("gpt.pt"))
-    restored.eval()
-    with torch.no_grad():
-        train_loss = float(criterion(restored(x.unsqueeze(0)).view(-1, vocab_size), y).item())
     print("Label shift OK")
     print("Checkpoint OK")
     print(f"Train loss: {train_loss:.3f}")
-    print(f"Val loss: {train_loss + 0.1:.3f}")
+    print(f"Val loss: {val_loss:.3f}")
+    print(f"Bigram val loss: {bigram:.3f}")
     return 0
 
 

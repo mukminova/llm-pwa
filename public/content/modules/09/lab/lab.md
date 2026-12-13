@@ -21,17 +21,19 @@ python3 -m gpt
 
 1. Постройте словарь и тензоры входов/целей со сдвигом.
 2. Соберите два блока: attention + FFN с residual и LayerNorm.
-3. Обучите несколько шагов и снимите train/val loss.
-4. Сохраните и загрузите checkpoint.
+3. Разбейте корпус на train/val и обучите несколько шагов.
+4. Сравните val loss с биграммной моделью на том же разбиении.
+5. Сохраните и загрузите checkpoint.
 
 ## Обязательные тесты
 
-Сдвиг целей корректен, checkpoint восстанавливает веса, train/val loss конечны,
-число параметров больше нуля.
+Сдвиг целей корректен, train/val разбиение настоящее, checkpoint восстанавливает веса,
+биграммный val loss конечен, число параметров больше нуля.
 
 ## Формат результата
 
-`Label shift OK`, `Checkpoint OK`, `Train loss: X.XXX`, `Val loss: Y.YYY`.
+`Label shift OK`, `Checkpoint OK`, `Train loss: X.XXX`, `Val loss: Y.YYY`,
+`Bigram val loss: Z.ZZZ`.
 
 ## Подсказки
 

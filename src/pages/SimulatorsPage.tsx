@@ -10,9 +10,9 @@ function softmax(values: number[]): number[] {
 function attention(Q: number[][], K: number[][], V: number[][], causal: boolean) {
   const d = K[0].length;
   const scale = Math.sqrt(d);
-  const scores = Q.map((q) => K.map((k, j) => {
-    const score = q.reduce((sum, qi, i) => sum + qi * k[i], 0) / scale;
-    return causal && j > Q.indexOf(q) ? Number.NEGATIVE_INFINITY : score;
+  const scores = Q.map((q, qi) => K.map((k, j) => {
+    const score = q.reduce((sum, qiValue, i) => sum + qiValue * k[i], 0) / scale;
+    return causal && j > qi ? Number.NEGATIVE_INFINITY : score;
   }));
   const weights = scores.map((row) => {
     const exp = row.map((value) => Math.exp(value));
@@ -26,14 +26,20 @@ function attention(Q: number[][], K: number[][], V: number[][], causal: boolean)
 export default function SimulatorsPage() {
   const [logits, setLogits] = useState('1, 2, 3');
   const [causal, setCausal] = useState(true);
-  const [third, setThird] = useState(1);
+  const [q3, setQ3] = useState(1);
+  const [k3, setK3] = useState(1);
+  const [v3, setV3] = useState(8);
+  const [prediction, setPrediction] = useState('');
+  const [showAnswer, setShowAnswer] = useState(false);
 
   const parsed = logits.split(',').map((value) => Number(value.trim())).filter((value) => Number.isFinite(value));
   const probs = parsed.length ? softmax(parsed) : [];
-  const Q = [[1], [2], [third]];
-  const K = [[1], [2], [1]];
-  const V = [[2], [4], [8]];
+
+  const Q = [[1], [2], [q3]];
+  const K = [[1], [2], [k3]];
+  const V = [[2], [4], [v3]];
   const attn = attention(Q, K, V, causal);
+  const secondRow = attn.output[1]?.[0];
 
   return (
     <div className="panel">
@@ -59,16 +65,28 @@ export default function SimulatorsPage() {
       </section>
 
       <section className="module-section">
-        <h2>Attention</h2>
-        <p>Q = K = [[1],[2],[{third}]], V = [[2],[4],[8]]. Меняйте третий токен и маску.</p>
+        <h2>Attention: вычислите вторую строку</h2>
+        <p>Q = [[1],[2],[q₃]], K = [[1],[2],[k₃]], V = [[2],[4],[v₃]], d = 1.</p>
         <label className="check-option" style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <input type="checkbox" checked={causal} onChange={(event) => setCausal(event.target.checked)} />
           Causal-маска
         </label>
-        <label className="field-label">Третий токен</label>
-        <input className="field" type="number" value={third} onChange={(event) => setThird(Number(event.target.value))} />
-        <p className="muted">Вторая строка выходов: {attn.output[1]?.[0].toFixed(4)}</p>
-        <p className="muted">Вес будущей позиции: {attn.weights[1]?.[2].toFixed(4)}</p>
+        <div className="data-actions">
+          <label className="field-label">q₃<input className="field" type="number" value={q3} onChange={(event) => { setQ3(Number(event.target.value)); setShowAnswer(false); }} /></label>
+          <label className="field-label">k₃<input className="field" type="number" value={k3} onChange={(event) => { setK3(Number(event.target.value)); setShowAnswer(false); }} /></label>
+          <label className="field-label">v₃<input className="field" type="number" value={v3} onChange={(event) => { setV3(Number(event.target.value)); setShowAnswer(false); }} /></label>
+        </div>
+        <label className="field-label">Ваш прогноз второй строки</label>
+        <input className="field" value={prediction} onChange={(event) => setPrediction(event.target.value)} placeholder="например, 3.7616" />
+        <button className="btn primary" type="button" onClick={() => setShowAnswer(true)}>Показать ответ</button>
+        {showAnswer && (
+          <div className="walkthrough">
+            <p>Вторая строка скоров: [{attn.scores[1].map((value) => (value === Number.NEGATIVE_INFINITY ? '−∞' : value.toFixed(2))).join(', ')}]</p>
+            <p>Веса: [{attn.weights[1].map((value) => value.toFixed(4)).join(', ')}]</p>
+            <p>Выход второй строки: {secondRow.toFixed(4)}. Ваш прогноз: {prediction || '—'}.</p>
+            <p>Разбор: causal-маска обнуляет вес будущей позиции, поэтому v₃ не влияет на второй выход. Softmax берётся по строке (по ключам).</p>
+          </div>
+        )}
       </section>
     </div>
   );

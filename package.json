@@ -10,7 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
-    "check:content": "python3 scripts/validate_content.py && for f in public/content/modules/*/lab/reference/test_*.py; do python3 \"$f\"; done"
+    "check:content": "python3 scripts/validate_content.py && for f in public/content/modules/*/lab/reference/test_*.py; do out=$(python3 \"$f\" 2>&1); echo \"$out\"; printf '%s' \"$out\" | grep -q SKIP && exit 1; done"
   },
   "dependencies": {
     "dexie": "^4.0.11",

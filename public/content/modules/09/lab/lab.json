@@ -11,11 +11,11 @@
   ],
   "referencePath": "reference/gpt.py",
   "reportPrompt": "Опишите, как вы реализовали causal-маску и сдвиг целей, и почему val loss считается честно.",
-  "expectedMarkers": ["labelshiftok", "checkpointok", "trainloss:", "valloss:"],
+  "expectedMarkers": ["labelshiftok", "checkpointok", "trainloss:", "valloss:", "bigramvalloss:"],
   "rubric": [
     "CLI запускается командой python -m gpt",
     "Вывод содержит Label shift OK и Checkpoint OK",
-    "Train loss и Val loss конечны",
+    "Train loss, Val loss и биграммный val loss конечны на настоящем разбиении",
     "Модель имеет causal-маску и два блока",
     "Заполнен отчёт"
   ]
