@@ -1,0 +1,22 @@
+{
+  "id": "11",
+  "title": "Готовые модели",
+  "subtitle": "Веса, лицензия и память · Transformers и chat template · few-shot, контекст и JSON Schema",
+  "published": true,
+  "weeks": [21, 22],
+  "minutes": 960,
+  "glossary": [
+    { "term": "веса модели", "definition": "Параметры сети; размер ~= число параметров × байт на параметр." },
+    { "term": "лицензия", "definition": "Условия использования весов и данных; проверяйте перед продакшеном." },
+    { "term": "chat template", "definition": "Шаблон, превращающий сообщения в последовательность токенов." },
+    { "term": "few-shot", "definition": "Несколько примеров в промпте без дообучения." },
+    { "term": "JSON Schema", "definition": "Описание структуры JSON для валидации выхода модели." }
+  ],
+  "sources": [
+    { "label": "Hugging Face LLM Course", "url": "https://huggingface.co/learn/llm-course/chapter2/2", "section": "Using LLMs", "note": "Выбор модели и лицензии." },
+    { "label": "JSON Schema", "url": "https://json-schema.org/", "section": "Getting Started", "note": "Описание и валидация JSON." }
+  ],
+  "commands": { "macos": "python3 -m venv .venv && source .venv/bin/activate", "linux": "python3 -m venv .venv && source .venv/bin/activate" },
+  "resourceLimits": "Лабораторная работает на чистом Python с синтетическими выходами модели; GPU не требуется."
+}
+

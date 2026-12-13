@@ -1,0 +1,20 @@
+{
+  "id": "11-02",
+  "kind": "lesson",
+  "title": "Transformers и chat template",
+  "minutes": 120,
+  "markdownPath": "lesson-11-02.md",
+  "result": "Вы объясняете, что делает chat template и почему его нельзя путать с токенизатором.",
+  "exercise": {
+    "prompt": "Chat template превращает…",
+    "options": ["сообщения в последовательность токенов", "токены в текст", "JSON в YAML", "веса в байты"],
+    "correctIndex": 0,
+    "hint": "Он добавляет служебные токены ролей.",
+    "walkthrough": "Chat template форматирует роли system/user/assistant и вызывает токенизатор, чтобы получить ids."
+  },
+  "questions": [
+    { "prompt": "Если взять чужой chat template, вывод может…", "options": ["сломаться из-за других спецтокенов", "ускориться", "стать точнее всегда", "не измениться"], "correctIndex": 0 },
+    { "prompt": "apply_chat_template возвращает…", "options": ["ids или строку", "веса", "график", "словарь"], "correctIndex": 0 }
+  ]
+}
+

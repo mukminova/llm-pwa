@@ -1,0 +1,24 @@
+{
+  "id": "11-04",
+  "kind": "lab",
+  "title": "Извлечение типа события и версии API",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "outputs.jsonl", "path": "outputs.jsonl", "kind": "data" },
+    { "name": "extract.py", "path": "starter/extract.py", "kind": "code" },
+    { "name": "test_extract.py", "path": "starter/test_extract.py", "kind": "code" }
+  ],
+  "referencePath": "reference/extract.py",
+  "reportPrompt": "Опишите, как вы обрабатываете отсутствующее поле и как валидируете JSON.",
+  "expectedMarkers": ["validjson:20/20", "typeaccuracy:1.00", "versionaccuracy:1.00", "missinghandled:true"],
+  "rubric": [
+    "CLI запускается командой python -m extract outputs.jsonl",
+    "Valid JSON: 20/20",
+    "Точность типа и версии равна 1.00",
+    "Отсутствующая версия обрабатывается как null",
+    "Заполнен отчёт"
+  ]
+}
+

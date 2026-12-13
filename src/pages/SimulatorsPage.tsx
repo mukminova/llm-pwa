@@ -31,6 +31,9 @@ export default function SimulatorsPage() {
   const [v3, setV3] = useState(8);
   const [prediction, setPrediction] = useState('');
   const [showAnswer, setShowAnswer] = useState(false);
+  const [tp, setTp] = useState(6);
+  const [fp, setFp] = useState(4);
+  const [fn, setFn] = useState(6);
 
   const parsed = logits.split(',').map((value) => Number(value.trim())).filter((value) => Number.isFinite(value));
   const probs = parsed.length ? softmax(parsed) : [];
@@ -40,6 +43,9 @@ export default function SimulatorsPage() {
   const V = [[2], [4], [v3]];
   const attn = attention(Q, K, V, causal);
   const secondRow = attn.output[1]?.[0];
+  const precision = tp / (tp + fp);
+  const recall = tp / (tp + fn);
+  const f1 = 2 * precision * recall / (precision + recall);
 
   return (
     <div className="panel">
@@ -87,6 +93,16 @@ export default function SimulatorsPage() {
             <p>Разбор: causal-маска обнуляет вес будущей позиции, поэтому v₃ не влияет на второй выход. Softmax берётся по строке (по ключам).</p>
           </div>
         )}
+      </section>
+
+      <section className="module-section">
+        <h2>Тренажёр метрик</h2>
+        <div className="data-actions">
+          <label className="field-label">TP<input className="field" type="number" value={tp} onChange={(event) => setTp(Number(event.target.value))} /></label>
+          <label className="field-label">FP<input className="field" type="number" value={fp} onChange={(event) => setFp(Number(event.target.value))} /></label>
+          <label className="field-label">FN<input className="field" type="number" value={fn} onChange={(event) => setFn(Number(event.target.value))} /></label>
+        </div>
+        <p>Precision: {precision.toFixed(3)} · Recall: {recall.toFixed(3)} · F1: {f1.toFixed(3)}</p>
       </section>
     </div>
   );

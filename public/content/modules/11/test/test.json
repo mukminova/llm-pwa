@@ -1,0 +1,70 @@
+{
+  "id": "11-05",
+  "kind": "test",
+  "title": "Итоговый тест модуля 11",
+  "minutes": 120,
+  "passThreshold": 0.8,
+  "questions": [
+    {
+      "prompt": "Модель 7B в float16 весит примерно…",
+      "options": [
+        { "text": "14 ГБ", "explanation": "7·10⁹ × 2 байта ≈ 14 ГБ." },
+        { "text": "7 ГБ", "explanation": "Это при int8." },
+        { "text": "28 ГБ", "explanation": "Это float32." },
+        { "text": "3.5 ГБ", "explanation": "Это int4." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "float32 занимает на параметр…",
+      "options": [
+        { "text": "4 байта", "explanation": "Стандартный float32." },
+        { "text": "2 байта", "explanation": "Это fp16." },
+        { "text": "1 байт", "explanation": "Это int8." },
+        { "text": "8 байт", "explanation": "Это float64." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "Лицензию весов проверяют…",
+      "options": [
+        { "text": "до использования в продукте", "explanation": "Иначе юридические риски." },
+        { "text": "после релиза", "explanation": "Поздно." },
+        { "text": "не нужно", "explanation": "Нужно." },
+        { "text": "только для GPU", "explanation": "Лицензия не зависит от железа." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "Chat template превращает…",
+      "options": [
+        { "text": "сообщения в последовательность токенов", "explanation": "Форматирует роли и токенизирует." },
+        { "text": "токены в текст", "explanation": "Это decode." },
+        { "text": "JSON в YAML", "explanation": "Не про chat template." },
+        { "text": "веса в байты", "explanation": "Не связано." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "Few-shot — это…",
+      "options": [
+        { "text": "примеры в промпте без обучения", "explanation": "Веса не меняются." },
+        { "text": "дообучение", "explanation": "Это SFT." },
+        { "text": "квантизация", "explanation": "Это сжатие весов." },
+        { "text": "увеличение словаря", "explanation": "Словарь не меняется." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "JSON Schema нужна, чтобы…",
+      "options": [
+        { "text": "валидировать структуру выхода модели", "explanation": "Проверяем типы и поля." },
+        { "text": "ускорить модель", "explanation": "Скорость не меняется." },
+        { "text": "сжать контекст", "explanation": "Не про сжатие." },
+        { "text": "обучить модель", "explanation": "Валидация — не обучение." }
+      ],
+      "correctIndex": 0
+    }
+  ]
+}
+

@@ -1,0 +1,22 @@
+{
+  "id": "14",
+  "title": "RAG",
+  "subtitle": "Парсинг и деление · гибридный поиск, RRF и reranking · контекст, цитаты и отказ",
+  "published": true,
+  "weeks": [27, 28],
+  "minutes": 960,
+  "glossary": [
+    { "term": "RAG", "definition": "Retrieval-Augmented Generation: сначала поиск, затем генерация с найденным контекстом." },
+    { "term": "чанк", "definition": "Фрагмент документа, который индексируется и попадает в контекст." },
+    { "term": "RRF", "definition": "Reciprocal Rank Fusion: объединение ранжирований разных поисков." },
+    { "term": "reranking", "definition": "Переранжирование кандидатов более сильной моделью." },
+    { "term": "отказ", "definition": "Воздержание от ответа при нехватке доказательств." }
+  ],
+  "sources": [
+    { "label": "Hugging Face LLM Course", "url": "https://huggingface.co/learn/llm-course/chapter7/1", "section": "RAG", "note": "Введение в RAG." },
+    { "label": "RRF paper", "url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf", "section": "Reciprocal Rank Fusion", "note": "Оригинальный RRF." }
+  ],
+  "commands": { "macos": "python3 -m venv .venv && source .venv/bin/activate", "linux": "python3 -m venv .venv && source .venv/bin/activate" },
+  "resourceLimits": "Лабораторная сравнивает стратегии разбиения на чистом Python."
+}
+

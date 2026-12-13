@@ -1,0 +1,22 @@
+{
+  "id": "15",
+  "title": "Инструменты и агенты",
+  "subtitle": "Контракт вызова · конечный автомат и ограниченный цикл · MCP, таймауты и разрешения",
+  "published": true,
+  "weeks": [29, 30],
+  "minutes": 960,
+  "glossary": [
+    { "term": "контракт вызова", "definition": "Схема аргументов и результата инструмента." },
+    { "term": "конечный автомат", "definition": "Явные состояния и переходы цикла агента." },
+    { "term": "MCP", "definition": "Model Context Protocol для подключения инструментов." },
+    { "term": "таймаут", "definition": "Предел времени на вызов инструмента." },
+    { "term": "разрешения", "definition": "Явное согласие на действие инструмента." }
+  ],
+  "sources": [
+    { "label": "MCP", "url": "https://modelcontextprotocol.io/", "section": "Introduction", "note": "Протокол инструментов." },
+    { "label": "OpenAI Function Calling", "url": "https://platform.openai.com/docs/guides/function-calling", "section": "Function calling", "note": "Контракты вызова." }
+  ],
+  "commands": { "macos": "python3 -m venv .venv && source .venv/bin/activate", "linux": "python3 -m venv .venv && source .venv/bin/activate" },
+  "resourceLimits": "Лабораторная реализует конечный автомат агента на чистом Python."
+}
+

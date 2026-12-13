@@ -1,0 +1,22 @@
+{
+  "id": "13",
+  "title": "Поиск",
+  "subtitle": "Лексический поиск · dense embeddings и метрики близости · PostgreSQL, pgvector, HNSW",
+  "published": true,
+  "weeks": [25, 26],
+  "minutes": 960,
+  "glossary": [
+    { "term": "лексический поиск", "definition": "Совпадение слов, например BM25." },
+    { "term": "dense embeddings", "definition": "Векторы смысла, сравниваемые по близости." },
+    { "term": "pgvector", "definition": "Расширение PostgreSQL для векторного поиска." },
+    { "term": "HNSW", "definition": "Приближённый графовый индекс ближайших соседей." },
+    { "term": "Recall@k", "definition": "Доля релевантных документов, попавших в топ-k." }
+  ],
+  "sources": [
+    { "label": "pgvector", "url": "https://github.com/pgvector/pgvector", "section": "README", "note": "Векторный поиск в PostgreSQL." },
+    { "label": "HNSW paper", "url": "https://arxiv.org/abs/1603.09320", "section": "Abstract", "note": "Оригинальный HNSW." }
+  ],
+  "commands": { "macos": "python3 -m venv .venv && source .venv/bin/activate", "linux": "python3 -m venv .venv && source .venv/bin/activate" },
+  "resourceLimits": "Лабораторная сравнивает поиски на чистом Python; PostgreSQL/pgvector описан в уроке и README."
+}
+

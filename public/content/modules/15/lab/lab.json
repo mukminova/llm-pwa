@@ -1,0 +1,23 @@
+{
+  "id": "15-04",
+  "kind": "lab",
+  "title": "Доступ к двум локальным функциям",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "agent.py", "path": "starter/agent.py", "kind": "code" },
+    { "name": "test_agent.py", "path": "starter/test_agent.py", "kind": "code" }
+  ],
+  "referencePath": "reference/agent.py",
+  "reportPrompt": "Опишите, как вы обрабатываете ошибки инструментов и где останавливаете цикл агента.",
+  "expectedMarkers": ["validroute:ok", "badargs:ok", "timeout:ok", "unknowntool:ok", "stopat3:ok"],
+  "rubric": [
+    "CLI запускается командой python -m agent",
+    "Валидный маршрут отвечает",
+    "Неверные аргументы, таймаут и неизвестный инструмент обработаны",
+    "Агент останавливается после трёх шагов",
+    "Заполнен отчёт"
+  ]
+}
+

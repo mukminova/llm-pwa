@@ -181,14 +181,14 @@
       "title": "Готовые модели",
       "subtitle": "Веса, лицензия и память · Transformers и chat template · few-shot",
       "minutes": 960,
-      "published": false,
+      "published": true,
       "prerequisites": ["10"],
       "items": [
-        {"id": "11-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Выбор весов, лицензия и память", "contentPath": null},
-        {"id": "11-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Transformers и chat template", "contentPath": null},
-        {"id": "11-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Few-shot, бюджет контекста и JSON Schema", "contentPath": null},
-        {"id": "11-04", "kind": "lab", "required": true, "minutes": 480, "title": "Извлечение типа события и версии API", "contentPath": null},
-        {"id": "11-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 11", "contentPath": null}
+        {"id": "11-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Выбор весов, лицензия и память", "contentPath": "lessons/lesson-11-01.json"},
+        {"id": "11-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Transformers и chat template", "contentPath": "lessons/lesson-11-02.json"},
+        {"id": "11-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Few-shot, бюджет контекста и JSON Schema", "contentPath": "lessons/lesson-11-03.json"},
+        {"id": "11-04", "kind": "lab", "required": true, "minutes": 480, "title": "Извлечение типа события и версии API", "contentPath": "lab/lab.json"},
+        {"id": "11-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 11", "contentPath": "test/test.json"}
       ]
     },
     {
@@ -198,14 +198,14 @@
       "title": "Оценка LLM",
       "subtitle": "Эталон и рубрики · авто и ручные оценки · парные сравнения",
       "minutes": 960,
-      "published": false,
+      "published": true,
       "prerequisites": ["11"],
       "items": [
-        {"id": "12-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Эталонный набор и рубрики", "contentPath": null},
-        {"id": "12-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Автоматические и ручные оценки", "contentPath": null},
-        {"id": "12-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Парные сравнения, bootstrap и регрессии", "contentPath": null},
-        {"id": "12-04", "kind": "lab", "required": true, "minutes": 480, "title": "Набор из 60 синтетических вопросов", "contentPath": null},
-        {"id": "12-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 12", "contentPath": null}
+        {"id": "12-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Эталонный набор и рубрики", "contentPath": "lessons/lesson-12-01.json"},
+        {"id": "12-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Автоматические и ручные оценки", "contentPath": "lessons/lesson-12-02.json"},
+        {"id": "12-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Парные сравнения, bootstrap и регрессии", "contentPath": "lessons/lesson-12-03.json"},
+        {"id": "12-04", "kind": "lab", "required": true, "minutes": 480, "title": "Набор из 60 синтетических вопросов", "contentPath": "lab/lab.json"},
+        {"id": "12-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 12", "contentPath": "test/test.json"}
       ]
     },
     {
@@ -215,14 +215,14 @@
       "title": "Поиск",
       "subtitle": "Лексический поиск · dense embeddings · PostgreSQL и HNSW",
       "minutes": 960,
-      "published": false,
+      "published": true,
       "prerequisites": ["12"],
       "items": [
-        {"id": "13-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Лексический поиск", "contentPath": null},
-        {"id": "13-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Dense embeddings и метрики близости", "contentPath": null},
-        {"id": "13-03", "kind": "lesson", "required": true, "minutes": 120, "title": "PostgreSQL, pgvector, HNSW", "contentPath": null},
-        {"id": "13-04", "kind": "lab", "required": true, "minutes": 480, "title": "Сравнение точного и приближённого поиска", "contentPath": null},
-        {"id": "13-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 13", "contentPath": null}
+        {"id": "13-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Лексический поиск", "contentPath": "lessons/lesson-13-01.json"},
+        {"id": "13-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Dense embeddings и метрики близости", "contentPath": "lessons/lesson-13-02.json"},
+        {"id": "13-03", "kind": "lesson", "required": true, "minutes": 120, "title": "PostgreSQL, pgvector, HNSW", "contentPath": "lessons/lesson-13-03.json"},
+        {"id": "13-04", "kind": "lab", "required": true, "minutes": 480, "title": "Сравнение точного и приближённого поиска", "contentPath": "lab/lab.json"},
+        {"id": "13-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 13", "contentPath": "test/test.json"}
       ]
     },
     {
@@ -232,14 +232,14 @@
       "title": "RAG",
       "subtitle": "Парсинг и деление · гибридный поиск и RRF · контекст и цитаты",
       "minutes": 960,
-      "published": false,
+      "published": true,
       "prerequisites": ["13"],
       "items": [
-        {"id": "14-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Парсинг и деление по структуре", "contentPath": null},
-        {"id": "14-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Гибридный поиск, RRF и reranking", "contentPath": null},
-        {"id": "14-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Контекст, цитаты и отказ", "contentPath": null},
-        {"id": "14-04", "kind": "lab", "required": true, "minutes": 480, "title": "Сравнение стратегий разбиения", "contentPath": null},
-        {"id": "14-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 14", "contentPath": null}
+        {"id": "14-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Парсинг и деление по структуре", "contentPath": "lessons/lesson-14-01.json"},
+        {"id": "14-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Гибридный поиск, RRF и reranking", "contentPath": "lessons/lesson-14-02.json"},
+        {"id": "14-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Контекст, цитаты и отказ", "contentPath": "lessons/lesson-14-03.json"},
+        {"id": "14-04", "kind": "lab", "required": true, "minutes": 480, "title": "Сравнение стратегий разбиения", "contentPath": "lab/lab.json"},
+        {"id": "14-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 14", "contentPath": "test/test.json"}
       ]
     },
     {
@@ -249,14 +249,14 @@
       "title": "Инструменты и агенты",
       "subtitle": "Контракт вызова · конечный автомат · MCP и разрешения",
       "minutes": 960,
-      "published": false,
+      "published": true,
       "prerequisites": ["14"],
       "items": [
-        {"id": "15-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Контракт вызова", "contentPath": null},
-        {"id": "15-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Конечный автомат и ограниченный цикл", "contentPath": null},
-        {"id": "15-03", "kind": "lesson", "required": true, "minutes": 120, "title": "MCP, таймауты и разрешения", "contentPath": null},
-        {"id": "15-04", "kind": "lab", "required": true, "minutes": 480, "title": "Доступ к двум локальным функциям", "contentPath": null},
-        {"id": "15-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 15", "contentPath": null}
+        {"id": "15-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Контракт вызова", "contentPath": "lessons/lesson-15-01.json"},
+        {"id": "15-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Конечный автомат и ограниченный цикл", "contentPath": "lessons/lesson-15-02.json"},
+        {"id": "15-03", "kind": "lesson", "required": true, "minutes": 120, "title": "MCP, таймауты и разрешения", "contentPath": "lessons/lesson-15-03.json"},
+        {"id": "15-04", "kind": "lab", "required": true, "minutes": 480, "title": "Доступ к двум локальным функциям", "contentPath": "lab/lab.json"},
+        {"id": "15-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 15", "contentPath": "test/test.json"}
       ]
     },
     {

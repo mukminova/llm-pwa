@@ -1,0 +1,70 @@
+{
+  "id": "13-05",
+  "kind": "test",
+  "title": "Итоговый тест модуля 13",
+  "minutes": 120,
+  "passThreshold": 0.8,
+  "questions": [
+    {
+      "prompt": "Лексический поиск не находит…",
+      "options": [
+        { "text": "перефраз без общих слов", "explanation": "Слова разные — совпадений нет." },
+        { "text": "точное слово", "explanation": "Точное слово найдёт." },
+        { "text": "частый термин", "explanation": "Найдёт." },
+        { "text": "короткий документ", "explanation": "Длина не мешает." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "Dense embeddings сравнивают по…",
+      "options": [
+        { "text": "косинусной близости", "explanation": "Направление векторов." },
+        { "text": "числу общих слов", "explanation": "Это лексика." },
+        { "text": "длине текста", "explanation": "Длина не важна." },
+        { "text": "алфавиту", "explanation": "Не имеет смысла." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "HNSW — это…",
+      "options": [
+        { "text": "приближённый графовый индекс", "explanation": "Быстрый, но может терять." },
+        { "text": "точный перебор", "explanation": "Точный — это полный скан." },
+        { "text": "SQL-оператор", "explanation": "HNSW — индекс, не оператор." },
+        { "text": "токенизатор", "explanation": "Не связано." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "pgvector хранит…",
+      "options": [
+        { "text": "векторы в PostgreSQL", "explanation": "Расширение для векторов." },
+        { "text": "токены", "explanation": "Токены не векторы." },
+        { "text": "картинки", "explanation": "Не про изображения." },
+        { "text": "графики", "explanation": "Граф — это HNSW внутри." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "Recall@k измеряет…",
+      "options": [
+        { "text": "долю релевантных в топ-k", "explanation": "Полноту выдачи." },
+        { "text": "скорость", "explanation": "Скорость — latency." },
+        { "text": "память", "explanation": "Не про память." },
+        { "text": "размер индекса", "explanation": "Не метрика качества." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "Точный и приближённый поиск сравнивают по…",
+      "options": [
+        { "text": "совпадению top-k и Recall@5", "explanation": "Точность против скорости." },
+        { "text": "числу строк кода", "explanation": "Не метрика." },
+        { "text": "версии Python", "explanation": "Не связано." },
+        { "text": "размеру батча", "explanation": "Не связано." }
+      ],
+      "correctIndex": 0
+    }
+  ]
+}
+

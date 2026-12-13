@@ -1,0 +1,23 @@
+{
+  "id": "13-04",
+  "kind": "lab",
+  "title": "Сравнение точного и приближённого поиска",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "search.py", "path": "starter/search.py", "kind": "code" },
+    { "name": "test_search.py", "path": "starter/test_search.py", "kind": "code" }
+  ],
+  "referencePath": "reference/search.py",
+  "reportPrompt": "Опишите, где приближённый поиск может потерять документы и как вы это измерили.",
+  "expectedMarkers": ["corpus:12", "lexicalrecall@5:0.87", "exactrecall@5:0.93", "approxrecall@5:0.93"],
+  "rubric": [
+    "CLI запускается командой python -m search",
+    "Размер корпуса 12",
+    "Recall@5 посчитан для лексического, точного и приближённого поиска",
+    "Приближённый поиск не хуже лексического",
+    "Заполнен отчёт"
+  ]
+}
+

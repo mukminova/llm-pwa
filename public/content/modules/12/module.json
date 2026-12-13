@@ -1,0 +1,22 @@
+{
+  "id": "12",
+  "title": "Оценка LLM",
+  "subtitle": "Эталон и рубрики · автоматические и ручные оценки · парные сравнения, bootstrap и регрессии",
+  "published": true,
+  "weeks": [23, 24],
+  "minutes": 960,
+  "glossary": [
+    { "term": "эталонный набор", "definition": "Размеченные вопросы с ожидаемыми ответами или рубриками." },
+    { "term": "рубрика", "definition": "Критерии оценки ответа по шкале." },
+    { "term": "bootstrap", "definition": "Перевыборка для доверительных интервалов метрик." },
+    { "term": "регрессия", "definition": "Проверка, что изменение не ухудшило качество на замороженном наборе." },
+    { "term": "abstain", "definition": "Отказ отвечать при нехватке данных." }
+  ],
+  "sources": [
+    { "label": "Stanford CS324", "url": "https://stanford-cs324.github.io/winter2022/", "section": "Evaluation", "note": "Оценка и регрессии." },
+    { "label": "HELM", "url": "https://crfm.stanford.edu/helm/", "section": "Metrics", "note": "Метрики и сценарии оценки." }
+  ],
+  "commands": { "macos": "python3 -m venv .venv && source .venv/bin/activate", "linux": "python3 -m venv .venv && source .venv/bin/activate" },
+  "resourceLimits": "Лабораторная генерирует и разбивает набор на чистом Python."
+}
+

@@ -1,0 +1,21 @@
+{"text":"инцидент api v1","expected_type":"incident","expected_version":1}
+{"text":"поиск api v1","expected_type":"search","expected_version":1}
+{"text":"миграция api v2","expected_type":"migration","expected_version":2}
+{"text":"инцидент api","expected_type":"incident","expected_version":null}
+{"text":"поиск api v2","expected_type":"search","expected_version":2}
+{"text":"миграция api v1","expected_type":"migration","expected_version":1}
+{"text":"инцидент api v2","expected_type":"incident","expected_version":2}
+{"text":"поиск api","expected_type":"search","expected_version":null}
+{"text":"миграция api v1","expected_type":"migration","expected_version":1}
+{"text":"инцидент api v1","expected_type":"incident","expected_version":1}
+{"text":"поиск api v2","expected_type":"search","expected_version":2}
+{"text":"миграция api","expected_type":"migration","expected_version":null}
+{"text":"инцидент api v1","expected_type":"incident","expected_version":1}
+{"text":"поиск api v1","expected_type":"search","expected_version":1}
+{"text":"миграция api v2","expected_type":"migration","expected_version":2}
+{"text":"инцидент api","expected_type":"incident","expected_version":null}
+{"text":"поиск api v2","expected_type":"search","expected_version":2}
+{"text":"миграция api v1","expected_type":"migration","expected_version":1}
+{"text":"инцидент api v2","expected_type":"incident","expected_version":2}
+{"text":"поиск api","expected_type":"search","expected_version":null}
+

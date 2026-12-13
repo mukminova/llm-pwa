@@ -1,0 +1,23 @@
+{
+  "id": "14-04",
+  "kind": "lab",
+  "title": "Сравнение стратегий разбиения",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "rag.py", "path": "starter/rag.py", "kind": "code" },
+    { "name": "test_rag.py", "path": "starter/test_rag.py", "kind": "code" }
+  ],
+  "referencePath": "reference/rag.py",
+  "reportPrompt": "Опишите, в каких случаях фиксированное окно теряет ответ и как вы это обнаружили.",
+  "expectedMarkers": ["fixedhit:1/3", "paragraphhit:3/3", "missanalysis:"],
+  "rubric": [
+    "CLI запускается командой python -m rag",
+    "Параграфное разбиение находит эталон чаще фиксированного",
+    "Для промахов указано, где потерялся ответ",
+    "Число параграфных чанков меньше фиксированных",
+    "Заполнен отчёт"
+  ]
+}
+
