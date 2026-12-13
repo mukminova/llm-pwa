@@ -32,8 +32,9 @@ python3 -m gpt
 
 ## Формат результата
 
-`Label shift OK`, `Checkpoint OK`, `Train loss: X.XXX`, `Val loss: Y.YYY`,
-`Bigram val loss: Z.ZZZ`.
+`Label shift OK`, `Checkpoint OK`, `Checkpoint logits match OK`,
+`Train loss: X.XXX`, `Val loss: Y.YYY`, `Bigram val loss: Z.ZZZ`,
+`Train curve: ...`, `Val curve: ...`.
 
 ## Подсказки
 

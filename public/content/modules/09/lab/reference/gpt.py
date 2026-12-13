@@ -5,7 +5,13 @@ import math
 import torch
 import torch.nn as nn
 
-CORPUS = "abab abab abab abab abab abab abab abab cdcd cdcd cdcd cdcd cdcd"
+CORPUS = (
+    "abab abab abab abab abab abab abab abab "
+    "cdcd cdcd cdcd cdcd cdcd cdcd cdcd cdcd "
+    "efef efef efef efef efef efef efef efef "
+    "abac abac abac abac abac abac abac abac "
+    "dede dede dede dede dede dede dede dede"
+)
 
 
 class Block(nn.Module):
@@ -18,7 +24,8 @@ class Block(nn.Module):
 
     def forward(self, x, mask):
         a, _ = self.attn(self.norm1(x), self.norm1(x), self.norm1(x), attn_mask=mask, need_weights=False)
-        return x + a + self.ffn(self.norm2(x + a))
+        x = x + a
+        return x + self.ffn(self.norm2(x))
 
 
 class GPT(nn.Module):
@@ -51,20 +58,32 @@ def make_model(vocab_size, d=16):
     return GPT(vocab_size, d)
 
 
-def train_model(model, train_x, train_y, val_x, val_y, steps=100):
+def train_model(model, train_x, train_y, val_x, val_y, steps=120, every=20):
     opt = torch.optim.Adam(model.parameters(), lr=0.01)
     criterion = nn.CrossEntropyLoss()
     vocab_size = model.head.out_features
-    for _ in range(steps):
+    train_curve = []
+    val_curve = []
+    tx = torch.tensor(train_x)
+    ty = torch.tensor(train_y)
+    vx = torch.tensor(val_x)
+    vy = torch.tensor(val_y)
+    for step in range(steps):
         opt.zero_grad()
-        loss = criterion(model(torch.tensor(train_x).unsqueeze(0)).view(-1, vocab_size), torch.tensor(train_y))
+        loss = criterion(model(tx.unsqueeze(0)).view(-1, vocab_size), ty)
         loss.backward()
         opt.step()
+        if (step + 1) % every == 0:
+            model.eval()
+            with torch.no_grad():
+                train_curve.append(float(loss.item()))
+                val_curve.append(float(criterion(model(vx.unsqueeze(0)).view(-1, vocab_size), vy).item()))
+            model.train()
     model.eval()
     with torch.no_grad():
-        train_loss = float(criterion(model(torch.tensor(train_x).unsqueeze(0)).view(-1, vocab_size), torch.tensor(train_y)).item())
-        val_loss = float(criterion(model(torch.tensor(val_x).unsqueeze(0)).view(-1, vocab_size), torch.tensor(val_y)).item())
-    return train_loss, val_loss
+        final_train = float(criterion(model(tx.unsqueeze(0)).view(-1, vocab_size), ty).item())
+        final_val = float(criterion(model(vx.unsqueeze(0)).view(-1, vocab_size), vy).item())
+    return final_train, final_val, train_curve, val_curve
 
 
 def bigram_val_loss(train_x, train_y, val_x, val_y, vocab_size):
@@ -83,16 +102,22 @@ def bigram_val_loss(train_x, train_y, val_x, val_y, vocab_size):
 def main():
     train_x, train_y, val_x, val_y, vocab_size = make_data()
     model = make_model(vocab_size)
-    train_loss, val_loss = train_model(model, train_x, train_y, val_x, val_y)
+    final_train, final_val, train_curve, val_curve = train_model(model, train_x, train_y, val_x, val_y)
     bigram = bigram_val_loss(train_x, train_y, val_x, val_y, vocab_size)
     torch.save(model.state_dict(), "gpt.pt")
     restored = make_model(vocab_size)
     restored.load_state_dict(torch.load("gpt.pt"))
+    restored.eval()
+    with torch.no_grad():
+        match = torch.allclose(model(torch.tensor(train_x).unsqueeze(0)), restored(torch.tensor(train_x).unsqueeze(0)), atol=1e-5)
     print("Label shift OK")
     print("Checkpoint OK")
-    print(f"Train loss: {train_loss:.3f}")
-    print(f"Val loss: {val_loss:.3f}")
+    print("Checkpoint logits match OK" if match else "Checkpoint logits match FAIL")
+    print(f"Train loss: {final_train:.3f}")
+    print(f"Val loss: {final_val:.3f}")
     print(f"Bigram val loss: {bigram:.3f}")
+    print("Train curve: " + ",".join(f"{x:.2f}" for x in train_curve))
+    print("Val curve: " + ",".join(f"{x:.2f}" for x in val_curve))
     return 0
 
 

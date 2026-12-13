@@ -5,18 +5,23 @@ import torch.nn as nn
 
 
 def make_data():
-    X = torch.tensor([[float(i & 1), float((i >> 1) & 1)] for i in range(16)])
-    y = (X[:, 0] ^ X[:, 1].long()).float().unsqueeze(1)
+    X = torch.tensor([[float((i >> k) & 1) for k in range(4)] for i in range(16)])
+    y = (X.sum(dim=1) % 2).float().unsqueeze(1)
     return X, y
 
 
 def make_model():
-    # TODO: Linear(2,16) -> ReLU -> Linear(16,1)
+    # TODO: Linear(4,16) -> ReLU -> Linear(16,1)
     raise NotImplementedError
 
 
 def train(model, X, y):
     # TODO: цикл обучения до loss < 0.05
+    raise NotImplementedError
+
+
+def evaluate(model, X, y):
+    # TODO: loss в eval
     raise NotImplementedError
 
 

@@ -31,8 +31,25 @@ def test_early_output_invariant():
     assert abs(first - second) < 1e-6
 
 
+def test_matches_torch():
+    try:
+        import torch
+    except ImportError:
+        print("SKIP: torch not installed")
+        return
+    Q = torch.tensor([[1.0], [2.0], [1.0]])
+    K = Q
+    V = torch.tensor([[2.0], [4.0], [8.0]])
+    scores = Q @ K.T
+    mask = torch.triu(torch.full((3, 3), float("-inf")), diagonal=1)
+    weights = torch.softmax(scores + mask, dim=-1)
+    torch_out = weights @ V
+    manual = attention.attention([[1], [2], [1]], [[1], [2], [1]], [[2], [4], [8]], causal=True)
+    assert torch.allclose(torch.tensor(manual), torch_out, atol=1e-5)
+
+
 if __name__ == "__main__":
-    tests = [test_second_row, test_future_weight_zero, test_rows_sum_to_one, test_early_output_invariant]
+    tests = [test_second_row, test_future_weight_zero, test_rows_sum_to_one, test_early_output_invariant, test_matches_torch]
     for test in tests:
         test()
         print(f"OK {test.__name__}")

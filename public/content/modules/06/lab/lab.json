@@ -11,7 +11,7 @@
   ],
   "referencePath": "reference/train.py",
   "reportPrompt": "Опишите, как вы убедились, что цикл обучения корректен, и почему logits в eval совпадают после восстановления.",
-  "expectedMarkers": ["overfitok", "checkpointok", "evalmatchok"],
+  "expectedMarkers": ["overfitok", "checkpointok", "evalmatchok", "testloss:"],
   "rubric": [
     "CLI запускается командой python -m train",
     "Вывод содержит Overfit OK, Checkpoint OK и Eval match OK",

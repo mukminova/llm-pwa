@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 function softmax(values: number[]): number[] {
   const max = Math.max(...values);
@@ -26,11 +26,15 @@ function attention(Q: number[][], K: number[][], V: number[][], causal: boolean)
 export default function SimulatorsPage() {
   const [logits, setLogits] = useState('1, 2, 3');
   const [causal, setCausal] = useState(true);
-  const [q3, setQ3] = useState(1);
-  const [k3, setK3] = useState(1);
-  const [v3, setV3] = useState(8);
+  const [q3, setQ3] = useState('1');
+  const [k3, setK3] = useState('1');
+  const [v3, setV3] = useState('8');
   const [prediction, setPrediction] = useState('');
   const [showAnswer, setShowAnswer] = useState(false);
+
+  useEffect(() => {
+    setPrediction(localStorage.getItem('attention-prediction') ?? '');
+  }, []);
   const [tp, setTp] = useState(6);
   const [fp, setFp] = useState(4);
   const [fn, setFn] = useState(6);
@@ -38,11 +42,17 @@ export default function SimulatorsPage() {
   const parsed = logits.split(',').map((value) => Number(value.trim())).filter((value) => Number.isFinite(value));
   const probs = parsed.length ? softmax(parsed) : [];
 
-  const Q = [[1], [2], [q3]];
-  const K = [[1], [2], [k3]];
-  const V = [[2], [4], [v3]];
+  const q3n = Number(q3);
+  const k3n = Number(k3);
+  const v3n = Number(v3);
+  const inputsValid = [q3, k3, v3].every((value) => value.trim() !== '' && Number.isFinite(Number(value)));
+  const Q = [[1], [2], [q3n]];
+  const K = [[1], [2], [k3n]];
+  const V = [[2], [4], [v3n]];
   const attn = attention(Q, K, V, causal);
   const secondRow = attn.output[1]?.[0];
+  const predictionNumber = Number(prediction);
+  const predictionCorrect = prediction.trim() !== '' && Number.isFinite(predictionNumber) && Math.abs(predictionNumber - secondRow) < 0.01;
   const precision = tp / (tp + fp);
   const recall = tp / (tp + fn);
   const f1 = 2 * precision * recall / (precision + recall);
@@ -78,18 +88,19 @@ export default function SimulatorsPage() {
           Causal-маска
         </label>
         <div className="data-actions">
-          <label className="field-label">q₃<input className="field" type="number" value={q3} onChange={(event) => { setQ3(Number(event.target.value)); setShowAnswer(false); }} /></label>
-          <label className="field-label">k₃<input className="field" type="number" value={k3} onChange={(event) => { setK3(Number(event.target.value)); setShowAnswer(false); }} /></label>
-          <label className="field-label">v₃<input className="field" type="number" value={v3} onChange={(event) => { setV3(Number(event.target.value)); setShowAnswer(false); }} /></label>
+          <label className="field-label">q₃<input className="field" value={q3} onChange={(event) => { setQ3(event.target.value); setShowAnswer(false); }} /></label>
+          <label className="field-label">k₃<input className="field" value={k3} onChange={(event) => { setK3(event.target.value); setShowAnswer(false); }} /></label>
+          <label className="field-label">v₃<input className="field" value={v3} onChange={(event) => { setV3(event.target.value); setShowAnswer(false); }} /></label>
         </div>
+        {!inputsValid && <p className="feedback err">Введите числа в поля q₃, k₃ и v₃.</p>}
         <label className="field-label">Ваш прогноз второй строки</label>
-        <input className="field" value={prediction} onChange={(event) => setPrediction(event.target.value)} placeholder="например, 3.7616" />
+        <input className="field" value={prediction} onChange={(event) => { setPrediction(event.target.value); localStorage.setItem('attention-prediction', event.target.value); }} placeholder="например, 3.7616" />
         <button className="btn primary" type="button" onClick={() => setShowAnswer(true)}>Показать ответ</button>
         {showAnswer && (
           <div className="walkthrough">
             <p>Вторая строка скоров: [{attn.scores[1].map((value) => (value === Number.NEGATIVE_INFINITY ? '−∞' : value.toFixed(2))).join(', ')}]</p>
             <p>Веса: [{attn.weights[1].map((value) => value.toFixed(4)).join(', ')}]</p>
-            <p>Выход второй строки: {secondRow.toFixed(4)}. Ваш прогноз: {prediction || '—'}.</p>
+            <p>Выход второй строки: {inputsValid ? secondRow.toFixed(4) : '—'}. Ваш прогноз: {prediction || '—'} {prediction.trim() ? (predictionCorrect ? '— верно' : '— неверно') : ''}.</p>
             <p>Разбор: causal-маска обнуляет вес будущей позиции, поэтому v₃ не влияет на второй выход. Softmax берётся по строке (по ключам).</p>
           </div>
         )}

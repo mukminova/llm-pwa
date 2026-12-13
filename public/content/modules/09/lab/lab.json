@@ -11,7 +11,7 @@
   ],
   "referencePath": "reference/gpt.py",
   "reportPrompt": "Опишите, как вы реализовали causal-маску и сдвиг целей, и почему val loss считается честно.",
-  "expectedMarkers": ["labelshiftok", "checkpointok", "trainloss:", "valloss:", "bigramvalloss:"],
+  "expectedMarkers": ["labelshiftok", "checkpointok", "checkpointlogitsmatchok", "trainloss:", "valloss:", "bigramvalloss:", "traincurve:", "valcurve:"],
   "rubric": [
     "CLI запускается командой python -m gpt",
     "Вывод содержит Label shift OK и Checkpoint OK",

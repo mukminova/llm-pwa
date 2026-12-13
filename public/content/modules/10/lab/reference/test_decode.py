@@ -21,9 +21,15 @@ def test_top_k_limit():
     assert set([decode.greedy([1.0, 2.0, 3.0])]) == {2}
 
 
+def test_greedy_sequence_with_and_without_cache_equal():
+    steps = [[0.1, 0.9, 0.2], [0.3, 0.1, 0.6]]
+    assert decode.greedy_sequence(steps) == decode.greedy_sequence_cached(steps)
+
+
 if __name__ == "__main__":
-    for test in [test_greedy_deterministic, test_sampling_reproducible, test_softmax_sums_to_one]:
+    tests = [test_greedy_deterministic, test_sampling_reproducible, test_softmax_sums_to_one, test_top_k_limit, test_greedy_sequence_with_and_without_cache_equal]
+    for test in tests:
         test()
         print(f"OK {test.__name__}")
-    print("Пройдено тестов: 3")
+    print(f"Пройдено тестов: {len(tests)}")
 

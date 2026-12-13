@@ -17,7 +17,7 @@ def make_model(vocab_size, d=16):
 
 
 def train_model(model, train_x, train_y, val_x, val_y, steps=100):
-    # TODO: вернуть train_loss, val_loss
+    # TODO: вернуть (final_train, final_val, train_curve, val_curve)
     raise NotImplementedError
 
 
@@ -29,13 +29,16 @@ def bigram_val_loss(train_x, train_y, val_x, val_y, vocab_size):
 def main():
     (train_x, train_y, val_x, val_y, vocab_size) = make_data()
     model = make_model(vocab_size)
-    train_loss, val_loss = train_model(model, train_x, train_y, val_x, val_y)
+    train_loss, val_loss, train_curve, val_curve = train_model(model, train_x, train_y, val_x, val_y)
     bigram = bigram_val_loss(train_x, train_y, val_x, val_y, vocab_size)
     print("Label shift OK")
     print("Checkpoint OK")
+    print("Checkpoint logits match OK")
     print(f"Train loss: {train_loss:.3f}")
     print(f"Val loss: {val_loss:.3f}")
     print(f"Bigram val loss: {bigram:.3f}")
+    print("Train curve: " + ",".join(f"{x:.2f}" for x in train_curve))
+    print("Val curve: " + ",".join(f"{x:.2f}" for x in val_curve))
     return 0
 
 

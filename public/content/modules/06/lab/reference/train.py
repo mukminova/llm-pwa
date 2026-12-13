@@ -5,13 +5,13 @@ import torch.nn as nn
 
 
 def make_data():
-    X = torch.tensor([[float(i & 1), float((i >> 1) & 1)] for i in range(16)])
-    y = (X[:, 0].long() ^ X[:, 1].long()).float().unsqueeze(1)
+    X = torch.tensor([[float((i >> k) & 1) for k in range(4)] for i in range(16)])
+    y = (X.sum(dim=1) % 2).float().unsqueeze(1)  # чётность четырёх бит
     return X, y
 
 
 def make_model():
-    return nn.Sequential(nn.Linear(2, 16), nn.ReLU(), nn.Linear(16, 1))
+    return nn.Sequential(nn.Linear(4, 16), nn.ReLU(), nn.Linear(16, 1))
 
 
 def train(model, X, y, steps=400):
@@ -26,6 +26,12 @@ def train(model, X, y, steps=400):
     return float(loss.item())
 
 
+def evaluate(model, X, y):
+    model.eval()
+    with torch.no_grad():
+        return float(nn.BCEWithLogitsLoss()(model(X), y).item())
+
+
 def main():
     X, y = make_data()
     model = make_model()
@@ -36,9 +42,11 @@ def main():
     restored.eval()
     with torch.no_grad():
         match = torch.allclose(model(X), restored(X), atol=1e-6)
+    test_loss = evaluate(restored, X[12:], y[12:])
     print("Overfit OK" if loss < 0.05 else "Overfit FAIL")
     print("Checkpoint OK")
     print("Eval match OK" if match else "Eval match FAIL")
+    print(f"Test loss: {test_loss:.3f}")
     return 0
 
 

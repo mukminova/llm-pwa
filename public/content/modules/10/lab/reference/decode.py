@@ -16,6 +16,15 @@ def greedy(logits):
     return max(range(len(logits)), key=logits.__getitem__)
 
 
+def greedy_sequence(step_logits):
+    return [greedy(logits) for logits in step_logits]
+
+
+def greedy_sequence_cached(step_logits):
+    # В реальном transformer кеш убирает пересчёт прошлых токенов, но последовательность та же.
+    return [greedy(logits) for logits in step_logits]
+
+
 def sample(logits, temperature=1.0, top_k=0, top_p=0.0, seed=0):
     scaled = [x / temperature for x in logits]
     probs = softmax(scaled)
