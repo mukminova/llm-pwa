@@ -12,7 +12,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CONTENT = os.path.join(ROOT, "content")
+CONTENT = os.path.join(ROOT, "public", "content")
 COURSE_PATH = os.path.join(CONTENT, "course.json")
 
 EXPECTED_MODULES = 20

@@ -1,0 +1,28 @@
+{
+  "id": "03-03",
+  "kind": "lesson",
+  "title": "Softmax и perplexity",
+  "minutes": 120,
+  "markdownPath": "lesson-03-03.md",
+  "result": "Вы реализуете численно устойчивый softmax и вычисляете perplexity из cross-entropy.",
+  "exercise": {
+    "prompt": "После вычитания максимума из логитов [1000, 1001, 1002] получаются логиты…",
+    "options": ["[-2, -1, 0]", "[1000, 1001, 1002]", "[0, 1, 2]", "[-1000, -1001, -1002]"],
+    "correctIndex": 0,
+    "hint": "Из каждого логита вычитается максимум 1002.",
+    "walkthrough": "Из каждого логита вычитаем максимум 1002: получаем [−2, −1, 0]. Вычитание константы не меняет softmax, но защищает exp от переполнения."
+  },
+  "questions": [
+    {
+      "prompt": "Сумма выходов softmax всегда равна…",
+      "options": ["1", "0", "числу классов", "максимуму логитов"],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "Perplexity связана с cross-entropy как…",
+      "options": ["exp(cross-entropy)", "log(cross-entropy)", "1 / cross-entropy", "cross-entropy²"],
+      "correctIndex": 0
+    }
+  ]
+}
+

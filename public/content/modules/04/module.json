@@ -1,0 +1,25 @@
+{
+  "id": "04",
+  "title": "Оптимизация",
+  "subtitle": "Производная и градиент · цепное правило · SGD, learning rate и регуляризация",
+  "published": true,
+  "weeks": [7, 8],
+  "minutes": 960,
+  "glossary": [
+    { "term": "производная", "definition": "Скорость изменения функции; наклон касательной в точке." },
+    { "term": "градиент", "definition": "Вектор частных производных; направление наискорейшего роста функции." },
+    { "term": "цепное правило", "definition": "Производная композиции: производная внешней функции на внутреннюю, умноженная на производную внутренней." },
+    { "term": "SGD", "definition": "Стохастический градиентный спуск: шаг в сторону антиградиента по одному примеру или мини-батчу." },
+    { "term": "регуляризация", "definition": "Штраф за большие веса, ограничивающий сложность модели." }
+  ],
+  "sources": [
+    { "label": "3Blue1Brown: Essence of calculus", "url": "https://www.3blue1brown.com/topics/calculus", "section": "Derivatives, Chain rule", "note": "Интуиция производной и цепного правила." },
+    { "label": "Stanford CS231n", "url": "https://cs231n.github.io/", "section": "Optimization: Stochastic Gradient Descent", "note": "Градиентный спуск и learning rate." }
+  ],
+  "commands": {
+    "macos": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install numpy pytest",
+    "linux": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install numpy pytest"
+  },
+  "resourceLimits": "Лабораторная считает логистическую регрессию на стандартной библиотеке Python; NumPy-вариант показан в уроке."
+}
+

@@ -1,0 +1,23 @@
+{
+  "id": "04-04",
+  "kind": "lab",
+  "title": "Логистическая регрессия на NumPy",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "logreg.py", "path": "starter/logreg.py", "kind": "code" },
+    { "name": "test_logreg.py", "path": "starter/test_logreg.py", "kind": "code" }
+  ],
+  "referencePath": "reference/logreg.py",
+  "reportPrompt": "Опишите, почему градиент логистической регрессии содержит множитель x_i, и как вы убедились в корректности градиента.",
+  "expectedMarkers": ["gradientcheckok", "finalloss:0.145", "highlrdiverges:true"],
+  "rubric": [
+    "CLI запускается командой python -m logreg",
+    "Градиентная проверка даёт Gradient check OK",
+    "Финальная потеря меньше стартовой",
+    "Большой learning rate показывает расходимость",
+    "Заполнен отчёт"
+  ]
+}
+

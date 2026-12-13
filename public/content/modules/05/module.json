@@ -1,0 +1,25 @@
+{
+  "id": "05",
+  "title": "Классический ML и NLP",
+  "subtitle": "Разметка и утечки · TF-IDF и классификация · precision, recall, F1 и дисбаланс",
+  "published": true,
+  "weeks": [9, 10],
+  "minutes": 960,
+  "glossary": [
+    { "term": "утечка данных", "definition": "Попадание информации из test в train, из-за чего оценка качества завышена." },
+    { "term": "TF-IDF", "definition": "Вес слова: частота в документе, умноженная на обратную документную частоту." },
+    { "term": "precision", "definition": "Доля верных среди предсказанных положительных: TP / (TP + FP)." },
+    { "term": "recall", "definition": "Доля найденных положительных: TP / (TP + FN)." },
+    { "term": "F1", "definition": "Гармоническое среднее precision и recall; устойчивее к дисбалансу, чем accuracy." }
+  ],
+  "sources": [
+    { "label": "Stanford CS324", "url": "https://stanford-cs324.github.io/winter2022/", "section": "Data, Evaluation", "note": "Разметка, утечки и оценка моделей." },
+    { "label": "Scikit-learn User Guide", "url": "https://scikit-learn.org/stable/user_guide.html", "section": "Text feature extraction; Model evaluation", "note": "TF-IDF и метрики классификации." }
+  ],
+  "commands": {
+    "macos": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install numpy pytest",
+    "linux": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install numpy pytest"
+  },
+  "resourceLimits": "Лабораторная работает на стандартной библиотеке Python на маленьком корпусе; sklearn не требуется."
+}
+

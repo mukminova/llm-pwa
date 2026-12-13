@@ -1,0 +1,24 @@
+{
+  "id": "02-04",
+  "kind": "lab",
+  "title": "Поиск top-k на векторах",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "vectors.json", "path": "vectors.json", "kind": "data" },
+    { "name": "search.py", "path": "starter/search.py", "kind": "code" },
+    { "name": "test_search.py", "path": "starter/test_search.py", "kind": "code" }
+  ],
+  "referencePath": "reference/search.py",
+  "reportPrompt": "Опишите, как вы обработали нулевой вектор и как разрешали равные оценки близости.",
+  "expectedMarkers": ["top3:a,d,j"],
+  "rubric": [
+    "CLI запускается командой python -m search vectors.json 3",
+    "Вывод содержит Top 3: a, d, j",
+    "Нулевой вектор исключён из выдачи",
+    "Равные оценки разрешаются по возрастанию id",
+    "Заполнен отчёт"
+  ]
+}
+

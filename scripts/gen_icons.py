@@ -10,7 +10,7 @@ import struct
 import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "icons")
+OUT = os.path.join(ROOT, "public", "icons")
 
 BLUE = (45, 86, 198)
 WHITE = (255, 255, 255)

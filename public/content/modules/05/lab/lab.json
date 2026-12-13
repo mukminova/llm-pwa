@@ -1,0 +1,24 @@
+{
+  "id": "05-04",
+  "kind": "lab",
+  "title": "Классификация запросов по типу",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "queries.jsonl", "path": "queries.jsonl", "kind": "data" },
+    { "name": "classify.py", "path": "starter/classify.py", "kind": "code" },
+    { "name": "test_classify.py", "path": "starter/test_classify.py", "kind": "code" }
+  ],
+  "referencePath": "reference/classify.py",
+  "reportPrompt": "Опишите, как вы исключили утечку по семействам документов и какие три промаха или пограничных примера нашли бы в матрице ошибок.",
+  "expectedMarkers": ["baselineacc:0.250", "modelacc:1.000", "macrof1:1.000"],
+  "rubric": [
+    "CLI запускается командой python -m classify queries.jsonl",
+    "Train и test не пересекаются по семействам документов",
+    "Точность модели не ниже majority baseline",
+    "Построена матрица ошибок 3×3",
+    "Заполнен отчёт с разбором промахов"
+  ]
+}
+

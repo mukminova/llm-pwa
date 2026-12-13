@@ -1,0 +1,25 @@
+{
+  "id": "02",
+  "title": "Линейная алгебра",
+  "subtitle": "Векторы и нормы · матричное умножение и broadcasting · косинус и проекции",
+  "published": true,
+  "weeks": [3, 4],
+  "minutes": 960,
+  "glossary": [
+    { "term": "вектор", "definition": "Упорядоченный набор чисел; для нас — строка матрицы признаков или эмбеддинг." },
+    { "term": "L2-норма", "definition": "Евклидова длина вектора: квадратный корень из суммы квадратов координат." },
+    { "term": "скалярное произведение", "definition": "Сумма произведений соответствующих координат двух векторов." },
+    { "term": "косинусная близость", "definition": "Косинус угла между векторами; для текстовых эмбеддингов чаще полезнее, чем расстояние." },
+    { "term": "broadcasting", "definition": "Правило совмещения форм в NumPy: по осям размеры равны или один из них равен 1." }
+  ],
+  "sources": [
+    { "label": "NumPy Broadcasting", "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html", "section": "General Broadcasting Rules", "note": "Формальное правило совместимости форм." },
+    { "label": "3Blue1Brown: Essence of linear algebra", "url": "https://www.3blue1brown.com/topics/linear-algebra", "section": "Vectors, Dot products", "note": "Интуиция про векторы и скалярное произведение." }
+  ],
+  "commands": {
+    "macos": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install numpy pytest",
+    "linux": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install numpy pytest"
+  },
+  "resourceLimits": "Все примеры считаются на CPU; лабораторная работает на стандартной библиотеке Python и не требует NumPy."
+}
+

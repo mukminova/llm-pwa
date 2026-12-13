@@ -1,0 +1,89 @@
+import { useEffect } from 'react';
+import { NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { useAppState } from './state';
+import CoursePage from './pages/CoursePage';
+import ModulePage from './pages/ModulePage';
+import ItemPage from './pages/ItemPage';
+import DiagnosticsPage from './pages/DiagnosticsPage';
+import { AboutPage, GuidePage, NotFoundPage, PracticePage, ProgressPage, SettingsPage } from './pages/OtherPages';
+
+function Nav() {
+  const links = [
+    ['/course', 'Курс'],
+    ['/practice', 'Практика'],
+    ['/progress', 'Прогресс'],
+    ['/settings', 'Настройки'],
+  ];
+  return (
+    <header className="topnav">
+      <nav className="wrap topnav-inner" aria-label="Основная навигация">
+        {links.map(([to, label]) => (
+          <NavLink key={to} to={to} end={to === '/course'}>{label}</NavLink>
+        ))}
+      </nav>
+    </header>
+  );
+}
+
+export default function App() {
+  const location = useLocation();
+  const { error } = useAppState();
+
+  useEffect(() => {
+    const match = location.pathname.match(/^\/modules\/(\d+)\/items\/(.+)$/);
+    if (match) {
+      const saved = sessionStorage.getItem(`scroll:${match[1]}:${match[2]}`);
+      window.scrollTo(0, saved ? Number(saved) : 0);
+    } else if (location.pathname === '/course') {
+      window.scrollTo(0, Number(sessionStorage.getItem('courseScroll') ?? 0));
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (location.pathname === '/course') {
+        sessionStorage.setItem('courseScroll', String(window.scrollY));
+      } else {
+        const match = location.pathname.match(/^\/modules\/(\d+)\/items\/(.+)$/);
+        if (match) sessionStorage.setItem(`scroll:${match[1]}:${match[2]}`, String(window.scrollY));
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [location.pathname]);
+
+  if (error) {
+    return (
+      <div className="panel">
+        <h1>Не удалось запустить приложение</h1>
+        <p>{error}</p>
+        <p>Запустите <code>npm run dev</code> и откройте указанный адрес.</p>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <a className="skip-link" href="#main">К содержанию</a>
+      <Nav />
+      <main id="main">
+        <Routes>
+          <Route path="/" element={<CoursePage />} />
+          <Route path="/course" element={<CoursePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/guide" element={<GuidePage />} />
+          <Route path="/diagnostics" element={<DiagnosticsPage />} />
+          <Route path="/modules/:moduleId" element={<ModulePage />} />
+          <Route path="/modules/:moduleId/items/:itemId" element={<ItemPage />} />
+          <Route path="/practice" element={<PracticePage />} />
+          <Route path="/progress" element={<ProgressPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+    </>
+  );
+}
+

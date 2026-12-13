@@ -1,0 +1,25 @@
+{
+  "id": "03-04",
+  "kind": "lab",
+  "title": "Биграммная модель со сглаживанием",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "corpus.txt", "path": "corpus.txt", "kind": "data" },
+    { "name": "heldout.txt", "path": "heldout.txt", "kind": "data" },
+    { "name": "ngram.py", "path": "starter/ngram.py", "kind": "code" },
+    { "name": "test_ngram.py", "path": "starter/test_ngram.py", "kind": "code" }
+  ],
+  "referencePath": "reference/ngram.py",
+  "reportPrompt": "Опишите, почему биграммный знаменатель — это число продолжений контекста, а не его частота, и как вы проверили сумму вероятностей.",
+  "expectedMarkers": ["bigramppl:3.224", "unigramppl:2.883", "sumok"],
+  "rubric": [
+    "CLI запускается командой python -m ngram corpus.txt heldout.txt",
+    "Вывод содержит Bigram PPL: 3.224 и Unigram PPL: 2.883",
+    "Проверка суммы вероятностей даёт Sum OK",
+    "Невиданная пара получает ненулевую вероятность",
+    "Заполнен отчёт"
+  ]
+}
+

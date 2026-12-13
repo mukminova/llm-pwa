@@ -1,0 +1,25 @@
+{
+  "id": "03",
+  "title": "Вероятности",
+  "subtitle": "Условная вероятность и частоты · логарифмы, энтропия и cross-entropy · softmax и perplexity",
+  "published": true,
+  "weeks": [5, 6],
+  "minutes": 960,
+  "glossary": [
+    { "term": "условная вероятность", "definition": "Вероятность события при условии другого события: P(A|B) = P(A,B)/P(B)." },
+    { "term": "энтропия", "definition": "Мера неопределённости распределения: −Σ p(x) log p(x)." },
+    { "term": "cross-entropy", "definition": "Средний сюрприз модели на истинном распределении; потеря для обучения языковых моделей." },
+    { "term": "softmax", "definition": "Превращает произвольные логиты в распределение вероятностей с суммой 1." },
+    { "term": "perplexity", "definition": "exp(cross-entropy); среднее число вариантов, из которых модель «выбирает» следующий токен." }
+  ],
+  "sources": [
+    { "label": "Stanford CS336", "url": "https://cs336.stanford.edu/spring2025/", "section": "Language modeling notes", "note": "Perplexity и языковые модели." },
+    { "label": "Jurafsky & Martin: Speech and Language Processing", "url": "https://web.stanford.edu/~jurafsky/slp3/", "section": "N-gram Language Models", "note": "Оценки частот и сглаживание." }
+  ],
+  "commands": {
+    "macos": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install numpy pytest",
+    "linux": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install numpy pytest"
+  },
+  "resourceLimits": "Лабораторная работает на стандартной библиотеке Python; корпус маленький и считает на CPU."
+}
+

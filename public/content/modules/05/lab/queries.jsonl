@@ -1,0 +1,13 @@
+{"id":"a1","family":"api","type":"search","text":"найти документ api версия"}
+{"id":"a2","family":"api","type":"error","text":"ошибка api повтор доставка"}
+{"id":"a3","family":"api","type":"howto","text":"как подключить api инструкция"}
+{"id":"a4","family":"api","type":"search","text":"поиск по версии api"}
+{"id":"m1","family":"migration","type":"howto","text":"как мигрировать схему инструкция"}
+{"id":"m2","family":"migration","type":"error","text":"миграция ошибка откат"}
+{"id":"m3","family":"migration","type":"search","text":"найти миграцию таблица"}
+{"id":"m4","family":"migration","type":"howto","text":"инструкция по миграции"}
+{"id":"o1","family":"ops","type":"search","text":"найти инцидент за сегодня"}
+{"id":"o2","family":"ops","type":"error","text":"инцидент ошибка доставка"}
+{"id":"o3","family":"ops","type":"howto","text":"как развернуть инструкция"}
+{"id":"o4","family":"ops","type":"error","text":"ошибка инцидент повтор"}
+
