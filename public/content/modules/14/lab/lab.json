@@ -5,20 +5,39 @@
   "minutes": 480,
   "markdownPath": "lab.md",
   "files": [
-    { "name": "README.md", "path": "README.md", "kind": "doc" },
-    { "name": "docs.jsonl", "path": "docs.jsonl", "kind": "data" },
-    { "name": "rag.py", "path": "starter/rag.py", "kind": "code" },
-    { "name": "test_rag.py", "path": "starter/test_rag.py", "kind": "code" }
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "kind": "doc"
+    },
+    {
+      "name": "docs.jsonl",
+      "path": "docs.jsonl",
+      "kind": "data"
+    },
+    {
+      "name": "rag.py",
+      "path": "starter/rag.py",
+      "kind": "code"
+    },
+    {
+      "name": "test_rag.py",
+      "path": "starter/test_rag.py",
+      "kind": "code"
+    }
   ],
   "referencePath": "reference/rag.py",
   "reportPrompt": "Опишите, в каких случаях фиксированное окно теряет ответ и как вы это обнаружили.",
-  "expectedMarkers": ["answered:2", "refused:1", "outdated:1"],
+  "expectedMarkers": [
+    "sentence:",
+    "window:",
+    "/2"
+  ],
   "rubric": [
     "CLI запускается командой python -m rag",
-    "Параграфное разбиение находит эталон чаще фиксированного",
+    "Для обеих стратегий приведено число найденных доказательств из двух",
     "Для промахов указано, где потерялся ответ",
-    "Число параграфных чанков меньше фиксированных",
+    "Проверены неизвестный вопрос и ограничение версии",
     "Заполнен отчёт"
   ]
 }
-

@@ -25,11 +25,11 @@ def baseline_no_search(questions):
 def main():
     questions = load_questions("questions.jsonl")
     dev, test = split(questions)
-    correct = baseline_no_search(test)
+    correct = baseline_no_search(dev)
     print(f"Questions: {len(questions)}")
     print(f"Dev: {len(dev)}")
     print(f"Test: {len(test)}")
-    print(f"Baseline (no search): {correct}/{len(test)}")
+    print(f"Always refuse (dev): {correct}/{len(dev)}")
     print("Protocol: eval-v1")
     return 0
 

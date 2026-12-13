@@ -1,11 +1,13 @@
-"""RAG на корпусе с цитатами и отказом (эталон)."""
+"""Extractive baseline: сравнение покрытия доказательств без LLM."""
 
 import json
 import os
+import re
 
 
 def load(path):
-    return [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
+    with open(path, encoding="utf-8") as file:
+        return [json.loads(line) for line in file if line.strip()]
 
 
 def load_corpus():
@@ -16,35 +18,40 @@ def load_corpus():
             if name.endswith(".md") and name != "README.md":
                 path = os.path.join(dirpath, name)
                 text = open(path, encoding="utf-8").read()
-                version = 2 if "v2" in name or "adr" in name or "migration" in name else 1
+                version = 2 if ("v2" in name or "adr" in name or "migration" in name) else 1
                 docs.append({"id": os.path.splitext(name)[0], "version": version, "text": text})
     return docs
 
 
-def chunks(doc):
-    return [part.strip() for part in doc["text"].split(". ") if part.strip()]
+def chunks(doc, size=None):
+    text = doc["text"]
+    if size is None:
+        return [part.strip() for part in re.split(r"(?<=\.)\s+", text) if part.strip()]
+    words = text.split()
+    return [" ".join(words[i:i + size]) for i in range(0, len(words), size)]
 
 
-def retrieve(docs, query):
-    qt = set(query.lower().split())
-    best = None
-    best_score = -1
+def terms(text):
+    return set(re.findall(r"\w+", text.lower())) - {"что", "в", "какой", "и"}
+
+
+def answer(docs, query, min_version=1, size=None):
+    match = re.search(r"верси[яи]\s+(\d+)", query.lower())
+    version = int(match.group(1)) if match else None
+    if version is not None and version < min_version:
+        return {"status": "outdated"}
+    candidates = []
     for doc in docs:
-        for chunk in chunks(doc):
-            score = len(qt & set(chunk.lower().split()))
-            if score > best_score:
-                best_score = score
-                best = (doc, chunk)
-    return best, best_score
-
-
-def answer(docs, query, min_version=1):
-    (doc, chunk), score = retrieve(docs, query)
-    if score == 0:
-        return {"status": "refused", "text": "Недостаточно данных. Уточните вопрос."}
-    if doc["version"] < min_version:
-        return {"status": "outdated", "text": "Найден фрагмент устаревшей версии.", "citation": doc["id"]}
-    return {"status": "answered", "text": chunk, "citation": doc["id"]}
+        if doc["version"] < min_version or (version is not None and doc["version"] != version):
+            continue
+        for index, part in enumerate(chunks(doc, size)):
+            score = len(terms(query) & terms(part))
+            if score:
+                candidates.append((score, doc["id"], index, part))
+    if not candidates:
+        return {"status": "refused"}
+    _, doc_id, index, text = max(candidates)
+    return {"status": "answered", "citation": doc_id, "index": index, "text": text}
 
 
 def main():

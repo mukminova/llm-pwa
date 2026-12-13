@@ -6,6 +6,19 @@ import { Breadcrumb, CodeBlock, Loading, MarkdownView, NotePanel } from '../comp
 import { testPassed } from '../domain/progress';
 import type { LabContent, LessonContent, TestContent } from '../domain/types';
 
+// Shuffle presentation only. Saved attempts and radio values use the original index.
+function displayOrder<T>(options: readonly T[], key: string) {
+  const rows = options.map((option, index) => ({ option, index }));
+  let seed = 2166136261;
+  for (const char of key) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619);
+  for (let i = rows.length - 1; i > 0; i--) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const j = Math.floor((seed / 4294967296) * (i + 1));
+    [rows[i], rows[j]] = [rows[j], rows[i]];
+  }
+  return rows;
+}
+
 function useItem() {
   const { moduleId = '', itemId = '' } = useParams();
   const state = useAppState();
@@ -71,7 +84,7 @@ function LessonView({ itemId, moduleId, content, markdown }: {
             <div className="exercise-label">Упражнение</div>
             <p>{content.exercise.prompt}</p>
             {content.exercise.code && <CodeBlock code={content.exercise.code} label="python" />}
-            {content.exercise.options.map((option, index) => (
+            {displayOrder(content.exercise.options, itemId + content.exercise.prompt).map(({ option, index }) => (
               <label className={`option${submitted && passed && index === content.exercise.correctIndex ? ' correct' : ''}${submitted && !passed && index === selected ? ' wrong' : ''}`} key={index}>
                 <input type="radio" name="exercise" value={index} checked={selected === index} onChange={() => setSelected(index)} />
                 <span>{option}</span>
@@ -94,7 +107,7 @@ function LessonView({ itemId, moduleId, content, markdown }: {
             <section className="question-block" key={qIndex}>
               <div className="question-label">Вопрос {qIndex + 1}</div>
               <p>{question.prompt}</p>
-              {question.options.map((option, index) => (
+              {displayOrder(question.options, itemId + question.prompt).map(({ option, index }) => (
                 <label className={`option${reviewDone[qIndex] ? (index === question.correctIndex ? ' correct' : index === answers[qIndex] ? ' wrong' : '') : ''}`} key={index}>
                   <input type="radio" name={`q${qIndex}`} value={index} checked={answers[qIndex] === index}
                     onChange={() => setAnswers((prev) => ({ ...prev, [qIndex]: index }))} disabled={reviewDone[qIndex]} />
@@ -183,7 +196,7 @@ function TestView({ itemId, moduleId, content }: { itemId: string; moduleId: str
               <section className="question-block" key={qIndex}>
                 <div className="question-label">Вопрос {qIndex + 1} из {content.questions.length}</div>
                 <p>{question.prompt}</p>
-                {question.options.map((option, index) => (
+                {displayOrder(question.options, itemId + question.prompt).map(({ option, index }) => (
                   <label className="option" key={index}>
                     <input type="radio" name={`q${qIndex}`} value={index} checked={answers[qIndex] === index}
                       onChange={() => setAnswers((prev) => ({ ...prev, [qIndex]: index }))} />
@@ -201,7 +214,7 @@ function TestView({ itemId, moduleId, content }: { itemId: string; moduleId: str
               <section className="question-block" key={qIndex}>
                 <div className="question-label">Вопрос {qIndex + 1} · {shown && shown.answers[qIndex] === question.correctIndex ? 'верно' : 'неверно'}</div>
                 <p>{question.prompt}</p>
-                {question.options.map((option, index) => (
+                {displayOrder(question.options, itemId + question.prompt).map(({ option, index }) => (
                   <div className={`option${index === question.correctIndex ? ' correct' : ''}${shown && index === shown.answers[qIndex] && index !== question.correctIndex ? ' wrong' : ''}`} key={index}>
                     <div><strong>{option.text}</strong></div>
                     <div className="muted">{option.explanation}</div>

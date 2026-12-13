@@ -1,36 +1,43 @@
-"""Финальный отчёт (эталон)."""
+"""Paired assessment of independently graded responses."""
+import json
+import sys
 
 
-def evaluate(questions, system):
-    correct = 0
-    refused = 0
-    for question in questions:
-        if question["fragment"] is None:
-            refused += 1
-        elif system == "rag":
-            correct += 1
-    return correct, refused
+def evaluate(rows, system):
+    correct = refused = appropriate = 0
+    for row in rows:
+        expected = row["expected"]
+        result = row[system]
+        action = result["action"]
+        for value in (expected, action):
+            if value not in ("answer", "clarify", "refuse"):
+                raise ValueError("unknown action")
+        if type(result["verified"]) is not bool:
+            raise ValueError("expected boolean grade")
+        correct += int(action == expected and result["verified"])
+        refused += int(action == "refuse")
+        appropriate += int(expected == "refuse" and action == "refuse" and result["verified"])
+    return correct, refused, appropriate
 
 
-def adr():
-    return {"context": "нужны актуальные факты", "decision": "RAG с цитатами", "consequences": "нужен индекс и проверка источников"}
-
-
-def rubric():
-    return ["запуск по README", "воспроизводимый отчёт", "проверяемые ссылки", "тест повторной доставки", "план отката"]
+def report(rows):
+    if len(rows) != 30 or len({r["id"] for r in rows}) != 30:
+        raise ValueError("expected 30 distinct ids")
+    needed = sum(r["expected"] == "refuse" for r in rows)
+    results = []
+    for key, name in (("plain", "No-search"), ("rag", "RAG")):
+        correct, refused, appropriate = evaluate(rows, key)
+        rate = f"{appropriate}/{needed}" if needed else "n/a"
+        results.append(f"{name}: {correct}/30, refusals {refused}/30, appropriate refusals {rate}")
+    return results
 
 
 def main():
-    questions = [{"fragment": f"doc-{i}" if i % 4 else None} for i in range(30)]
-    no_search = evaluate(questions, "no-search")
-    rag = evaluate(questions, "rag")
-    print(f"No-search: {no_search[0]}/30 (refusals {no_search[1]})")
-    print(f"RAG: {rag[0]}/30 (refusals {rag[1]})")
-    print("ADR OK" if all(k in adr() for k in ("context", "decision", "consequences")) else "ADR FAIL")
-    print("Rubric OK" if len(rubric()) >= 5 else "Rubric FAIL")
-    return 0
+    with open(sys.argv[1], encoding="utf-8") as file:
+        rows = [json.loads(line) for line in file if line.strip()]
+    for line in report(rows):
+        print(line)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
-
+    main()

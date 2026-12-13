@@ -27,9 +27,17 @@ def test_outdated():
     assert result["status"] == "outdated"
 
 
+def test_evidence():
+    docs = rag.load(path())
+    q = "какой ключ дедупликации"
+    assert "id и version" in rag.answer(docs, q, 2)["text"]
+    assert "id и version" not in rag.answer(docs, q, 2, 4)["text"]
+    assert rag.answer([], q)["status"] == "refused"
+
+
 if __name__ == "__main__":
-    for test in [test_answer_with_citation, test_refusal, test_outdated]:
+    for test in [test_answer_with_citation, test_refusal, test_outdated, test_evidence]:
         test()
         print(f"OK {test.__name__}")
-    print("Пройдено тестов: 3")
+    print("Пройдено тестов: 4")
 

@@ -12,11 +12,11 @@
   ],
   "referencePath": "reference/eval.py",
   "reportPrompt": "Опишите, почему dev/test разделяются внутри групп, а не по всему набору.",
-  "expectedMarkers": ["questions:60", "dev:30", "test:30", "baseline(nosearch):10/30", "protocol:eval-v1"],
+  "expectedMarkers": ["questions:60", "dev:30", "test:30", "alwaysrefuse(dev):10/30", "protocol:eval-v1"],
   "rubric": [
     "CLI запускается командой python -m eval",
     "Всего 60 вопросов, dev и test по 30",
-    "Baseline abstain равен 0.33",
+    "На dev постоянный отказ верен в 10 из 30 случаев",
     "Группы распределены поровну внутри dev/test",
     "Заполнен отчёт"
   ]

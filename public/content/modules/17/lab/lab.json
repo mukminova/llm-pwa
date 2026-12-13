@@ -5,19 +5,35 @@
   "minutes": 480,
   "markdownPath": "lab.md",
   "files": [
-    { "name": "README.md", "path": "README.md", "kind": "doc" },
-    { "name": "infer.py", "path": "starter/infer.py", "kind": "code" },
-    { "name": "test_infer.py", "path": "starter/test_infer.py", "kind": "code" }
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "kind": "doc"
+    },
+    {
+      "name": "infer.py",
+      "path": "starter/infer.py",
+      "kind": "code"
+    },
+    {
+      "name": "test_infer.py",
+      "path": "starter/test_infer.py",
+      "kind": "code"
+    }
   ],
   "referencePath": "reference/infer.py",
-  "reportPrompt": "Опишите, почему больший батч повышает throughput, но растят TTFT и память.",
-  "expectedMarkers": ["batch1:", "batch8:", "throughput:120", "memoryestimate:2.15"],
+  "reportPrompt": "Сравните медианы серий и объясните влияние размера батча на время первого токена и пропускную способность.",
+  "expectedMarkers": [
+    "batch1:",
+    "batch8:",
+    "throughput:",
+    "memoryestimate:"
+  ],
   "rubric": [
     "CLI запускается командой python -m infer",
     "Оба батча обработаны, p95 посчитан",
-    "Throughput больше у батча 8",
+    "Сравнены пять повторов с одинаковым числом новых токенов",
     "Память KV растёт с батчем",
     "Заполнен отчёт"
   ]
 }
-
