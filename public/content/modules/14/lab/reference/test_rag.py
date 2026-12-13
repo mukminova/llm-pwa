@@ -10,20 +10,20 @@ def path():
 
 
 def test_answer_with_citation():
-    docs = rag.load(path())
-    result = rag.answer(docs, "что возвращает повторная доставка в версии 2", 2)
+    docs = rag.load_corpus()
+    result = rag.answer(docs, "какой код ошибки валидации", 2)
     assert result["status"] == "answered" and result["citation"] == "api-v2"
 
 
 def test_refusal():
-    docs = rag.load(path())
+    docs = rag.load_corpus()
     result = rag.answer(docs, "какой курс доллара", 1)
     assert result["status"] == "refused"
 
 
 def test_outdated():
-    docs = rag.load(path())
-    result = rag.answer(docs, "что возвращает повторная доставка в версии 1", 2)
+    docs = rag.load_corpus()
+    result = rag.answer(docs, "какие поля события версия 1", 2)
     assert result["status"] == "outdated"
 
 

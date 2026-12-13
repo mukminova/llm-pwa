@@ -1,10 +1,24 @@
 """RAG на корпусе с цитатами и отказом (эталон)."""
 
 import json
+import os
 
 
 def load(path):
     return [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
+
+
+def load_corpus():
+    root = os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "corpus")
+    docs = []
+    for dirpath, _, names in os.walk(root):
+        for name in sorted(names):
+            if name.endswith(".md") and name != "README.md":
+                path = os.path.join(dirpath, name)
+                text = open(path, encoding="utf-8").read()
+                version = 2 if "v2" in name or "adr" in name or "migration" in name else 1
+                docs.append({"id": os.path.splitext(name)[0], "version": version, "text": text})
+    return docs
 
 
 def chunks(doc):
@@ -34,12 +48,12 @@ def answer(docs, query, min_version=1):
 
 
 def main():
-    docs = load("docs.jsonl")
+    docs = load_corpus()
     queries = [
-        ("что возвращает повторная доставка в версии 2", 2),
+        ("какой код ошибки валидации", 2),
         ("какой ключ дедупликации", 2),
         ("какой курс доллара", 1),
-        ("что возвращает повторная доставка в версии 1", 2),
+        ("какие поля события версия 1", 2),
     ]
     results = [answer(docs, q, v) for q, v in queries]
     print(f"Answered: {sum(1 for r in results if r['status'] == 'answered')}")

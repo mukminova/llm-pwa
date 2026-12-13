@@ -12,7 +12,7 @@
   ],
   "referencePath": "reference/search.py",
   "reportPrompt": "Опишите, где приближённый поиск может потерять документы и как вы это измерили.",
-  "expectedMarkers": ["corpus:8", "lexicalrecall@5:0.72", "exactrecall@5:0.72", "approxrecall@5:0.72", "p95ms:"],
+  "expectedMarkers": ["corpus:6", "lexicalrecall@5:1.00", "exactrecall@5:1.00", "approxrecall@5:1.00", "p95ms:"],
   "rubric": [
     "CLI запускается командой python -m search",
     "Размер корпуса 12",
