@@ -8,6 +8,7 @@ import ItemPage from './pages/ItemPage';
 import DiagnosticsPage from './pages/DiagnosticsPage';
 import { AboutPage, GuidePage, NotFoundPage, PracticePage, ProgressPage, SettingsPage } from './pages/OtherPages';
 import SimulatorsPage from './pages/SimulatorsPage';
+import PortfolioPage from './pages/PortfolioPage';
 
 function Nav() {
   const links = [
@@ -16,6 +17,7 @@ function Nav() {
     ['/progress', 'Прогресс'],
     ['/settings', 'Настройки'],
     ['/simulators', 'Симуляторы'],
+    ['/portfolio', 'Портфолио'],
   ];
   return (
     <header className="topnav">
@@ -128,6 +130,7 @@ export default function App() {
           <Route path="/progress" element={<ProgressPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/simulators" element={<SimulatorsPage />} />
+          <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

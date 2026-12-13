@@ -1,6 +1,7 @@
 """Extractive baseline. Compare evidence coverage, without an LLM."""
 import json
 import re
+import os
 
 
 def load(path):
@@ -15,6 +16,21 @@ def chunks(doc, size=None):
     words = text.split()
     return [" ".join(words[i:i+size]) for i in range(0, len(words), size)]
 
+def load_corpus():
+    root = os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "corpus")
+    docs = []
+    for dirpath, _, names in os.walk(root):
+        for name in sorted(names):
+            if name.endswith(".md") and name != "README.md":
+                path = os.path.join(dirpath, name)
+                text = open(path, encoding="utf-8").read()
+                version = 2 if "v2" in name or "adr" in name or "migration" in name else 1
+                docs.append({"id": os.path.splitext(name)[0], "version": version, "text": text})
+    return docs
+
+
+def chunks(doc):
+    return [part.strip() for part in doc["text"].split(". ") if part.strip()]
 
 def terms(text):
     return set(re.findall(r"\w+", text.lower())) - {"что", "в", "какой", "и"}
@@ -46,6 +62,12 @@ def main():
         ("какой ключ дедупликации", 2, "adr-001", "id и version"),
         ("какой курс доллара", 1, None, None),
         ("что возвращает повторная доставка в версии 1", 2, None, None),
+    docs = load_corpus()
+    queries = [
+        ("какой код ошибки валидации", 2),
+        ("какой ключ дедупликации", 2),
+        ("какой курс доллара", 1),
+        ("какие поля события версия 1", 2),
     ]
     for name, size in (("Sentence", None), ("Window", 4)):
         hits = 0

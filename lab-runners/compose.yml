@@ -1,0 +1,16 @@
+services:
+  inference:
+    build:
+      context: ./inference
+    ports:
+      - "8000:8000"
+  kotlin:
+    build:
+      context: ./kotlin
+    ports:
+      - "8080:8080"
+    environment:
+      - INFERENCE_URL=http://inference:8000
+    depends_on:
+      - inference
+

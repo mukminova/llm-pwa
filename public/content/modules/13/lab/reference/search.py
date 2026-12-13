@@ -2,6 +2,7 @@
 
 import json
 import math
+import os
 import random
 import time
 from collections import Counter
@@ -9,6 +10,18 @@ from collections import Counter
 
 def load_docs(path):
     return [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
+
+
+def load_corpus():
+    root = os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "corpus")
+    docs = []
+    for dirpath, _, names in os.walk(root):
+        for name in sorted(names):
+            if name.endswith(".md") and name != "README.md":
+                path = os.path.join(dirpath, name)
+                text = open(path, encoding="utf-8").read()
+                docs.append({"id": os.path.splitext(name)[0], "text": text})
+    return docs
 
 
 def tokenize(text):
@@ -99,12 +112,12 @@ def p95(values):
 
 
 def main():
-    docs = load_docs("docs.jsonl")
+    docs = load_corpus()
     vectors = build_tfidf(docs)
     queries = {
-        "повторная доставка версия": ["api-v1", "api-v2", "adr-001", "inc-001"],
-        "миграция версия 2": ["migration", "api-v2", "inc-002"],
-        "ошибка валидации 422": ["api-v2", "migration"],
+        "повторная доставка версия": ["api-v1", "api-v2", "adr-001-repeat-delivery"],
+        "миграция версия 2": ["migration-v1-v2", "api-v2"],
+        "ошибка валидации 422": ["api-v2"],
     }
     latencies = []
     for query in queries:

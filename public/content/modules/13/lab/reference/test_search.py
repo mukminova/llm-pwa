@@ -10,17 +10,17 @@ def path():
 
 
 def test_corpus():
-    assert len(search.load_docs(path())) == 8
+    assert len(search.load_corpus()) == 6
 
 
 def test_tfidf_dims():
-    docs = search.load_docs(path())
+    docs = search.load_corpus()
     vectors, vocab = search.build_tfidf(docs)
     assert all(len(vec) == len(vocab) for vec in vectors.values())
 
 
 def test_recall_range():
-    docs = search.load_docs(path())
+    docs = search.load_corpus()
     vectors = search.build_tfidf(docs)
     ranked = search.exact_topk(docs, "повторная доставка", vectors)
     assert 0 <= search.recall_at_k(ranked, ["api-v1", "api-v2", "adr-001"]) <= 1
