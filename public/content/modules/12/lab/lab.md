@@ -12,7 +12,8 @@
 python3 -m eval
 ```
 
-Вывод должен содержать `Dev: 30`, `Test: 30` и `Baseline abstain: 0.33`.
+Вывод должен содержать `Questions: 60`, `Dev: 30`, `Test: 30`,
+`Baseline (no search): 10/30` и `Protocol: eval-v1`.
 
 ## Шаги
 

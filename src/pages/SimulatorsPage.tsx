@@ -38,6 +38,9 @@ export default function SimulatorsPage() {
   const [tp, setTp] = useState(6);
   const [fp, setFp] = useState(4);
   const [fn, setFn] = useState(6);
+  const [rankOrder, setRankOrder] = useState(['A', 'B', 'C']);
+  const [rankPrediction, setRankPrediction] = useState('');
+  const [rankShow, setRankShow] = useState(false);
 
   const parsed = logits.split(',').map((value) => Number(value.trim())).filter((value) => Number.isFinite(value));
   const probs = parsed.length ? softmax(parsed) : [];
@@ -53,9 +56,14 @@ export default function SimulatorsPage() {
   const secondRow = attn.output[1]?.[0];
   const predictionNumber = Number(prediction);
   const predictionCorrect = prediction.trim() !== '' && Number.isFinite(predictionNumber) && Math.abs(predictionNumber - secondRow) < 0.01;
-  const precision = tp / (tp + fp);
-  const recall = tp / (tp + fn);
-  const f1 = 2 * precision * recall / (precision + recall);
+  const precision = tp + fp > 0 ? tp / (tp + fp) : 0;
+  const recall = tp + fn > 0 ? tp / (tp + fn) : 0;
+  const f1 = precision + recall > 0 ? 2 * precision * recall / (precision + recall) : 0;
+  const relevant = new Set(['B', 'D']);
+  const top3 = rankOrder.slice(0, 3);
+  const recallAt3 = relevant.size > 0 ? top3.filter((doc) => relevant.has(doc)).length / relevant.size : 0;
+  const mrr = Math.max(0, ...rankOrder.map((doc, index) => (relevant.has(doc) ? 1 / (index + 1) : 0)));
+  const rankPredictionNumber = Number(rankPrediction);
 
   return (
     <div className="panel">
@@ -114,6 +122,42 @@ export default function SimulatorsPage() {
           <label className="field-label">FN<input className="field" type="number" value={fn} onChange={(event) => setFn(Number(event.target.value))} /></label>
         </div>
         <p>Precision: {precision.toFixed(3)} · Recall: {recall.toFixed(3)} · F1: {f1.toFixed(3)}</p>
+      </section>
+
+      <section className="module-section">
+        <h2>Тренажёр выдачи</h2>
+        <p>Релевантные документы: B и D. Переставьте выдачу и предскажите Recall@3 и MRR.</p>
+        <div className="data-actions">
+          {rankOrder.map((doc, index) => (
+            <span key={doc} className="day-picker">
+              <span>{index + 1}. {doc}</span>
+              <button className="btn" type="button" disabled={index === 0} onClick={() => {
+                const next = [...rankOrder];
+                [next[index - 1], next[index]] = [next[index], next[index - 1]];
+                setRankOrder(next);
+                setRankShow(false);
+              }}>↑</button>
+              <button className="btn" type="button" disabled={index === rankOrder.length - 1} onClick={() => {
+                const next = [...rankOrder];
+                [next[index], next[index + 1]] = [next[index + 1], next[index]];
+                setRankOrder(next);
+                setRankShow(false);
+              }}>↓</button>
+            </span>
+          ))}
+        </div>
+        <label className="field-label">Прогноз Recall@3</label>
+        <input className="field" value={rankPrediction} onChange={(event) => setRankPrediction(event.target.value)} placeholder="например, 0.5" />
+        <button className="btn primary" type="button" onClick={() => setRankShow(true)}>Показать расчёт</button>
+        {rankShow && (
+          <p className="muted">
+            Recall@3 = {recallAt3.toFixed(2)} · MRR = {mrr.toFixed(2)}.
+            Ваш прогноз Recall@3: {rankPrediction || '—'}
+            {rankPrediction.trim() && Number.isFinite(rankPredictionNumber)
+              ? (Math.abs(rankPredictionNumber - recallAt3) < 0.01 ? ' — верно' : ' — неверно')
+              : ''}.
+          </p>
+        )}
       </section>
     </div>
   );

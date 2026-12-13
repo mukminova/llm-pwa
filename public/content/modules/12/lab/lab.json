@@ -6,12 +6,13 @@
   "markdownPath": "lab.md",
   "files": [
     { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "questions.jsonl", "path": "questions.jsonl", "kind": "data" },
     { "name": "eval.py", "path": "starter/eval.py", "kind": "code" },
     { "name": "test_eval.py", "path": "starter/test_eval.py", "kind": "code" }
   ],
   "referencePath": "reference/eval.py",
   "reportPrompt": "Опишите, почему dev/test разделяются внутри групп, а не по всему набору.",
-  "expectedMarkers": ["dev:30", "test:30", "baselineabstain:0.33"],
+  "expectedMarkers": ["questions:60", "dev:30", "test:30", "baseline(nosearch):10/30", "protocol:eval-v1"],
   "rubric": [
     "CLI запускается командой python -m eval",
     "Всего 60 вопросов, dev и test по 30",

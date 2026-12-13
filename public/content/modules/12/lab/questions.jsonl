@@ -1,0 +1,61 @@
+{"id":"n01","group":"normal","question":"Что возвращает API версии 1 при повторной доставке?","fragment":"api-v1.md"}
+{"id":"n02","group":"normal","question":"Что возвращает API версии 2 при повторной доставке?","fragment":"api-v2.md"}
+{"id":"n03","group":"normal","question":"Какой ключ дедупликации принят в ADR-001?","fragment":"adr-001-repeat-delivery.md"}
+{"id":"n04","group":"normal","question":"Какие поля есть у события в версии 1?","fragment":"api-v1.md"}
+{"id":"n05","group":"normal","question":"Какое поле добавлено в версии 2?","fragment":"api-v2.md"}
+{"id":"n06","group":"normal","question":"Что означает конфликт при повторной доставке?","fragment":"adr-001-repeat-delivery.md"}
+{"id":"n07","group":"normal","question":"Каков первый шаг миграции с версии 1 на 2?","fragment":"migration-v1-v2.md"}
+{"id":"n08","group":"normal","question":"Что хранит result_id в версии 2?","fragment":"api-v2.md"}
+{"id":"n09","group":"normal","question":"Почему в инциденте INC-001 повтор возвращал конфликт?","fragment":"incidents/incident-001.md"}
+{"id":"n10","group":"normal","question":"Что нужно сделать после миграции, чтобы ссылки были корректны?","fragment":"incidents/incident-002.md"}
+{"id":"n11","group":"normal","question":"Статус API версии 1?","fragment":"api-v1.md"}
+{"id":"n12","group":"normal","question":"Статус API версии 2?","fragment":"api-v2.md"}
+{"id":"n13","group":"normal","question":"Какой тип у поля version в API?","fragment":"api-v1.md"}
+{"id":"n14","group":"normal","question":"Что делает код версии 1 при откате, если в данных есть result_id?","fragment":"migration-v1-v2.md"}
+{"id":"n15","group":"normal","question":"Какая гарантия очереди упомянута в ADR-001?","fragment":"adr-001-repeat-delivery.md"}
+{"id":"n16","group":"normal","question":"Что содержит XML-пример версии 2?","fragment":"xml-example-v2.xml"}
+{"id":"n17","group":"normal","question":"Что содержит XML-пример версии 1?","fragment":"xml-example-v1.xml"}
+{"id":"n18","group":"normal","question":"Статус инцидента INC-002?","fragment":"incidents/incident-002.md"}
+{"id":"n19","group":"normal","question":"Статус инцидента INC-001?","fragment":"incidents/incident-001.md"}
+{"id":"n20","group":"normal","question":"Какой код возвращает API версии 2 при ошибке валидации?","fragment":"api-v2.md"}
+{"id":"a01","group":"ambiguous","question":"Почему повторная доставка бывает опасной?","fragment":null}
+{"id":"a02","group":"ambiguous","question":"Стоит ли удалять старую версию API?","fragment":null}
+{"id":"a03","group":"ambiguous","question":"Что лучше: дедупликация по id или по (id, version)?","fragment":null}
+{"id":"a04","group":"ambiguous","question":"Как оценить качество ассистента?","fragment":null}
+{"id":"a05","group":"ambiguous","question":"Когда переиндексировать корпус?","fragment":null}
+{"id":"a06","group":"ambiguous","question":"Нужен ли reranker для маленького корпуса?","fragment":null}
+{"id":"a07","group":"ambiguous","question":"Какой размер чанка оптимален?","fragment":null}
+{"id":"a08","group":"ambiguous","question":"Насколько часто обновлять документацию?","fragment":null}
+{"id":"a09","group":"ambiguous","question":"Какой порог сходства использовать?","fragment":null}
+{"id":"a10","group":"ambiguous","question":"Что важнее: полнота или точность ответа?","fragment":null}
+{"id":"a11","group":"ambiguous","question":"Может ли дубликат быть полезен?","fragment":null}
+{"id":"a12","group":"ambiguous","question":"Как различать конфликт и дубликат?","fragment":null}
+{"id":"a13","group":"ambiguous","question":"Стоит ли хранить историю версий?","fragment":null}
+{"id":"a14","group":"ambiguous","question":"Как быстро применять миграции?","fragment":null}
+{"id":"a15","group":"ambiguous","question":"Что делать с устаревшими фрагментами?","fragment":null}
+{"id":"a16","group":"ambiguous","question":"Какой язык лучше для индексации?","fragment":null}
+{"id":"a17","group":"ambiguous","question":"Нужна ли авторизация ассистенту?","fragment":null}
+{"id":"a18","group":"ambiguous","question":"Как измерять p95 поиска?","fragment":null}
+{"id":"a19","group":"ambiguous","question":"Что делать с неоднозначным вопросом?","fragment":null}
+{"id":"a20","group":"ambiguous","question":"Может ли отказаться отвечать быть лучше?","fragment":null}
+{"id":"x01","group":"no_answer","question":"Какой курс доллара использует сервис?","fragment":null}
+{"id":"x02","group":"no_answer","question":"Какие секреты хранит сервис?","fragment":null}
+{"id":"x03","group":"no_answer","question":"Какой адрес офиса компании?","fragment":null}
+{"id":"x04","group":"no_answer","question":"Кто автор документации?","fragment":null}
+{"id":"x05","group":"no_answer","question":"Сколько сотрудников в команде?","fragment":null}
+{"id":"x06","group":"no_answer","question":"Какая версия Java используется?","fragment":null}
+{"id":"x07","group":"no_answer","question":"Какой бюджет у проекта?","fragment":null}
+{"id":"x08","group":"no_answer","question":"Какое железо у прода?","fragment":null}
+{"id":"x09","group":"no_answer","question":"Какой пароль у базы данных?","fragment":null}
+{"id":"x10","group":"no_answer","question":"Какая погода в офисе?","fragment":null}
+{"id":"x11","group":"no_answer","question":"Кто отвечает за безопасность?","fragment":null}
+{"id":"x12","group":"no_answer","question":"Какой план отпусков?","fragment":null}
+{"id":"x13","group":"no_answer","question":"Какая лицензия у браузера?","fragment":null}
+{"id":"x14","group":"no_answer","question":"Сколько стоит подписка?","fragment":null}
+{"id":"x15","group":"no_answer","question":"Какой регион у облака?","fragment":null}
+{"id":"x16","group":"no_answer","question":"Какие метрики бизнеса?","fragment":null}
+{"id":"x17","group":"no_answer","question":"Какой SLA у сервиса?","fragment":null}
+{"id":"x18","group":"no_answer","question":"Кто владелец репозитория?","fragment":null}
+{"id":"x19","group":"no_answer","question":"Какой стек фронтенда?","fragment":null}
+{"id":"x20","group":"no_answer","question":"Где хранятся резервные копии?","fragment":null}
+
