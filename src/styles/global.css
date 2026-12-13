@@ -167,6 +167,29 @@ textarea.field { resize: vertical; min-height: 120px; font-family: var(--mono); 
 .note-panel-head h3 { margin: 0; }
 .note-area { margin-top: 10px; }
 
+.pwa-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--accent-soft);
+  color: var(--ink);
+  padding: 10px 16px;
+  font-size: 15px;
+}
+
+.data-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px 0 16px;
+}
+
+.data-actions .btn {
+  cursor: pointer;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

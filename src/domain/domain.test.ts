@@ -137,5 +137,11 @@ describe('markdown', () => {
     expect(html).not.toContain('<script>');
     expect(html).toContain('&lt;script&gt;');
   });
+
+  it('рендерит KaTeX-формулы', () => {
+    const html = renderMarkdown('Формула $\\frac{a}{b}$ и $\\|v\\|_2$');
+    expect(html).toContain('katex');
+    expect(html).toContain('frac');
+  });
 });
 

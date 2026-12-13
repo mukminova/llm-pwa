@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { useAppState } from './state';
 import CoursePage from './pages/CoursePage';
@@ -23,6 +23,40 @@ function Nav() {
       </nav>
     </header>
   );
+}
+
+function PwaBanner() {
+  const [needRefresh, setNeedRefresh] = useState(false);
+  const [offlineReady, setOfflineReady] = useState(false);
+
+  useEffect(() => {
+    const onRefresh = () => setNeedRefresh(true);
+    const onReady = () => setOfflineReady(true);
+    window.addEventListener('pwa-need-refresh', onRefresh);
+    window.addEventListener('pwa-offline-ready', onReady);
+    return () => {
+      window.removeEventListener('pwa-need-refresh', onRefresh);
+      window.removeEventListener('pwa-offline-ready', onReady);
+    };
+  }, []);
+
+  if (needRefresh) {
+    return (
+      <div className="pwa-banner">
+        <span>Доступна новая версия приложения.</span>
+        <button className="btn" type="button" onClick={() => window.location.reload()}>Обновить</button>
+      </div>
+    );
+  }
+  if (offlineReady) {
+    return (
+      <div className="pwa-banner">
+        <span>Приложение готово к работе без сети.</span>
+        <button className="btn" type="button" onClick={() => setOfflineReady(false)}>Понятно</button>
+      </div>
+    );
+  }
+  return null;
 }
 
 export default function App() {
@@ -68,6 +102,7 @@ export default function App() {
     <>
       <a className="skip-link" href="#main">К содержанию</a>
       <Nav />
+      <PwaBanner />
       <main id="main">
         <Routes>
           <Route path="/" element={<CoursePage />} />

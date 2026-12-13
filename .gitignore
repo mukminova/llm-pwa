@@ -1,4 +1,5 @@
 /.idea/
+recom.md
 *.tsbuildinfo
 __pycache__/
 *.pyc

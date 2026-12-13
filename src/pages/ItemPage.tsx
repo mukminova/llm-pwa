@@ -295,7 +295,8 @@ function LabView({ itemId, moduleId, content, markdown }: { itemId: string; modu
         {tab === 'check' && <div className="tab-panel">
           <button className="btn primary" type="button" onClick={check}>Проверить</button>
           {results && <ul className="check-list">{results.map((row) => <li key={row}>{row}</li>)}</ul>}
-          {results && results[results.length - 1] === 'Все условия выполнены' && (
+          {state.completedIds.has(itemId) && <div className="feedback ok">Лабораторная пройдена</div>}
+          {!state.completedIds.has(itemId) && results && results[results.length - 1] === 'Все условия выполнены' && (
             <button className="btn primary" type="button"
               onClick={() => state.saveLabCompletion(itemId, state.course?.courseVersion ?? '', report, stdout)}>
               Завершить лабораторную
