@@ -1,53 +1,61 @@
-"""RAG на корпусе с цитатами и отказом (эталон)."""
-
+"""Extractive baseline. Compare evidence coverage, without an LLM."""
 import json
+import re
 
 
 def load(path):
-    return [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
+    with open(path, encoding="utf-8") as file:
+        return [json.loads(line) for line in file if line.strip()]
 
 
-def chunks(doc):
-    return [part.strip() for part in doc["text"].split(". ") if part.strip()]
+def chunks(doc, size=None):
+    text = doc["text"]
+    if size is None:
+        return re.split(r"(?<=\.)\s+", text)
+    words = text.split()
+    return [" ".join(words[i:i+size]) for i in range(0, len(words), size)]
 
 
-def retrieve(docs, query):
-    qt = set(query.lower().split())
-    best = None
-    best_score = -1
+def terms(text):
+    return set(re.findall(r"\w+", text.lower())) - {"что", "в", "какой", "и"}
+
+
+def answer(docs, query, min_version=1, size=None):
+    match = re.search(r"версии (\d+)", query.lower())
+    version = int(match[1]) if match else None
+    if version is not None and version < min_version:
+        return {"status": "outdated"}
+    candidates = []
     for doc in docs:
-        for chunk in chunks(doc):
-            score = len(qt & set(chunk.lower().split()))
-            if score > best_score:
-                best_score = score
-                best = (doc, chunk)
-    return best, best_score
-
-
-def answer(docs, query, min_version=1):
-    (doc, chunk), score = retrieve(docs, query)
-    if score == 0:
-        return {"status": "refused", "text": "Недостаточно данных. Уточните вопрос."}
-    if doc["version"] < min_version:
-        return {"status": "outdated", "text": "Найден фрагмент устаревшей версии.", "citation": doc["id"]}
-    return {"status": "answered", "text": chunk, "citation": doc["id"]}
+        if doc["version"] < min_version or (version is not None and doc["version"] != version):
+            continue
+        for i, part in enumerate(chunks(doc, size)):
+            score = len(terms(query) & terms(part))
+            if score:
+                candidates.append((score, doc["id"], i, part))
+    if not candidates:
+        return {"status": "refused"}
+    _, doc_id, index, text = max(candidates)
+    return dict(status="answered", citation=doc_id, index=index, text=text)
 
 
 def main():
     docs = load("docs.jsonl")
-    queries = [
-        ("что возвращает повторная доставка в версии 2", 2),
-        ("какой ключ дедупликации", 2),
-        ("какой курс доллара", 1),
-        ("что возвращает повторная доставка в версии 1", 2),
+    cases = [
+        ("что возвращает повторная доставка в версии 2", 2, "api-v2", "прежний результат"),
+        ("какой ключ дедупликации", 2, "adr-001", "id и version"),
+        ("какой курс доллара", 1, None, None),
+        ("что возвращает повторная доставка в версии 1", 2, None, None),
     ]
-    results = [answer(docs, q, v) for q, v in queries]
-    print(f"Answered: {sum(1 for r in results if r['status'] == 'answered')}")
-    print(f"Refused: {sum(1 for r in results if r['status'] == 'refused')}")
-    print(f"Outdated: {sum(1 for r in results if r['status'] == 'outdated')}")
-    return 0
+    for name, size in (("Sentence", None), ("Window", 4)):
+        hits = 0
+        for q, version, target, phrase in cases:
+            result = answer(docs, q, version, size)
+            print(q, result)
+            if target and result.get("citation") == target and phrase in result.get("text", ""):
+                hits += 1
+        print(f"{name}: {hits}/2")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
-
+    main()

@@ -1,20 +1,15 @@
-"""Тесты эталонного решения."""
-
 import infer
+import math
 
 
-def test_simulate():
-    ttft, tps, p95 = infer.simulate(100, 8)
-    assert ttft > 0 and tps > 0 and p95 >= 0
-
-
-def test_memory_grows_with_batch():
-    assert infer.kv_memory(8) > infer.kv_memory(1)
+def test_measure():
+    assert infer.p95(list(range(20, 0, -1))) == 19
+    assert [i for s in infer.batches(100, 8) for i in range(s.start, s.stop)] == list(range(100))
+    assert math.isclose(infer.kv_memory(1, 2048), 1.073741824)
+    assert infer.kv_memory(8) == 8 * infer.kv_memory(1)
+    assert all(v > 0 for v in infer.benchmark(9, 8))
 
 
 if __name__ == "__main__":
-    for test in [test_simulate, test_memory_grows_with_batch]:
-        test()
-        print(f"OK {test.__name__}")
-    print("Пройдено тестов: 2")
-
+    test_measure()
+    print("OK")

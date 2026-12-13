@@ -1,29 +1,22 @@
-"""Финальный отчёт (стартовый код)."""
+"""Paired assessment of independently graded responses."""
+import json
+import sys
 
 
-def evaluate(questions, system):
-    # TODO: корректные ответы и отказы
+def evaluate(rows, system):
     raise NotImplementedError
 
 
-def adr():
-    # TODO
-    raise NotImplementedError
-
-
-def rubric():
-    # TODO
+def report(rows):
     raise NotImplementedError
 
 
 def main():
-    print("No-search: 0/30")
-    print("RAG: 0/30")
-    print("ADR OK")
-    print("Rubric OK")
-    return 0
+    with open(sys.argv[1], encoding="utf-8") as file:
+        rows = [json.loads(line) for line in file if line.strip()]
+    for line in report(rows):
+        print(line)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
-
+    main()

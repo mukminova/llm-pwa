@@ -19,7 +19,8 @@ def attention_weights(Q, K, V, causal=True):
         scores.append(row)
     weights = []
     for row in scores:
-        exp = [math.exp(x) for x in row]
+        peak = max(row)
+        exp = [math.exp(x - peak) for x in row]
         total = sum(exp)
         weights.append([x / total for x in exp])
     return weights
