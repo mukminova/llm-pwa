@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from './db';
 import { loadCourse } from './content';
+import { completionsForVersion } from './domain/progress';
 import { reviewKey, updateReview } from './domain/reviews';
 import type {
   Attempt,
@@ -65,7 +66,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<AppState>(() => {
     const courseVersion = course?.courseVersion ?? '';
-    const currentCompletions = (completions ?? []).filter((completion) => completion.courseVersion === courseVersion);
+    const currentCompletions = completionsForVersion(completions ?? [], courseVersion);
     const completionByItem = new Map(currentCompletions.map((completion) => [completion.itemId, completion]));
     const completedIds = new Set(currentCompletions.map((completion) => completion.itemId));
     const attemptsByItem = new Map<string, Attempt[]>();

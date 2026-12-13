@@ -44,7 +44,7 @@ npm run check:content
 
 ## Лабораторная «Повторная доставка документа»
 
-Файлы: `content/modules/01/lab/`. Стартовый код — `starter/`, эталон —
+Файлы: `public/content/modules/01/lab/`. Стартовый код — `starter/`, эталон —
 `reference/`. Команда запуска: `python3 -m ingest sample.jsonl` должна дать
 2 принятых, 1 дубликат, 1 конфликт, 2 ошибки.
 

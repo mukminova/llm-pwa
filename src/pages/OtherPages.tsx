@@ -123,15 +123,16 @@ export function SettingsPage() {
   const [form, setForm] = useState(() => scheduleValue(state.settingsByKey));
   if (state.loading || !state.course) return <div className="panel"><p className="muted">Загрузка…</p></div>;
   const schedule: Schedule = scheduleValue(state.settingsByKey);
-  const weeks = totalWeeks(schedule.hoursPerWeek);
+  const weeks = totalWeeks(form.hoursPerWeek);
   const completedModules = state.course.modules.filter((module) => module.published && requiredItems(module).every((item) => state.completedIds.has(item.id))).length;
-  const remaining = remainingWeeks(completedModules, schedule.hoursPerWeek);
-  const finish = endDate(schedule.startDate, completedModules, schedule.hoursPerWeek);
-  const plan = moduleWeekPlan(schedule.hoursPerWeek);
+  const remaining = remainingWeeks(completedModules, form.hoursPerWeek);
+  const finish = endDate(form.startDate, completedModules, form.hoursPerWeek, form.days);
+  const plan = moduleWeekPlan(form.hoursPerWeek);
   const days = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
 
   const save = async () => {
-    const next: Schedule = { ...form, history: [...(schedule.history ?? []), { changedAt: Date.now(), ...form }].slice(-20) };
+    const entry = { changedAt: Date.now(), startDate: form.startDate, days: form.days, hoursPerWeek: form.hoursPerWeek };
+    const next: Schedule = { startDate: form.startDate, days: form.days, hoursPerWeek: form.hoursPerWeek, history: [...(schedule.history ?? []), entry].slice(-20) };
     await state.setSetting('schedule', next);
     setForm(next);
   };

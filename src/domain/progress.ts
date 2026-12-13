@@ -32,6 +32,10 @@ export function publishedCount(course: Course): number {
   return course.modules.filter((module) => module.published).length;
 }
 
+export function completionsForVersion(completions: Completion[], courseVersion: string): Completion[] {
+  return completions.filter((completion) => completion.courseVersion === courseVersion);
+}
+
 export function findNextIncomplete(course: Course, completedIds: ReadonlySet<string>): ItemManifest | null {
   for (const module of course.modules) {
     if (!module.published) continue;

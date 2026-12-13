@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { courseProgress, findNextIncomplete, itemState, testPassed } from './progress';
-import { remainingWeeks, totalWeeks } from './schedule';
+import { completionsForVersion, courseProgress, findNextIncomplete, itemState, testPassed } from './progress';
+import { endDate, remainingWeeks, totalWeeks } from './schedule';
 import { updateReview } from './reviews';
 import { renderMarkdown } from './markdown';
 import type { Course, ModuleManifest } from './types';
@@ -68,6 +68,15 @@ describe('progress', () => {
     const c = course(2);
     expect(findNextIncomplete(c, new Set(['01-01']))?.id).toBe('01-02');
   });
+
+  it('фильтрует зачёты по версии курса', () => {
+    const completions = [
+      { key: '1.0.0:01-01', itemId: '01-01', courseVersion: '1.0.0', completedAt: 1, method: 'auto' },
+      { key: '2.0.0:01-01', itemId: '01-01', courseVersion: '2.0.0', completedAt: 1, method: 'auto' },
+    ];
+    expect(completionsForVersion(completions, '1.0.0')).toHaveLength(1);
+    expect(completionsForVersion(completions, '2.0.0')[0].itemId).toBe('01-01');
+  });
 });
 
 describe('schedule', () => {
@@ -80,6 +89,28 @@ describe('schedule', () => {
   it('пересчитывает оставшиеся недели', () => {
     expect(remainingWeeks(0, 5)).toBe(64);
     expect(remainingWeeks(1, 8)).toBe(38);
+  });
+
+  it('финиш попадает на выбранный день недели', () => {
+    expect(endDate('2026-01-05', 0, 8, [1])?.getDay()).toBe(1);
+  });
+
+  it('без выбранных дней финиш считается по календарным неделям', () => {
+    const weeks = totalWeeks(8) as number;
+    const expected = new Date('2026-01-05T00:00:00').getTime() + (weeks - 1) * 7 * 24 * 60 * 60 * 1000;
+    expect(endDate('2026-01-05', 0, 8, [])?.getTime()).toBe(expected);
+  });
+
+  it('увеличение темпа сдвигает финиш раньше', () => {
+    const slow = endDate('2026-01-05', 0, 8, [1]) as Date;
+    const fast = endDate('2026-01-05', 0, 16, [1]) as Date;
+    expect(fast.getTime()).toBeLessThan(slow.getTime());
+  });
+
+  it('пройденные модули сдвигают финиш раньше', () => {
+    const none = endDate('2026-01-05', 0, 8, [1]) as Date;
+    const five = endDate('2026-01-05', 5, 8, [1]) as Date;
+    expect(five.getTime()).toBeLessThan(none.getTime());
   });
 });
 

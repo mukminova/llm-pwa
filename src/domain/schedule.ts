@@ -13,11 +13,25 @@ export function remainingWeeks(completedModules: number, hoursPerWeek: number): 
   return Math.ceil(remainingHours / hoursPerWeek);
 }
 
-export function endDate(startDate: string | null, completedModules: number, hoursPerWeek: number): Date | null {
-  const weeks = remainingWeeks(completedModules, hoursPerWeek);
-  if (!startDate || weeks === null) return null;
+export function endDate(startDate: string | null, completedModules: number, hoursPerWeek: number, days: number[]): Date | null {
+  if (!startDate || hoursPerWeek <= 0) return null;
+  const remainingHours = Math.max(0, TOTAL_HOURS - completedModules * MODULE_HOURS);
   const start = new Date(`${startDate}T00:00:00`);
-  return new Date(start.getTime() + (weeks - 1) * 7 * DAY_MS);
+  if (remainingHours === 0) return new Date(start);
+  if (!days.length) {
+    const weeks = Math.ceil(remainingHours / hoursPerWeek);
+    return new Date(start.getTime() + (weeks - 1) * 7 * DAY_MS);
+  }
+  const hoursPerDay = hoursPerWeek / days.length;
+  let studyDaysNeeded = Math.ceil(remainingHours / hoursPerDay);
+  const cursor = new Date(start);
+  while (true) {
+    if (days.includes(cursor.getDay())) {
+      studyDaysNeeded -= 1;
+      if (studyDaysNeeded === 0) return cursor;
+    }
+    cursor.setDate(cursor.getDate() + 1);
+  }
 }
 
 export function moduleWeekPlan(hoursPerWeek: number): { number: number; from: number; to: number }[] {
