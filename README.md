@@ -10,7 +10,6 @@
 эталонных решений лабораторных).
 
 ```bash
-cd /Users/a.gryaznova/work/llm-pwa
 npm install
 npm run dev
 ```
