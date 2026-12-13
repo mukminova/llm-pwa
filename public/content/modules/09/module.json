@@ -1,0 +1,25 @@
+{
+  "id": "09",
+  "title": "Transformer с нуля",
+  "subtitle": "Residual, нормализация и FFN · decoder-only и сдвиг целей · pretraining и валидация",
+  "published": true,
+  "weeks": [17, 18],
+  "minutes": 960,
+  "glossary": [
+    { "term": "residual", "definition": "Связь x + F(x), упрощающая протекание градиента." },
+    { "term": "LayerNorm", "definition": "Нормализация по признакам внутри одного примера." },
+    { "term": "FFN", "definition": "Двухслойная сеть после attention." },
+    { "term": "decoder-only", "definition": "Архитектура, где каждый токен видит только прошлые." },
+    { "term": "сдвиг целей", "definition": "Модель предсказывает следующий токен: входы и цели сдвинуты на один." }
+  ],
+  "sources": [
+    { "label": "Attention Is All You Need", "url": "https://arxiv.org/abs/1706.03762", "section": "Model Architecture", "note": "Оригинальный transformer." },
+    { "label": "Karpathy nanoGPT", "url": "https://github.com/karpathy/nanoGPT", "section": "model.py", "note": "Минимальный decoder-only GPT." }
+  ],
+  "commands": {
+    "macos": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install torch pytest",
+    "linux": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install torch pytest"
+  },
+  "resourceLimits": "CPU-пример; мини-GPT из двух блоков обучается на маленьком корпусе секунды."
+}
+

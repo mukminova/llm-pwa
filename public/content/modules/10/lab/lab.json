@@ -1,0 +1,23 @@
+{
+  "id": "10-04",
+  "kind": "lab",
+  "title": "Два декодера",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "decode.py", "path": "starter/decode.py", "kind": "code" },
+    { "name": "test_decode.py", "path": "starter/test_decode.py", "kind": "code" }
+  ],
+  "referencePath": "reference/decode.py",
+  "reportPrompt": "Опишите, как вы реализовали temperature, top-k и top-p и почему кеш не меняет последовательность.",
+  "expectedMarkers": ["cachematch:true", "ttftms:"],
+  "rubric": [
+    "CLI запускается командой python -m decode",
+    "Вывод содержит Cache match: True",
+    "Вывод содержит TTFT ms:",
+    "Greedy детерминирован, sampling воспроизводим при фиксированном seed",
+    "Заполнен отчёт"
+  ]
+}
+

@@ -1,0 +1,23 @@
+{
+  "id": "08-04",
+  "kind": "lab",
+  "title": "Вычисление attention",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "attention.py", "path": "starter/attention.py", "kind": "code" },
+    { "name": "test_attention.py", "path": "starter/test_attention.py", "kind": "code" }
+  ],
+  "referencePath": "reference/attention.py",
+  "reportPrompt": "Опишите, почему маска применяется до softmax и почему замена будущего токена не меняет ранний выход.",
+  "expectedMarkers": ["secondrow:3.7616", "futureweightzero:true", "rowssumtoone:true"],
+  "rubric": [
+    "CLI запускается командой python -m attention",
+    "Второй выход равен 3.7616",
+    "Вес будущей позиции равен нулю",
+    "Суммы строк весов равны 1",
+    "Заполнен отчёт"
+  ]
+}
+

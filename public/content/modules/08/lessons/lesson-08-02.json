@@ -1,0 +1,20 @@
+{
+  "id": "08-02",
+  "kind": "lesson",
+  "title": "Causal mask и padding mask",
+  "minutes": 120,
+  "markdownPath": "lesson-08-02.md",
+  "result": "Вы применяете causal и padding маски и объясняете, почему выход не меняется при замене будущего токена.",
+  "exercise": {
+    "prompt": "Causal mask запрещает токену смотреть на…",
+    "options": ["будущие токены", "прошлые токены", "pad-токены", "самого себя"],
+    "correctIndex": 0,
+    "hint": "Генерация идёт слева направо.",
+    "walkthrough": "При генерации токен знает только предыдущие. Causal mask зануляет веса будущих позиций."
+  },
+  "questions": [
+    { "prompt": "Padding mask исключает…", "options": ["pad-токены", "будущие токены", "частые токены", "первый токен"], "correctIndex": 0 },
+    { "prompt": "Куда в маску ставят −∞?", "options": ["в запрещённые скоры до softmax", "в веса после softmax", "в значения V", "в Q"], "correctIndex": 0 }
+  ]
+}
+

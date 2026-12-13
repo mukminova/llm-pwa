@@ -1,0 +1,20 @@
+{
+  "id": "06-03",
+  "kind": "lesson",
+  "title": "DataLoader, train/eval и checkpoint",
+  "minutes": 120,
+  "markdownPath": "lesson-06-03.md",
+  "result": "Вы организуете батчи, переключаете train/eval и сохраняете чекпоинт.",
+  "exercise": {
+    "prompt": "`model.eval()`…",
+    "options": ["отключает dropout/batch norm обучение", "ускоряет GPU", "сохраняет веса", "меняет оптимизатор"],
+    "correctIndex": 0,
+    "hint": "В eval модель ведёт себя детерминированно.",
+    "walkthrough": "eval отключает dropout и переводит batch norm в режим inference, чтобы оценка была стабильной."
+  },
+  "questions": [
+    { "prompt": "DataLoader нужен для…", "options": ["батчей и перемешивания", "сохранения модели", "визуализации", "логгирования"], "correctIndex": 0 },
+    { "prompt": "В checkpoint сохраняют…", "options": ["state_dict модели и оптимизатора", "только дату", "только лосс", "словарь"], "correctIndex": 0 }
+  ]
+}
+

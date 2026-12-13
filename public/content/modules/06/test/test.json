@@ -1,0 +1,70 @@
+{
+  "id": "06-05",
+  "kind": "test",
+  "title": "Итоговый тест модуля 06",
+  "minutes": 120,
+  "passThreshold": 0.8,
+  "questions": [
+    {
+      "prompt": "Что включает `requires_grad=True`?",
+      "options": [
+        { "text": "запись операций для autograd", "explanation": "Иначе градиенты не считаются." },
+        { "text": "ускорение тензора", "explanation": "Это не про скорость." },
+        { "text": "смену dtype", "explanation": "dtype задаётся отдельно." },
+        { "text": "транспонирование", "explanation": "Это другая операция." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "Для бинарной классификации берут…",
+      "options": [
+        { "text": "BCEWithLogitsLoss", "explanation": "Сигмоида + cross-entropy в одной функции." },
+        { "text": "MSE", "explanation": "MSE — для регрессии." },
+        { "text": "L1", "explanation": "L1 — тоже регрессионная." },
+        { "text": "без потерь", "explanation": "Потеря обязательна." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "MLP состоит из…",
+      "options": [
+        { "text": "линейных слоёв и нелинейностей", "explanation": "Linear + ReLU и т.п." },
+        { "text": "только attention", "explanation": "Это transformer." },
+        { "text": "только свёрток", "explanation": "Это CNN." },
+        { "text": "только эмбеддингов", "explanation": "Эмбеддинги — часть модели, но не вся." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "`model.eval()`…",
+      "options": [
+        { "text": "отключает dropout/batch norm обучение", "explanation": "Делает оценку детерминированной." },
+        { "text": "сохраняет модель", "explanation": "Сохранение — torch.save." },
+        { "text": "ускоряет GPU", "explanation": "Это не про скорость." },
+        { "text": "меняет оптимизатор", "explanation": "Оптимизатор не меняется." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "В checkpoint сохраняют…",
+      "options": [
+        { "text": "state_dict модели и оптимизатора", "explanation": "Для точного восстановления." },
+        { "text": "только loss", "explanation": "Loss недостаточно." },
+        { "text": "только дату", "explanation": "Дата не восстанавливает модель." },
+        { "text": "словарь", "explanation": "Словарь — про токенизацию." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "Что проверяют переобучением на 16 примерах?",
+      "options": [
+        { "text": "корректность цикла обучения", "explanation": "Модель должна запомнить маленький набор." },
+        { "text": "обобщение на новых данных", "explanation": "Это отдельная оценка." },
+        { "text": "скорость GPU", "explanation": "Не цель." },
+        { "text": "размер словаря", "explanation": "Не связано." }
+      ],
+      "correctIndex": 0
+    }
+  ]
+}
+

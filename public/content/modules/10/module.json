@@ -1,0 +1,23 @@
+{
+  "id": "10",
+  "title": "Генерация",
+  "subtitle": "Greedy и sampling · temperature, top-k и top-p · prefill, decode и KV-кеш",
+  "published": true,
+  "weeks": [19, 20],
+  "minutes": 960,
+  "glossary": [
+    { "term": "greedy", "definition": "На каждом шаге берём токен с максимальной вероятностью." },
+    { "term": "sampling", "definition": "Токен выбирается случайно из распределения; даёт разнообразие." },
+    { "term": "temperature", "definition": "Делит логиты перед softmax; выше — разнообразнее." },
+    { "term": "top-k", "definition": "Оставляем k самых вероятных токенов." },
+    { "term": "top-p", "definition": "Оставляем минимальный набор токенов с суммарной вероятностью p." },
+    { "term": "KV-кеш", "definition": "Кэш ключей и значений прошлых токенов, чтобы не пересчитывать их." }
+  ],
+  "sources": [
+    { "label": "Hugging Face LLM Course", "url": "https://huggingface.co/learn/llm-course/chapter1/3", "section": "Generation", "note": "Стратегии декодирования." },
+    { "label": "KV Cache explained", "url": "https://huggingface.co/blog/kv-cache-quantization", "section": "KV cache", "note": "Зачем и как кэшировать K и V." }
+  ],
+  "commands": { "macos": "python3 -m venv .venv && source .venv/bin/activate", "linux": "python3 -m venv .venv && source .venv/bin/activate" },
+  "resourceLimits": "Лабораторная считает декодирование на чистом Python на фиксированных логитах."
+}
+

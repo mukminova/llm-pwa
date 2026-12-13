@@ -1,0 +1,23 @@
+{
+  "id": "06-04",
+  "kind": "lab",
+  "title": "Переобучение маленькой сети",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "train.py", "path": "starter/train.py", "kind": "code" },
+    { "name": "test_train.py", "path": "starter/test_train.py", "kind": "code" }
+  ],
+  "referencePath": "reference/train.py",
+  "reportPrompt": "Опишите, как вы убедились, что цикл обучения корректен, и почему logits в eval совпадают после восстановления.",
+  "expectedMarkers": ["overfitok", "checkpointok", "evalmatchok"],
+  "rubric": [
+    "CLI запускается командой python -m train",
+    "Вывод содержит Overfit OK, Checkpoint OK и Eval match OK",
+    "Loss падает ниже 0.05 на 16 примерах",
+    "Checkpoint восстанавливает веса",
+    "Заполнен отчёт"
+  ]
+}
+

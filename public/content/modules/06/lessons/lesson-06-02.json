@@ -1,0 +1,20 @@
+{
+  "id": "06-02",
+  "kind": "lesson",
+  "title": "MLP и функции потерь",
+  "minutes": 120,
+  "markdownPath": "lesson-06-02.md",
+  "result": "Вы собираете маленький MLP и выбираете функцию потерь для задачи.",
+  "exercise": {
+    "prompt": "Для бинарной классификации обычно берут…",
+    "options": ["BCEWithLogitsLoss", "MSE", "L1", "без потерь"],
+    "correctIndex": 0,
+    "hint": "Логиты + сигмоида — это бинарная cross-entropy.",
+    "walkthrough": "BCEWithLogitsLoss объединяет сигмоиду и cross-entropy, что численно устойчивее."
+  },
+  "questions": [
+    { "prompt": "MLP состоит из…", "options": ["линейных слоёв и нелинейностей", "только свёрток", "только рекуррентных блоков", "только attention"], "correctIndex": 0 },
+    { "prompt": "Для многоклассовой классификации берут…", "options": ["CrossEntropyLoss", "MSE", "BCE", "L1"], "correctIndex": 0 }
+  ]
+}
+

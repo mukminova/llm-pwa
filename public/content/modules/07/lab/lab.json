@@ -1,0 +1,24 @@
+{
+  "id": "07-04",
+  "kind": "lab",
+  "title": "Байтовый BPE",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "corpus.txt", "path": "corpus.txt", "kind": "data" },
+    { "name": "bpe.py", "path": "starter/bpe.py", "kind": "code" },
+    { "name": "test_bpe.py", "path": "starter/test_bpe.py", "kind": "code" }
+  ],
+  "referencePath": "reference/bpe.py",
+  "reportPrompt": "Опишите, почему словарь хранит байты, а не строки, и как вы пересчитываете частоты после слияния.",
+  "expectedMarkers": ["roundtripok", "before:48", "after:19"],
+  "rubric": [
+    "CLI запускается командой python -m bpe corpus.txt 64",
+    "Вывод содержит Roundtrip OK, Before: 48 и After: 19",
+    "decode(encode(x)) == x для русского, XML, эмодзи и пустой строки",
+    "Число токенов после слияний меньше, чем байтов",
+    "Заполнен отчёт"
+  ]
+}
+

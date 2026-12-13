@@ -1,0 +1,23 @@
+{
+  "id": "09-04",
+  "kind": "lab",
+  "title": "Мини-GPT из двух блоков",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "gpt.py", "path": "starter/gpt.py", "kind": "code" },
+    { "name": "test_gpt.py", "path": "starter/test_gpt.py", "kind": "code" }
+  ],
+  "referencePath": "reference/gpt.py",
+  "reportPrompt": "Опишите, как вы реализовали causal-маску и сдвиг целей, и почему val loss считается честно.",
+  "expectedMarkers": ["labelshiftok", "checkpointok", "trainloss:", "valloss:"],
+  "rubric": [
+    "CLI запускается командой python -m gpt",
+    "Вывод содержит Label shift OK и Checkpoint OK",
+    "Train loss и Val loss конечны",
+    "Модель имеет causal-маску и два блока",
+    "Заполнен отчёт"
+  ]
+}
+

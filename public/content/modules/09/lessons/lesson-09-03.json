@@ -1,0 +1,20 @@
+{
+  "id": "09-03",
+  "kind": "lesson",
+  "title": "Pretraining и валидация",
+  "minutes": 120,
+  "markdownPath": "lesson-09-03.md",
+  "result": "Вы обучаете языковую модель на next-token prediction и следите за train/val кривыми.",
+  "exercise": {
+    "prompt": "Pretraining языковой модели — это…",
+    "options": ["next-token prediction на большом корпусе", "классификация", "разметка", "регрессия"],
+    "correctIndex": 0,
+    "hint": "Модель учится предсказывать следующее слово.",
+    "walkthrough": "Задача без разметки: предскажи следующий токен. Loss — cross-entropy, метрика — perplexity."
+  },
+  "questions": [
+    { "prompt": "Расхождение train/val кривых означает…", "options": ["переобучение", "недообучение", "хорошее обобщение", "ошибку в данных"], "correctIndex": 0 },
+    { "prompt": "Val loss нужен, чтобы…", "options": ["оценить обобщение", "ускорить обучение", "уменьшить модель", "сменить оптимизатор"], "correctIndex": 0 }
+  ]
+}
+

@@ -96,14 +96,14 @@
       "title": "PyTorch",
       "subtitle": "Тензоры и autograd · MLP и функции потерь · DataLoader и checkpoint",
       "minutes": 960,
-      "published": false,
+      "published": true,
       "prerequisites": ["05"],
       "items": [
-        {"id": "06-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Тензоры и autograd", "contentPath": null},
-        {"id": "06-02", "kind": "lesson", "required": true, "minutes": 120, "title": "MLP и функции потерь", "contentPath": null},
-        {"id": "06-03", "kind": "lesson", "required": true, "minutes": 120, "title": "DataLoader, train/eval и checkpoint", "contentPath": null},
-        {"id": "06-04", "kind": "lab", "required": true, "minutes": 480, "title": "Переобучение маленькой сети", "contentPath": null},
-        {"id": "06-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 06", "contentPath": null}
+        {"id": "06-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Тензоры и autograd", "contentPath": "lessons/lesson-06-01.json"},
+        {"id": "06-02", "kind": "lesson", "required": true, "minutes": 120, "title": "MLP и функции потерь", "contentPath": "lessons/lesson-06-02.json"},
+        {"id": "06-03", "kind": "lesson", "required": true, "minutes": 120, "title": "DataLoader, train/eval и checkpoint", "contentPath": "lessons/lesson-06-03.json"},
+        {"id": "06-04", "kind": "lab", "required": true, "minutes": 480, "title": "Переобучение маленькой сети", "contentPath": "lab/lab.json"},
+        {"id": "06-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 06", "contentPath": "test/test.json"}
       ]
     },
     {
@@ -113,14 +113,14 @@
       "title": "Токенизация",
       "subtitle": "Unicode и байты · BPE и словарь · embedding и батчи",
       "minutes": 960,
-      "published": false,
+      "published": true,
       "prerequisites": ["06"],
       "items": [
-        {"id": "07-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Unicode и байты", "contentPath": null},
-        {"id": "07-02", "kind": "lesson", "required": true, "minutes": 120, "title": "BPE и словарь", "contentPath": null},
-        {"id": "07-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Embedding lookup, padding и батчи", "contentPath": null},
-        {"id": "07-04", "kind": "lab", "required": true, "minutes": 480, "title": "Байтовый BPE", "contentPath": null},
-        {"id": "07-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 07", "contentPath": null}
+        {"id": "07-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Unicode и байты", "contentPath": "lessons/lesson-07-01.json"},
+        {"id": "07-02", "kind": "lesson", "required": true, "minutes": 120, "title": "BPE и словарь", "contentPath": "lessons/lesson-07-02.json"},
+        {"id": "07-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Embedding lookup, padding и батчи", "contentPath": "lessons/lesson-07-03.json"},
+        {"id": "07-04", "kind": "lab", "required": true, "minutes": 480, "title": "Байтовый BPE", "contentPath": "lab/lab.json"},
+        {"id": "07-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 07", "contentPath": "test/test.json"}
       ]
     },
     {
@@ -130,14 +130,14 @@
       "title": "Attention",
       "subtitle": "Q, K, V и масштабирование · маски · головы и позиции",
       "minutes": 960,
-      "published": false,
+      "published": true,
       "prerequisites": ["07"],
       "items": [
-        {"id": "08-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Q, K, V и масштабирование", "contentPath": null},
-        {"id": "08-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Causal mask и padding mask", "contentPath": null},
-        {"id": "08-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Несколько голов и позиционная информация", "contentPath": null},
-        {"id": "08-04", "kind": "lab", "required": true, "minutes": 480, "title": "Вычисление attention на бумаге и в PyTorch", "contentPath": null},
-        {"id": "08-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 08", "contentPath": null}
+        {"id": "08-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Q, K, V и масштабирование", "contentPath": "lessons/lesson-08-01.json"},
+        {"id": "08-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Causal mask и padding mask", "contentPath": "lessons/lesson-08-02.json"},
+        {"id": "08-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Несколько голов и позиционная информация", "contentPath": "lessons/lesson-08-03.json"},
+        {"id": "08-04", "kind": "lab", "required": true, "minutes": 480, "title": "Вычисление attention на бумаге и в PyTorch", "contentPath": "lab/lab.json"},
+        {"id": "08-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 08", "contentPath": "test/test.json"}
       ]
     },
     {
@@ -147,14 +147,14 @@
       "title": "Transformer с нуля",
       "subtitle": "Residual и FFN · decoder-only · pretraining и валидация",
       "minutes": 960,
-      "published": false,
+      "published": true,
       "prerequisites": ["08"],
       "items": [
-        {"id": "09-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Residual, нормализация и FFN", "contentPath": null},
-        {"id": "09-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Decoder-only и сдвиг целей", "contentPath": null},
-        {"id": "09-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Pretraining и валидация", "contentPath": null},
-        {"id": "09-04", "kind": "lab", "required": true, "minutes": 480, "title": "Мини-GPT из двух блоков", "contentPath": null},
-        {"id": "09-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 09", "contentPath": null}
+        {"id": "09-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Residual, нормализация и FFN", "contentPath": "lessons/lesson-09-01.json"},
+        {"id": "09-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Decoder-only и сдвиг целей", "contentPath": "lessons/lesson-09-02.json"},
+        {"id": "09-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Pretraining и валидация", "contentPath": "lessons/lesson-09-03.json"},
+        {"id": "09-04", "kind": "lab", "required": true, "minutes": 480, "title": "Мини-GPT из двух блоков", "contentPath": "lab/lab.json"},
+        {"id": "09-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 09", "contentPath": "test/test.json"}
       ]
     },
     {
@@ -164,14 +164,14 @@
       "title": "Генерация",
       "subtitle": "Greedy и sampling · temperature и top-k/top-p · KV-кеш",
       "minutes": 960,
-      "published": false,
+      "published": true,
       "prerequisites": ["09"],
       "items": [
-        {"id": "10-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Greedy и sampling", "contentPath": null},
-        {"id": "10-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Temperature, top-k и top-p", "contentPath": null},
-        {"id": "10-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Prefill, decode и KV-кеш", "contentPath": null},
-        {"id": "10-04", "kind": "lab", "required": true, "minutes": 480, "title": "Два декодера и KV-кеш", "contentPath": null},
-        {"id": "10-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 10", "contentPath": null}
+        {"id": "10-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Greedy и sampling", "contentPath": "lessons/lesson-10-01.json"},
+        {"id": "10-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Temperature, top-k и top-p", "contentPath": "lessons/lesson-10-02.json"},
+        {"id": "10-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Prefill, decode и KV-кеш", "contentPath": "lessons/lesson-10-03.json"},
+        {"id": "10-04", "kind": "lab", "required": true, "minutes": 480, "title": "Два декодера и KV-кеш", "contentPath": "lab/lab.json"},
+        {"id": "10-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 10", "contentPath": "test/test.json"}
       ]
     },
     {

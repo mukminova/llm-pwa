@@ -1,0 +1,70 @@
+{
+  "id": "09-05",
+  "kind": "test",
+  "title": "Итоговый тест модуля 09",
+  "minutes": 120,
+  "passThreshold": 0.8,
+  "questions": [
+    {
+      "prompt": "Residual-связь — это…",
+      "options": [
+        { "text": "x + F(x)", "explanation": "Короткий путь для градиента." },
+        { "text": "F(x)", "explanation": "Без входа." },
+        { "text": "x · F(x)", "explanation": "Это не сложение." },
+        { "text": "F(x) − x", "explanation": "Знак другой." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "LayerNorm нормализует…",
+      "options": [
+        { "text": "по признакам в одном примере", "explanation": "В отличие от BatchNorm." },
+        { "text": "по батчу", "explanation": "Это BatchNorm." },
+        { "text": "по слоям", "explanation": "Не по слоям." },
+        { "text": "по токенам словаря", "explanation": "Словарь не участвует." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "Decoder-only видит…",
+      "options": [
+        { "text": "только прошлые токены", "explanation": "Causal-маска." },
+        { "text": "всю последовательность", "explanation": "Это encoder." },
+        { "text": "только будущие", "explanation": "Будущее запрещено." },
+        { "text": "только первый токен", "explanation": "Все прошлые видны." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "Сдвиг целей означает, что…",
+      "options": [
+        { "text": "цели — последовательность, сдвинутая на один токен", "explanation": "Предсказываем следующий токен." },
+        { "text": "цели равны входам", "explanation": "Тогда модель копирует." },
+        { "text": "входы удаляются", "explanation": "Входы остаются." },
+        { "text": "метки не нужны", "explanation": "Цели нужны для loss." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "Pretraining языковой модели — это…",
+      "options": [
+        { "text": "next-token prediction", "explanation": "Без внешней разметки." },
+        { "text": "классификация", "explanation": "Это downstream-задача." },
+        { "text": "разметка данных", "explanation": "Разметка не нужна." },
+        { "text": "регрессия", "explanation": "Выход — распределение токенов." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "Расхождение train/val loss означает…",
+      "options": [
+        { "text": "переобучение", "explanation": "Val хуже train." },
+        { "text": "недообучение", "explanation": "Недообучение — оба высокие." },
+        { "text": "хорошее обобщение", "explanation": "Тогда val близок к train." },
+        { "text": "ошибку в данных", "explanation": "Не обязательно." }
+      ],
+      "correctIndex": 0
+    }
+  ]
+}
+

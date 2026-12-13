@@ -1,0 +1,22 @@
+{
+  "id": "07",
+  "title": "Токенизация",
+  "subtitle": "Unicode и байты · BPE и словарь · embedding lookup, padding и батчи",
+  "published": true,
+  "weeks": [13, 14],
+  "minutes": 960,
+  "glossary": [
+    { "term": "токен", "definition": "Единица текста, которую модель видит как число: байт, символ, подслово или слово." },
+    { "term": "BPE", "definition": "Byte Pair Encoding: итеративно сливает самую частую пару токенов в новый токен." },
+    { "term": "vocab", "definition": "Словарь токенов с индексами; размер определяет матрицу эмбеддингов." },
+    { "term": "embedding lookup", "definition": "Замена индекса токена на вектор из таблицы эмбеддингов." },
+    { "term": "padding", "definition": "Дополнение последовательностей до одной длины в батче." }
+  ],
+  "sources": [
+    { "label": "Hugging Face LLM Course", "url": "https://huggingface.co/learn/llm-course/chapter2/4", "section": "Tokenizers", "note": "Как работают токенизаторы." },
+    { "label": "Byte Pair Encoding", "url": "https://huggingface.co/learn/llm-course/chapter6/5", "section": "BPE", "note": "Разбор алгоритма BPE." }
+  ],
+  "commands": { "macos": "python3 -m venv .venv && source .venv/bin/activate", "linux": "python3 -m venv .venv && source .venv/bin/activate" },
+  "resourceLimits": "Лабораторная работает на стандартной библиотеке Python; корпус маленький и считается на CPU."
+}
+

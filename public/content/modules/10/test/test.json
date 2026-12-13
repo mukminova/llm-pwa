@@ -1,0 +1,70 @@
+{
+  "id": "10-05",
+  "kind": "test",
+  "title": "Итоговый тест модуля 10",
+  "minutes": 120,
+  "passThreshold": 0.8,
+  "questions": [
+    {
+      "prompt": "Greedy-декодирование выбирает…",
+      "options": [
+        { "text": "токен с максимальной вероятностью", "explanation": "argmax по распределению." },
+        { "text": "случайный токен", "explanation": "Это sampling." },
+        { "text": "самый редкий токен", "explanation": "Это не имеет смысла." },
+        { "text": "первый токен словаря", "explanation": "Порядок словаря не важен." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "Высокая temperature делает распределение…",
+      "options": [
+        { "text": "более плоским", "explanation": "Логиты делятся на T, различия сглаживаются." },
+        { "text": "более острым", "explanation": "Острее при T<1." },
+        { "text": "нулевым", "explanation": "Вероятности остаются ненулевыми." },
+        { "text": "не меняет", "explanation": "T влияет на распределение." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "Top-k оставляет…",
+      "options": [
+        { "text": "k самых вероятных токенов", "explanation": "Остальное обнуляется и перенормируется." },
+        { "text": "k первых токенов", "explanation": "Не по порядку словаря." },
+        { "text": "k редких токенов", "explanation": "Оставляют вероятные." },
+        { "text": "k случайных токенов", "explanation": "Это не random." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "Top-p оставляет…",
+      "options": [
+        { "text": "минимальный набор с суммарной вероятностью p", "explanation": "Nucleus sampling." },
+        { "text": "ровно p токенов", "explanation": "Число токенов не равно p." },
+        { "text": "первый токен", "explanation": "Это greedy." },
+        { "text": "все токены", "explanation": "Тогда фильтра нет." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "KV-кеш хранит…",
+      "options": [
+        { "text": "ключи и значения прошлых токенов", "explanation": "Чтобы decode не пересчитывал прошлое." },
+        { "text": "веса модели", "explanation": "Веса не в кеше." },
+        { "text": "словарь", "explanation": "Словарь не меняется." },
+        { "text": "функцию потерь", "explanation": "Потери не кэшируются." }
+      ],
+      "correctIndex": 0
+    },
+    {
+      "prompt": "Prefill — это…",
+      "options": [
+        { "text": "обработка всего промпта сразу", "explanation": "Заполняет KV-кеш." },
+        { "text": "генерация одного токена", "explanation": "Это decode." },
+        { "text": "обучение модели", "explanation": "Это inference-фаза." },
+        { "text": "сортировка токенов", "explanation": "Сортировка не нужна." }
+      ],
+      "correctIndex": 0
+    }
+  ]
+}
+

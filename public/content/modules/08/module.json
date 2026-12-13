@@ -1,0 +1,21 @@
+{
+  "id": "08",
+  "title": "Attention",
+  "subtitle": "Q, K, V и масштабирование · causal mask и padding mask · головы и позиции",
+  "published": true,
+  "weeks": [15, 16],
+  "minutes": 960,
+  "glossary": [
+    { "term": "attention", "definition": "Взвешенная сумма значений V с весами, зависящими от близости запроса Q к ключам K." },
+    { "term": "causal mask", "definition": "Маска, запрещающая токену смотреть на будущие токены." },
+    { "term": "padding mask", "definition": "Маска, исключающая pad-токены из внимания." },
+    { "term": "multi-head", "definition": "Несколько независимых attention в параллельных подпространствах." }
+  ],
+  "sources": [
+    { "label": "Attention Is All You Need", "url": "https://arxiv.org/abs/1706.03762", "section": "Scaled Dot-Product Attention", "note": "Первоисточник механизма." },
+    { "label": "The Illustrated Transformer", "url": "https://jalammar.github.io/illustrated-transformer/", "section": "Self-Attention", "note": "Интуиция и схемы." }
+  ],
+  "commands": { "macos": "python3 -m venv .venv && source .venv/bin/activate", "linux": "python3 -m venv .venv && source .venv/bin/activate" },
+  "resourceLimits": "Лабораторная считает attention на чистом Python для трёх токенов."
+}
+

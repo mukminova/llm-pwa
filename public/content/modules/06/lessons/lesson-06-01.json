@@ -1,0 +1,20 @@
+{
+  "id": "06-01",
+  "kind": "lesson",
+  "title": "Тензоры и autograd",
+  "minutes": 120,
+  "markdownPath": "lesson-06-01.md",
+  "result": "Вы создаёте тензор с requires_grad и объясняете, как autograd считает градиент.",
+  "exercise": {
+    "prompt": "Что делает `requires_grad=True`?",
+    "options": ["включает запись операций для градиента", "ускоряет тензор", "меняет dtype", "транспонирует"],
+    "correctIndex": 0,
+    "hint": "Autograd строит граф только для таких тензоров.",
+    "walkthrough": "С requires_grad PyTorch записывает операции в граф и при `.backward()` считает градиенты."
+  },
+  "questions": [
+    { "prompt": "Что вернёт `x.grad` после `x.backward()` для скалярного выхода?", "options": ["градиент выхода по x", "сам x", "None всегда", "форму"], "correctIndex": 0 },
+    { "prompt": "Тензор — это…", "options": ["многомерный массив с autograd", "только матрица 2×2", "число", "строка"], "correctIndex": 0 }
+  ]
+}
+

@@ -1,0 +1,25 @@
+{
+  "id": "06",
+  "title": "PyTorch",
+  "subtitle": "Тензоры и autograd · MLP и функции потерь · DataLoader, train/eval и checkpoint",
+  "published": true,
+  "weeks": [11, 12],
+  "minutes": 960,
+  "glossary": [
+    { "term": "тензор", "definition": "Многомерный массив с автоградиентом; аналог ndarray с графом вычислений." },
+    { "term": "autograd", "definition": "Автоматическое дифференцирование по графу операций." },
+    { "term": "MLP", "definition": "Многослойный перцептрон: линейные слои с нелинейностями." },
+    { "term": "train/eval", "definition": "Режимы, управляющие dropout и batch norm." },
+    { "term": "checkpoint", "definition": "Снимок весов и оптимизатора для восстановления." }
+  ],
+  "sources": [
+    { "label": "PyTorch Tutorials", "url": "https://pytorch.org/tutorials/beginner/basics/intro.html", "section": "Tensors, Autograd, Build the Neural Network", "note": "Официальное введение." },
+    { "label": "PyTorch Tutorials", "url": "https://pytorch.org/tutorials/beginner/basics/optimization_tutorial.html", "section": "Optimizing Model Parameters", "note": "Цикл обучения." }
+  ],
+  "commands": {
+    "macos": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install torch pytest",
+    "linux": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install torch pytest"
+  },
+  "resourceLimits": "CPU-примеры; PyTorch обязателен. Обучение мини-сети занимает секунды."
+}
+

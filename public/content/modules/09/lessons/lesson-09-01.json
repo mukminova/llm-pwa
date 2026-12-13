@@ -1,0 +1,20 @@
+{
+  "id": "09-01",
+  "kind": "lesson",
+  "title": "Residual, нормализация и FFN",
+  "minutes": 120,
+  "markdownPath": "lesson-09-01.md",
+  "result": "Вы объясняете роль residual-связей и LayerNorm в блоке transformer.",
+  "exercise": {
+    "prompt": "Residual-связь — это…",
+    "options": ["x + F(x)", "F(x)", "x · F(x)", "F(x) − x"],
+    "correctIndex": 0,
+    "hint": "Вход складывается с выходом подслоя.",
+    "walkthrough": "x + F(x) даёт градиенту короткий путь, поэтому глубокие сети обучаются."
+  },
+  "questions": [
+    { "prompt": "LayerNorm нормализует…", "options": ["по признакам в одном примере", "по батчу", "по слоям", "по токенам словаря"], "correctIndex": 0 },
+    { "prompt": "FFN — это…", "options": ["двухслойная сеть после attention", "функция активации", "нормализация", "маска"], "correctIndex": 0 }
+  ]
+}
+
