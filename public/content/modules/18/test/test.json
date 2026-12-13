@@ -1,0 +1,16 @@
+{
+  "id": "18-05",
+  "kind": "test",
+  "title": "Итоговый тест модуля 18",
+  "minutes": 120,
+  "passThreshold": 0.8,
+  "questions": [
+    { "prompt": "Inference API обычно принимает…", "options": [{"text":"промпт и параметры","explanation":"JSON запроса."},{"text":"веса модели","explanation":"Веса не передают."},{"text":"только токен","explanation":"Нет."},{"text":"словарь","explanation":"Нет."}], "correctIndex": 0 },
+    { "prompt": "Потоковая выдача отдаёт…", "options": [{"text":"токены по мере генерации","explanation":"SSE."},{"text":"весь ответ сразу","explanation":"Это не стриминг."},{"text":"только ошибки","explanation":"Нет."},{"text":"ничего","explanation":"Нет."}], "correctIndex": 0 },
+    { "prompt": "Для потока в WebFlux используют…", "options": [{"text":"Flux/SSE","explanation":"Реактивный поток."},{"text":"одну строку","explanation":"Нет."},{"text":"только WebSocket","explanation":"SSE тоже можно."},{"text":"файл","explanation":"Нет."}], "correctIndex": 0 },
+    { "prompt": "At-least-once требует…", "options": [{"text":"идемпотентный обработчик","explanation":"Повторы возможны."},{"text":"ровно один раз без усилий","explanation":"Это не гарантировано."},{"text":"потерю сообщений","explanation":"Нет."},{"text":"только ack","explanation":"Ack недостаточно."}], "correctIndex": 0 },
+    { "prompt": "Повторная индексация нужна после…", "options": [{"text":"изменения данных","explanation":"Индекс устаревает."},{"text":"каждого запроса","explanation":"Слишком часто."},{"text":"только деплоя","explanation":"Не только."},{"text":"ничего","explanation":"Нужна."}], "correctIndex": 0 },
+    { "prompt": "Отмена потока должна…", "options": [{"text":"прерывать генерацию на Python","explanation":"Не тратить ресурсы."},{"text":"игнорироваться","explanation":"Плохо."},{"text":"завершать сервер","explanation":"Нет."},{"text":"перезапускать модель","explanation":"Нет."}], "correctIndex": 0 }
+  ]
+}
+

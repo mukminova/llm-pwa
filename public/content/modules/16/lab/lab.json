@@ -1,0 +1,23 @@
+{
+  "id": "16-04",
+  "kind": "lab",
+  "title": "LoRA на крошечной модели",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "lora.py", "path": "starter/lora.py", "kind": "code" },
+    { "name": "test_lora.py", "path": "starter/test_lora.py", "kind": "code" }
+  ],
+  "referencePath": "reference/lora.py",
+  "reportPrompt": "Опишите, почему обучаются только A и B и как вы проверяете изменение выхода.",
+  "expectedMarkers": ["trainableparams:16", "adaptersavedok", "qualitychangedok"],
+  "rubric": [
+    "CLI запускается командой python -m lora",
+    "Обучаемых параметров меньше полного числа",
+    "Адаптер сохраняется",
+    "Выход меняется после обучения",
+    "Заполнен отчёт"
+  ]
+}
+

@@ -1,0 +1,23 @@
+{
+  "id": "19-04",
+  "kind": "lab",
+  "title": "Нагрузочный тест",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "ops.py", "path": "starter/ops.py", "kind": "code" },
+    { "name": "test_ops.py", "path": "starter/test_ops.py", "kind": "code" }
+  ],
+  "referencePath": "reference/ops.py",
+  "reportPrompt": "Опишите, как вы изолируете роли и что попадает в trace.",
+  "expectedMarkers": ["isolationok", "tracecleanok", "slook", "rollbackok"],
+  "rubric": [
+    "CLI запускается командой python -m ops",
+    "Роли изолированы до попадания текста в промпт",
+    "Trace не содержит содержимого документов",
+    "SLO проверен, откат описан",
+    "Заполнен отчёт"
+  ]
+}
+

@@ -1,0 +1,21 @@
+{
+  "id": "18",
+  "title": "JVM-интеграция",
+  "subtitle": "Python inference API · Spring Boot, Kotlin и потоковая выдача · Kafka, повторная индексация и миграции",
+  "published": true,
+  "weeks": [35, 36],
+  "minutes": 960,
+  "glossary": [
+    { "term": "inference API", "definition": "Сервис Python, отдающий предсказания по HTTP." },
+    { "term": "потоковая выдача", "definition": "SSE/stream, отдающий токены по мере генерации." },
+    { "term": "идемпотентность", "definition": "Повторная обработка не создаёт дубликатов." },
+    { "term": "повторная индексация", "definition": "Пересборка поискового индекса после изменения данных." }
+  ],
+  "sources": [
+    { "label": "Spring WebFlux", "url": "https://docs.spring.io/spring-framework/reference/web/webflux.html", "section": "Streaming", "note": "Потоковые ответы." },
+    { "label": "Kafka Docs", "url": "https://kafka.apache.org/documentation/", "section": "Delivery semantics", "note": "At-least-once и идемпотентность." }
+  ],
+  "commands": { "macos": "python3 -m venv .venv && source .venv/bin/activate", "linux": "python3 -m venv .venv && source .venv/bin/activate" },
+  "resourceLimits": "Лабораторная моделирует доставку и контракт ошибок на чистом Python; Compose/Kotlin описаны в README."
+}
+

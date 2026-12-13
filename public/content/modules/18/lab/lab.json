@@ -1,0 +1,23 @@
+{
+  "id": "18-04",
+  "kind": "lab",
+  "title": "Compose со сквозным запросом",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "delivery.py", "path": "starter/delivery.py", "kind": "code" },
+    { "name": "test_delivery.py", "path": "starter/test_delivery.py", "kind": "code" }
+  ],
+  "referencePath": "reference/delivery.py",
+  "reportPrompt": "Опишите, как вы гарантируете отсутствие дублей и какой контракт ошибок используете.",
+  "expectedMarkers": ["noduplicatesok", "cancelok", "unavailableok", "errorcontractok"],
+  "rubric": [
+    "CLI запускается командой python -m delivery",
+    "Повторная доставка не создаёт дубликатов",
+    "Отмена и недоступность модели обработаны",
+    "Ошибка имеет код и сообщение",
+    "Заполнен отчёт"
+  ]
+}
+

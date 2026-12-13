@@ -1,0 +1,23 @@
+{
+  "id": "20-04",
+  "kind": "lab",
+  "title": "Финальная оценка замороженной версии",
+  "minutes": 480,
+  "markdownPath": "lab.md",
+  "files": [
+    { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "final.py", "path": "starter/final.py", "kind": "code" },
+    { "name": "test_final.py", "path": "starter/test_final.py", "kind": "code" }
+  ],
+  "referencePath": "reference/final.py",
+  "reportPrompt": "Опишите, какие доли вы приводите с числителем и знаменателем и как оформляете ADR.",
+  "expectedMarkers": ["no-search:", "rag:", "adrok", "rubricok"],
+  "rubric": [
+    "CLI запускается командой python -m final",
+    "Доли приведены с числителем и знаменателем",
+    "Отказы посчитаны отдельно",
+    "ADR и рубрика заполнены",
+    "Заполнен отчёт"
+  ]
+}
+

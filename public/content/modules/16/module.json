@@ -1,0 +1,22 @@
+{
+  "id": "16",
+  "title": "Дообучение",
+  "subtitle": "Промпт, RAG или SFT · LoRA, QLoRA и маскирование loss · предпочтения и DPO",
+  "published": true,
+  "weeks": [31, 32],
+  "minutes": 960,
+  "glossary": [
+    { "term": "SFT", "definition": "Дообучение на размеченных парах запрос-ответ." },
+    { "term": "LoRA", "definition": "Низкоранговые адаптеры к весам вместо полного обучения." },
+    { "term": "QLoRA", "definition": "LoRA поверх квантизованных весов для экономии памяти." },
+    { "term": "DPO", "definition": "Обучение на предпочтениях без отдельной reward-модели." },
+    { "term": "маскирование loss", "definition": "Считать потерю только по ответу, а не по промпту." }
+  ],
+  "sources": [
+    { "label": "LoRA paper", "url": "https://arxiv.org/abs/2106.09685", "section": "Abstract", "note": "Оригинальный LoRA." },
+    { "label": "DPO paper", "url": "https://arxiv.org/abs/2305.18290", "section": "Abstract", "note": "Direct Preference Optimization." }
+  ],
+  "commands": { "macos": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install torch", "linux": "python3 -m venv .venv && source .venv/bin/activate && python3 -m pip install torch" },
+  "resourceLimits": "CPU-пример; LoRA на крошечной модели, torch обязателен."
+}
+

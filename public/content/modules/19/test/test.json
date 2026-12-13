@@ -1,0 +1,16 @@
+{
+  "id": "19-05",
+  "kind": "test",
+  "title": "Итоговый тест модуля 19",
+  "minutes": 120,
+  "passThreshold": 0.8,
+  "questions": [
+    { "prompt": "Недоверенный контекст — это…", "options": [{"text":"данные источников, которые не управляют системой","explanation":"Документы как данные."},{"text":"веса модели","explanation":"Нет."},{"text":"промпт разработчика","explanation":"Нет."},{"text":"словарь","explanation":"Нет."}], "correctIndex": 0 },
+    { "prompt": "Изоляция ролей проверяется…", "options": [{"text":"до попадания текста в промпт","explanation":"Раньше — безопаснее."},{"text":"после генерации","explanation":"Поздно."},{"text":"только в проде","explanation":"Нет."},{"text":"никогда","explanation":"Нужно."}], "correctIndex": 0 },
+    { "prompt": "Trace не должен содержать…", "options": [{"text":"содержимое документов","explanation":"Только метаданные."},{"text":"шаги","explanation":"Шаги нужны."},{"text":"время","explanation":"Время нужно."},{"text":"идентификаторы","explanation":"id нужны."}], "correctIndex": 0 },
+    { "prompt": "SLO — это…", "options": [{"text":"целевой уровень обслуживания","explanation":"p95, доступность."},{"text":"метрика точности","explanation":"Нет."},{"text":"размер модели","explanation":"Нет."},{"text":"словарь","explanation":"Нет."}], "correctIndex": 0 },
+    { "prompt": "Откат — это…", "options": [{"text":"возврат к предыдущей версии","explanation":"Откатываем релиз."},{"text":"обучение","explanation":"Нет."},{"text":"квантизация","explanation":"Нет."},{"text":"индексация","explanation":"Нет."}], "correctIndex": 0 },
+    { "prompt": "Prompt injection — это…", "options": [{"text":"атака через недоверенный текст","explanation":"Документ как команда."},{"text":"утечка памяти","explanation":"Нет."},{"text":"сбой сети","explanation":"Нет."},{"text":"токенизация","explanation":"Нет."}], "correctIndex": 0 }
+  ]
+}
+

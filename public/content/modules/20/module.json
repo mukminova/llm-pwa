@@ -1,0 +1,21 @@
+{
+  "id": "20",
+  "title": "Защита проекта",
+  "subtitle": "Воспроизводимая сборка · финальное сравнение · демонстрация и архитектурное ревью",
+  "published": true,
+  "weeks": [39, 40],
+  "minutes": 960,
+  "glossary": [
+    { "term": "воспроизводимость", "definition": "Фиксация версий, данных и команд для повторения результата." },
+    { "term": "финальное сравнение", "definition": "Оценка замороженной версии на закрытом test." },
+    { "term": "ADR", "definition": "Архитектурное решение с контекстом и последствиями." },
+    { "term": "рубрика защиты", "definition": "Критерии зачёта выпускной работы." }
+  ],
+  "sources": [
+    { "label": "ADR GitHub", "url": "https://adr.github.io/", "section": "Introduction", "note": "Формат архитектурных решений." },
+    { "label": "Reproducible research", "url": "https://en.wikipedia.org/wiki/Reproducibility", "section": "Overview", "note": "Принципы воспроизводимости." }
+  ],
+  "commands": { "macos": "python3 -m venv .venv && source .venv/bin/activate", "linux": "python3 -m venv .venv && source .venv/bin/activate" },
+  "resourceLimits": "Лабораторная собирает отчёт и ADR на чистом Python."
+}
+

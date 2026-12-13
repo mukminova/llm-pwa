@@ -1,0 +1,22 @@
+{
+  "id": "17",
+  "title": "Инференс",
+  "subtitle": "Память весов и KV · квантизация и точность · batching, очереди и backpressure",
+  "published": true,
+  "weeks": [33, 34],
+  "minutes": 960,
+  "glossary": [
+    { "term": "TTFT", "definition": "Время до первого токена." },
+    { "term": "tokens/s", "definition": "Скорость генерации после первого токена." },
+    { "term": "квантизация", "definition": "Снижение точности весов для экономии памяти." },
+    { "term": "backpressure", "definition": "Ограничение потока, когда потребитель не успевает." },
+    { "term": "batching", "definition": "Обработка нескольких запросов вместе для утилизации GPU." }
+  ],
+  "sources": [
+    { "label": "HF LLM Course", "url": "https://huggingface.co/learn/llm-course/chapter1/1", "section": "Inference", "note": "Основы инференса." },
+    { "label": "vLLM docs", "url": "https://docs.vllm.ai/", "section": "Serving", "note": "Batching и throughput." }
+  ],
+  "commands": { "macos": "python3 -m venv .venv && source .venv/bin/activate", "linux": "python3 -m venv .venv && source .venv/bin/activate" },
+  "resourceLimits": "Лабораторная моделирует нагрузку на чистом Python и оценивает память."
+}
+

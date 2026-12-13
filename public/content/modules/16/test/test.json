@@ -1,0 +1,16 @@
+{
+  "id": "16-05",
+  "kind": "test",
+  "title": "Итоговый тест модуля 16",
+  "minutes": 120,
+  "passThreshold": 0.8,
+  "questions": [
+    { "prompt": "Когда достаточно промпта без дообучения?", "options": [{"text":"формат задаётся примерами","explanation":"Few-shot дешевле SFT."},{"text":"данных много","explanation":"Много данных — аргумент за SFT."},{"text":"нужен новый язык","explanation":"Язык требует SFT."},{"text":"модель не знает домен","explanation":"Домен — аргумент за SFT/RAG."}], "correctIndex": 0 },
+    { "prompt": "RAG выбирают, когда…", "options": [{"text":"нужны актуальные факты","explanation":"Поиск по корпусу."},{"text":"нужно ускорить обучение","explanation":"RAG не обучение."},{"text":"нужен новый язык","explanation":"Не про язык."},{"text":"мало примеров","explanation":"Не связано."}], "correctIndex": 0 },
+    { "prompt": "LoRA обучает…", "options": [{"text":"низкоранговые адаптеры","explanation":"Только A и B."},{"text":"все веса","explanation":"Это full fine-tune."},{"text":"только эмбеддинги","explanation":"Не только."},{"text":"только head","explanation":"Не только head."}], "correctIndex": 0 },
+    { "prompt": "QLoRA — это…", "options": [{"text":"LoRA поверх квантизованных весов","explanation":"Экономит память."},{"text":"другое название LoRA","explanation":"Это отдельная техника."},{"text":"полное обучение","explanation":"Нет."},{"text":"токенизация","explanation":"Нет."}], "correctIndex": 0 },
+    { "prompt": "Маскирование loss нужно, чтобы…", "options": [{"text":"не учиться на промпте","explanation":"Потеря только по ответу."},{"text":"ускорить","explanation":"Не про скорость."},{"text":"сжать","explanation":"Нет."},{"text":"уменьшить словарь","explanation":"Нет."}], "correctIndex": 0 },
+    { "prompt": "DPO обучает на…", "options": [{"text":"парах выбранный/отклонённый","explanation":"Без reward-модели."},{"text":"только выбранном","explanation":"Нужны оба."},{"text":"только промпте","explanation":"Нужны ответы."},{"text":"наградах","explanation":"Это RLHF."}], "correctIndex": 0 }
+  ]
+}
+

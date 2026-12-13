@@ -1,0 +1,21 @@
+{
+  "id": "19",
+  "title": "Эксплуатация",
+  "subtitle": "Источники и недоверенный контекст · трассировка и стоимость · Gatling, SLO и откат",
+  "published": true,
+  "weeks": [37, 38],
+  "minutes": 960,
+  "glossary": [
+    { "term": "недоверенный контекст", "definition": "Данные источников, которые не должны управлять системой." },
+    { "term": "трассировка", "definition": "Запись шагов обработки без содержимого документов." },
+    { "term": "SLO", "definition": "Целевой уровень обслуживания, например p95." },
+    { "term": "откат", "definition": "Возврат к предыдущей версии." }
+  ],
+  "sources": [
+    { "label": "SRE Book", "url": "https://sre.google/sre-book/service-level-objectives/", "section": "SLO", "note": "Цели и бюджеты ошибок." },
+    { "label": "Gatling", "url": "https://gatling.io/docs/", "section": "Load testing", "note": "Нагрузочное тестирование." }
+  ],
+  "commands": { "macos": "python3 -m venv .venv && source .venv/bin/activate", "linux": "python3 -m venv .venv && source .venv/bin/activate" },
+  "resourceLimits": "Лабораторная моделирует роли, трассу и откат на чистом Python."
+}
+

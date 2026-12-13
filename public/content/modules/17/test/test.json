@@ -1,0 +1,16 @@
+{
+  "id": "17-05",
+  "kind": "test",
+  "title": "Итоговый тест модуля 17",
+  "minutes": 120,
+  "passThreshold": 0.8,
+  "questions": [
+    { "prompt": "Веса 7B fp16 ≈", "options": [{"text":"14 ГБ","explanation":"7e9×2 байта."},{"text":"7 ГБ","explanation":"int8."},{"text":"28 ГБ","explanation":"fp32."},{"text":"3.5 ГБ","explanation":"int4."}], "correctIndex": 0 },
+    { "prompt": "KV-кеш растёт с…", "options": [{"text":"длиной последовательности","explanation":"На токен на слой."},{"text":"только числом слоёв","explanation":"Не только."},{"text":"размером словаря","explanation":"Словарь не влияет."},{"text":"только батчем","explanation":"И батч тоже."}], "correctIndex": 0 },
+    { "prompt": "int8 весит на параметр…", "options": [{"text":"1 байт","explanation":"8 бит."},{"text":"2 байта","explanation":"fp16."},{"text":"4 байта","explanation":"fp32."},{"text":"0.5 байта","explanation":"int4."}], "correctIndex": 0 },
+    { "prompt": "Увеличение батча…", "options": [{"text":"повышает throughput до насыщения","explanation":"Затем выходит на плато."},{"text":"всегда ускоряет TTFT","explanation":"TTFT растёт."},{"text":"уменьшает память","explanation":"Память растёт."},{"text":"снижает p95","explanation":"p95 растёт."}], "correctIndex": 0 },
+    { "prompt": "Backpressure нужен, чтобы…", "options": [{"text":"не переполнить очередь","explanation":"Ограничиваем вход."},{"text":"ускорить модель","explanation":"Нет."},{"text":"сжать контекст","explanation":"Нет."},{"text":"удалить запросы","explanation":"Нет."}], "correctIndex": 0 },
+    { "prompt": "p95 — это…", "options": [{"text":"квантиль латентности","explanation":"95 % запросов быстрее."},{"text":"среднее","explanation":"Это mean."},{"text":"максимум","explanation":"Это max."},{"text":"минимум","explanation":"Это min."}], "correctIndex": 0 }
+  ]
+}
+

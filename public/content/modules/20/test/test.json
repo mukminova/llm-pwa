@@ -1,0 +1,16 @@
+{
+  "id": "20-05",
+  "kind": "test",
+  "title": "Итоговый тест модуля 20",
+  "minutes": 120,
+  "passThreshold": 0.8,
+  "questions": [
+    { "prompt": "Воспроизводимость требует…", "options": [{"text":"фиксации версий и данных","explanation":"Модель, корпус, seed."},{"text":"только кода","explanation":"Мало."},{"text":"только отчёта","explanation":"Мало."},{"text":"ничего","explanation":"Нужно."}], "correctIndex": 0 },
+    { "prompt": "Seed нужен, чтобы…", "options": [{"text":"воспроизвести случайность","explanation":"Детерминированность."},{"text":"ускорить","explanation":"Нет."},{"text":"сжать","explanation":"Нет."},{"text":"удалить","explanation":"Нет."}], "correctIndex": 0 },
+    { "prompt": "Финальную оценку проводят…", "options": [{"text":"один раз на замороженном test","explanation":"Test не трогаем."},{"text":"много раз на dev","explanation":"dev для подбора."},{"text":"на train","explanation":"Не честно."},{"text":"без протокола","explanation":"Протокол нужен."}], "correctIndex": 0 },
+    { "prompt": "Доли в отчёте указывают…", "options": [{"text":"числитель и знаменатель","explanation":"24/30."},{"text":"только процент","explanation":"Недостаточно."},{"text":"только числитель","explanation":"Нужен знаменатель."},{"text":"ничего","explanation":"Нужно."}], "correctIndex": 0 },
+    { "prompt": "ADR содержит…", "options": [{"text":"контекст, решение, последствия","explanation":"Стандарт ADR."},{"text":"только код","explanation":"Нет."},{"text":"только метрики","explanation":"Нет."},{"text":"только диаграмму","explanation":"Нет."}], "correctIndex": 0 },
+    { "prompt": "Демо должно…", "options": [{"text":"показать ключевой сценарий","explanation":"Вопрос→поиск→ответ."},{"text":"показать всё","explanation":"Не успеть."},{"text":"быть длинным","explanation":"Пять минут."},{"text":"скрыть ошибки","explanation":"Плохо."}], "correctIndex": 0 }
+  ]
+}
+
