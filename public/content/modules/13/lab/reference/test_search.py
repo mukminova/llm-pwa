@@ -1,28 +1,33 @@
 """Тесты эталонного решения."""
 
+import os
+
 import search
 
 
+def path():
+    return os.path.join(os.path.dirname(__file__), "..", "docs.jsonl")
+
+
 def test_corpus():
-    docs, queries, relevance, vectors = search.corpus()
-    assert len(docs) == 12 and len(queries) == 3
+    assert len(search.load_docs(path())) == 8
+
+
+def test_tfidf_dims():
+    docs = search.load_docs(path())
+    vectors, vocab = search.build_tfidf(docs)
+    assert all(len(vec) == len(vocab) for vec in vectors.values())
 
 
 def test_recall_range():
-    docs, queries, relevance, vectors = search.corpus()
-    ranked = search.lexical(docs, queries[0])
-    assert 0 <= search.recall_at_5(ranked, relevance[0]) <= 1
-
-
-def test_approx_not_worse_than_lexical():
-    docs, queries, relevance, vectors = search.corpus()
-    lex = sum(search.recall_at_5(search.lexical(docs, q), rel) for q, rel in zip(queries, relevance)) / 3
-    ap = sum(search.recall_at_5(search.approx(docs, q, vectors), rel) for q, rel in zip(queries, relevance)) / 3
-    assert ap >= lex
+    docs = search.load_docs(path())
+    vectors = search.build_tfidf(docs)
+    ranked = search.exact_topk(docs, "повторная доставка", vectors)
+    assert 0 <= search.recall_at_k(ranked, ["api-v1", "api-v2", "adr-001"]) <= 1
 
 
 if __name__ == "__main__":
-    for test in [test_corpus, test_recall_range, test_approx_not_worse_than_lexical]:
+    for test in [test_corpus, test_tfidf_dims, test_recall_range]:
         test()
         print(f"OK {test.__name__}")
     print("Пройдено тестов: 3")

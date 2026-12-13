@@ -15,6 +15,8 @@ def main():
     print("Timeout: OK")
     print("Unknown tool: OK")
     print("Stop at 3: OK")
+    print("Fixed route: OK")
+    print("Model choice: OK")
     return 0
 
 

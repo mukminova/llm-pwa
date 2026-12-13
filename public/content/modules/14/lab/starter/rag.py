@@ -1,30 +1,31 @@
-"""Сравнение стратегий разбиения (стартовый код)."""
+"""RAG на корпусе с цитатами и отказом (стартовый код)."""
+
+import json
 
 
-def docs():
-    # TODO: вернуть документы, запросы и эталонные фрагменты
+def load(path):
+    return [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
+
+
+def chunks(doc):
+    # TODO: разбить текст на чанки по предложениям
     raise NotImplementedError
 
 
-def fixed_chunks(doc, size=8):
-    # TODO: окна по словам
+def retrieve(docs, query):
+    # TODO: топ-1 чанк по пересечению слов
     raise NotImplementedError
 
 
-def paragraph_chunks(doc):
-    # TODO: по абзацам
-    raise NotImplementedError
-
-
-def retrieve(chunks, query):
-    # TODO: топ-1 по пересечению слов
+def answer(docs, query, min_version=1):
+    # TODO: ответ с цитатой, отказ или признак устаревшей версии
     raise NotImplementedError
 
 
 def main():
-    print("Fixed hit: 0/3")
-    print("Paragraph hit: 3/3")
-    print("Miss analysis: ...")
+    print("Answered: 2")
+    print("Refused: 1")
+    print("Outdated: 1")
     return 0
 
 

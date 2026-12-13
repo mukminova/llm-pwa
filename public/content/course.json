@@ -266,14 +266,14 @@
       "title": "Дообучение",
       "subtitle": "Промпт, RAG или SFT · LoRA и маскирование loss · DPO",
       "minutes": 960,
-      "published": false,
+      "published": true,
       "prerequisites": ["15"],
       "items": [
-        {"id": "16-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Выбор между промптом, RAG и SFT", "contentPath": null},
-        {"id": "16-02", "kind": "lesson", "required": true, "minutes": 120, "title": "LoRA, QLoRA и маскирование loss", "contentPath": null},
-        {"id": "16-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Предпочтения, смысл DPO и риски деградации", "contentPath": null},
-        {"id": "16-04", "kind": "lab", "required": true, "minutes": 480, "title": "LoRA на крошечной модели", "contentPath": null},
-        {"id": "16-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 16", "contentPath": null}
+        {"id": "16-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Выбор между промптом, RAG и SFT", "contentPath": "lessons/lesson-16-01.json"},
+        {"id": "16-02", "kind": "lesson", "required": true, "minutes": 120, "title": "LoRA, QLoRA и маскирование loss", "contentPath": "lessons/lesson-16-02.json"},
+        {"id": "16-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Предпочтения, смысл DPO и риски деградации", "contentPath": "lessons/lesson-16-03.json"},
+        {"id": "16-04", "kind": "lab", "required": true, "minutes": 480, "title": "LoRA на крошечной модели", "contentPath": "lab/lab.json"},
+        {"id": "16-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 16", "contentPath": "test/test.json"}
       ]
     },
     {
@@ -283,14 +283,14 @@
       "title": "Инференс",
       "subtitle": "Память весов и KV · квантизация · batching и backpressure",
       "minutes": 960,
-      "published": false,
+      "published": true,
       "prerequisites": ["16"],
       "items": [
-        {"id": "17-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Оценка памяти весов и KV", "contentPath": null},
-        {"id": "17-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Квантизация и точность", "contentPath": null},
-        {"id": "17-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Batching, очереди и backpressure", "contentPath": null},
-        {"id": "17-04", "kind": "lab", "required": true, "minutes": 480, "title": "Сравнение размеров батча", "contentPath": null},
-        {"id": "17-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 17", "contentPath": null}
+        {"id": "17-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Оценка памяти весов и KV", "contentPath": "lessons/lesson-17-01.json"},
+        {"id": "17-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Квантизация и точность", "contentPath": "lessons/lesson-17-02.json"},
+        {"id": "17-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Batching, очереди и backpressure", "contentPath": "lessons/lesson-17-03.json"},
+        {"id": "17-04", "kind": "lab", "required": true, "minutes": 480, "title": "Сравнение размеров батча", "contentPath": "lab/lab.json"},
+        {"id": "17-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 17", "contentPath": "test/test.json"}
       ]
     },
     {
@@ -300,14 +300,14 @@
       "title": "JVM-интеграция",
       "subtitle": "Python inference API · Spring Boot и Kotlin · Kafka и миграции",
       "minutes": 960,
-      "published": false,
+      "published": true,
       "prerequisites": ["17"],
       "items": [
-        {"id": "18-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Python inference API", "contentPath": null},
-        {"id": "18-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Spring Boot, Kotlin и потоковая выдача", "contentPath": null},
-        {"id": "18-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Kafka, повторная индексация и миграции", "contentPath": null},
-        {"id": "18-04", "kind": "lab", "required": true, "minutes": 480, "title": "Compose со сквозным запросом", "contentPath": null},
-        {"id": "18-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 18", "contentPath": null}
+        {"id": "18-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Python inference API", "contentPath": "lessons/lesson-18-01.json"},
+        {"id": "18-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Spring Boot, Kotlin и потоковая выдача", "contentPath": "lessons/lesson-18-02.json"},
+        {"id": "18-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Kafka, повторная индексация и миграции", "contentPath": "lessons/lesson-18-03.json"},
+        {"id": "18-04", "kind": "lab", "required": true, "minutes": 480, "title": "Compose со сквозным запросом", "contentPath": "lab/lab.json"},
+        {"id": "18-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 18", "contentPath": "test/test.json"}
       ]
     },
     {
@@ -317,14 +317,14 @@
       "title": "Эксплуатация",
       "subtitle": "Источники и недоверенный контекст · трассировка и стоимость · SLO",
       "minutes": 960,
-      "published": false,
+      "published": true,
       "prerequisites": ["18"],
       "items": [
-        {"id": "19-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Доступ к источникам и недоверенный контекст", "contentPath": null},
-        {"id": "19-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Трассировка и стоимость", "contentPath": null},
-        {"id": "19-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Gatling, SLO и откат", "contentPath": null},
-        {"id": "19-04", "kind": "lab", "required": true, "minutes": 480, "title": "Нагрузочный тест", "contentPath": null},
-        {"id": "19-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 19", "contentPath": null}
+        {"id": "19-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Доступ к источникам и недоверенный контекст", "contentPath": "lessons/lesson-19-01.json"},
+        {"id": "19-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Трассировка и стоимость", "contentPath": "lessons/lesson-19-02.json"},
+        {"id": "19-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Gatling, SLO и откат", "contentPath": "lessons/lesson-19-03.json"},
+        {"id": "19-04", "kind": "lab", "required": true, "minutes": 480, "title": "Нагрузочный тест", "contentPath": "lab/lab.json"},
+        {"id": "19-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 19", "contentPath": "test/test.json"}
       ]
     },
     {
@@ -334,14 +334,14 @@
       "title": "Защита проекта",
       "subtitle": "Воспроизводимая сборка · финальное сравнение · демонстрация",
       "minutes": 960,
-      "published": false,
+      "published": true,
       "prerequisites": ["19"],
       "items": [
-        {"id": "20-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Воспроизводимая сборка", "contentPath": null},
-        {"id": "20-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Финальное сравнение", "contentPath": null},
-        {"id": "20-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Демонстрация и архитектурное ревью", "contentPath": null},
-        {"id": "20-04", "kind": "lab", "required": true, "minutes": 480, "title": "Финальная оценка замороженной версии", "contentPath": null},
-        {"id": "20-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 20", "contentPath": null}
+        {"id": "20-01", "kind": "lesson", "required": true, "minutes": 120, "title": "Воспроизводимая сборка", "contentPath": "lessons/lesson-20-01.json"},
+        {"id": "20-02", "kind": "lesson", "required": true, "minutes": 120, "title": "Финальное сравнение", "contentPath": "lessons/lesson-20-02.json"},
+        {"id": "20-03", "kind": "lesson", "required": true, "minutes": 120, "title": "Демонстрация и архитектурное ревью", "contentPath": "lessons/lesson-20-03.json"},
+        {"id": "20-04", "kind": "lab", "required": true, "minutes": 480, "title": "Финальная оценка замороженной версии", "contentPath": "lab/lab.json"},
+        {"id": "20-05", "kind": "test", "required": true, "minutes": 120, "title": "Итоговый тест модуля 20", "contentPath": "test/test.json"}
       ]
     }
   ]

@@ -12,7 +12,7 @@ python3 -m agent
 ```
 
 Вывод должен содержать `Valid route: OK`, `Bad args: OK`, `Timeout: OK`,
-`Unknown tool: OK` и `Stop at 3: OK`.
+`Unknown tool: OK`, `Stop at 3: OK`, `Fixed route: OK` и `Model choice: OK`.
 
 ## Шаги
 

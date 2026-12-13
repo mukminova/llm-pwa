@@ -1,39 +1,50 @@
-"""Сравнение стратегий разбиения (эталон)."""
+"""RAG на корпусе с цитатами и отказом (эталон)."""
+
+import json
 
 
-def docs():
-    documents = [
-        "Сервис обрабатывает события и сохраняет результат.\nПри повторной доставке сервис возвращает тот же результат для одной версии документа.",
-        "Миграция схемы запускается отдельной задачей.\nМиграция выполняется отдельной Job до деплоя новой версии кода, чтобы откат был возможен.",
-        "Инцидент регистрируется в журнале с контекстом.\nИнцидент помечается версией API, на которой он возник, и сохраняется в журнале.",
-    ]
-    queries = ["какой результат возвращает повторная доставка", "когда миграция выполняется отдельной Job", "чем помечается инцидент"]
-    gold = ["тот же результат", "до деплоя", "версией API"]
-    return documents, queries, gold
+def load(path):
+    return [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
 
 
-def fixed_chunks(doc, size=8):
-    words = doc.split()
-    return [" ".join(words[i:i + size]) for i in range(0, len(words), size)]
+def chunks(doc):
+    return [part.strip() for part in doc["text"].split(". ") if part.strip()]
 
 
-def paragraph_chunks(doc):
-    return [part for part in doc.split("\n") if part.strip()]
+def retrieve(docs, query):
+    qt = set(query.lower().split())
+    best = None
+    best_score = -1
+    for doc in docs:
+        for chunk in chunks(doc):
+            score = len(qt & set(chunk.lower().split()))
+            if score > best_score:
+                best_score = score
+                best = (doc, chunk)
+    return best, best_score
 
 
-def retrieve(chunks, query):
-    qt = set(query.split())
-    return max(chunks, key=lambda chunk: len(qt & set(chunk.split())))
+def answer(docs, query, min_version=1):
+    (doc, chunk), score = retrieve(docs, query)
+    if score == 0:
+        return {"status": "refused", "text": "Недостаточно данных. Уточните вопрос."}
+    if doc["version"] < min_version:
+        return {"status": "outdated", "text": "Найден фрагмент устаревшей версии.", "citation": doc["id"]}
+    return {"status": "answered", "text": chunk, "citation": doc["id"]}
 
 
 def main():
-    documents, queries, gold = docs()
-    fixed_hit = sum(1 for doc, query, g in zip(documents, queries, gold) if g in retrieve(fixed_chunks(doc), query))
-    para_hit = sum(1 for doc, query, g in zip(documents, queries, gold) if g in retrieve(paragraph_chunks(doc), query))
-    print(f"Fixed hit: {fixed_hit}/3")
-    print(f"Paragraph hit: {para_hit}/3")
-    misses = [query for doc, query, g in zip(documents, queries, gold) if g not in retrieve(fixed_chunks(doc), query)]
-    print(f"Miss analysis: {', '.join(misses)}")
+    docs = load("docs.jsonl")
+    queries = [
+        ("что возвращает повторная доставка в версии 2", 2),
+        ("какой ключ дедупликации", 2),
+        ("какой курс доллара", 1),
+        ("что возвращает повторная доставка в версии 1", 2),
+    ]
+    results = [answer(docs, q, v) for q, v in queries]
+    print(f"Answered: {sum(1 for r in results if r['status'] == 'answered')}")
+    print(f"Refused: {sum(1 for r in results if r['status'] == 'refused')}")
+    print(f"Outdated: {sum(1 for r in results if r['status'] == 'outdated')}")
     return 0
 
 

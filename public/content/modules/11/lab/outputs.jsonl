@@ -1,21 +1,21 @@
-{"text":"инцидент api v1","expected_type":"incident","expected_version":1}
-{"text":"поиск api v1","expected_type":"search","expected_version":1}
-{"text":"миграция api v2","expected_type":"migration","expected_version":2}
-{"text":"инцидент api","expected_type":"incident","expected_version":null}
-{"text":"поиск api v2","expected_type":"search","expected_version":2}
-{"text":"миграция api v1","expected_type":"migration","expected_version":1}
-{"text":"инцидент api v2","expected_type":"incident","expected_version":2}
-{"text":"поиск api","expected_type":"search","expected_version":null}
-{"text":"миграция api v1","expected_type":"migration","expected_version":1}
-{"text":"инцидент api v1","expected_type":"incident","expected_version":1}
-{"text":"поиск api v2","expected_type":"search","expected_version":2}
-{"text":"миграция api","expected_type":"migration","expected_version":null}
-{"text":"инцидент api v1","expected_type":"incident","expected_version":1}
-{"text":"поиск api v1","expected_type":"search","expected_version":1}
-{"text":"миграция api v2","expected_type":"migration","expected_version":2}
-{"text":"инцидент api","expected_type":"incident","expected_version":null}
-{"text":"поиск api v2","expected_type":"search","expected_version":2}
-{"text":"миграция api v1","expected_type":"migration","expected_version":1}
-{"text":"инцидент api v2","expected_type":"incident","expected_version":2}
-{"text":"поиск api","expected_type":"search","expected_version":null}
+{"prompt":"A","output":"{\"type\":\"incident\",\"version\":1}","expected_type":"incident","expected_version":1}
+{"prompt":"A","output":"{\"type\":\"search\",\"version\":1}","expected_type":"search","expected_version":1}
+{"prompt":"A","output":"{\"type\":\"migration\",\"version\":2}","expected_type":"migration","expected_version":2}
+{"prompt":"A","output":"{\"type\":\"incident\",\"version\":null}","expected_type":"incident","expected_version":null}
+{"prompt":"A","output":"{\"type\":\"search\",\"version\":2}","expected_type":"search","expected_version":2}
+{"prompt":"A","output":"{\"type\":\"migration\",\"version\":1}","expected_type":"migration","expected_version":1}
+{"prompt":"A","output":"{\"type\":\"incident\",\"version\":2}","expected_type":"incident","expected_version":2}
+{"prompt":"A","output":"not json","expected_type":"search","expected_version":null}
+{"prompt":"A","output":"{\"type\":\"migration\",\"version\":1}","expected_type":"migration","expected_version":1}
+{"prompt":"A","output":"{\"type\":\"incident\",\"version\":1}","expected_type":"incident","expected_version":1}
+{"prompt":"B","output":"{\"event_type\":\"search\",\"api_version\":2}","expected_type":"search","expected_version":2}
+{"prompt":"B","output":"{\"event_type\":\"incident\",\"api_version\":1}","expected_type":"incident","expected_version":1}
+{"prompt":"B","output":"{\"event_type\":\"migration\",\"api_version\":2}","expected_type":"migration","expected_version":2}
+{"prompt":"B","output":"{\"event_type\":\"incident\"}","expected_type":"incident","expected_version":null}
+{"prompt":"B","output":"{\"event_type\":\"search\",\"api_version\":2}","expected_type":"search","expected_version":2}
+{"prompt":"B","output":"{\"event_type\":\"migration\",\"api_version\":1}","expected_type":"migration","expected_version":1}
+{"prompt":"B","output":"{\"event_type\":\"incident\",\"api_version\":2}","expected_type":"incident","expected_version":2}
+{"prompt":"B","output":"{\"event_type\":\"search\",\"api_version\":null}","expected_type":"search","expected_version":null}
+{"prompt":"B","output":"{\"event_type\":\"migration\",\"api_version\":1}","expected_type":"migration","expected_version":1}
+{"prompt":"B","output":"{\"event_type\":\"incident\",\"api_version\":1}","expected_type":"incident","expected_version":1}
 

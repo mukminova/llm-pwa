@@ -13,10 +13,11 @@
 Скачайте файлы ниже и реализуйте функции в `extract.py`:
 
 ```bash
-python3 -m extract outputs.jsonl
+python3 -m eval11 outputs.jsonl
 ```
 
-Вывод должен содержать `Valid JSON: 20/20`, `Type accuracy:` и `Version accuracy:`.
+Вывод должен содержать `Prompt A valid: 9/10`, `Prompt B valid: 10/10`,
+`Prompt A field acc: 0.90` и `Prompt B field acc: 1.00`.
 
 ## Шаги
 

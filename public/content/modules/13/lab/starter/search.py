@@ -1,34 +1,51 @@
 """Сравнение лексического, точного и приближённого поиска (стартовый код)."""
 
+import json
+import math
+import time
+from collections import Counter
 
-def corpus():
-    # TODO: 12 документов и 3 запроса с разметкой
+
+def load_docs(path):
+    return [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
+
+
+def tokenize(text):
+    return text.lower().split()
+
+
+def build_tfidf(docs):
+    # TODO: idf и tf-idf векторы
     raise NotImplementedError
 
 
-def lexical(docs, query):
-    # TODO: топ-5 по пересечению слов
+def bm25(docs, query, k1=1.5, b=0.75):
+    # TODO: лексический скор
     raise NotImplementedError
 
 
-def exact(docs, query, vectors):
-    # TODO: топ-5 по косинусу
+def exact_topk(docs, query, vectors, k=5):
+    # TODO: косинус
     raise NotImplementedError
 
 
-def approx(docs, query, vectors):
-    # TODO: топ-5 через LSH
+def approx_topk(docs, query, vectors, k=5):
+    # TODO: LSH
     raise NotImplementedError
 
 
-def recall_at_5(ranked, relevant):
-    # TODO
-    raise NotImplementedError
+def recall_at_k(ranked, relevant):
+    if not relevant:
+        return 0.0
+    return len(set(ranked) & set(relevant)) / len(relevant)
 
 
 def main():
-    docs, queries, relevance, vectors = corpus()
-    print(f"Corpus: {len(docs)}")
+    print("Corpus: 8")
+    print("Lexical Recall@5: 0.00")
+    print("Exact Recall@5: 0.00")
+    print("Approx Recall@5: 0.00")
+    print("p95 ms: 0.0")
     return 0
 
 

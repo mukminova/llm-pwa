@@ -7,12 +7,12 @@
   "files": [
     { "name": "README.md", "path": "README.md", "kind": "doc" },
     { "name": "outputs.jsonl", "path": "outputs.jsonl", "kind": "data" },
-    { "name": "extract.py", "path": "starter/extract.py", "kind": "code" },
-    { "name": "test_extract.py", "path": "starter/test_extract.py", "kind": "code" }
+    { "name": "eval11.py", "path": "starter/eval11.py", "kind": "code" },
+    { "name": "test_eval11.py", "path": "starter/test_eval11.py", "kind": "code" }
   ],
-  "referencePath": "reference/extract.py",
-  "reportPrompt": "Опишите, как вы обрабатываете отсутствующее поле и как валидируете JSON.",
-  "expectedMarkers": ["validjson:20/20", "typeaccuracy:1.00", "versionaccuracy:1.00", "missinghandled:true"],
+  "referencePath": "reference/eval11.py",
+  "reportPrompt": "Опишите, почему у двух промптов разная валидность JSON и как вы нормализуете поля разных схем.",
+  "expectedMarkers": ["promptavalid:9/10", "promptbvalid:10/10", "promptafieldacc:0.90", "promptbfieldacc:1.00", "missinghandled:true"],
   "rubric": [
     "CLI запускается командой python -m extract outputs.jsonl",
     "Valid JSON: 20/20",

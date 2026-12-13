@@ -6,12 +6,13 @@
   "markdownPath": "lab.md",
   "files": [
     { "name": "README.md", "path": "README.md", "kind": "doc" },
+    { "name": "docs.jsonl", "path": "docs.jsonl", "kind": "data" },
     { "name": "search.py", "path": "starter/search.py", "kind": "code" },
     { "name": "test_search.py", "path": "starter/test_search.py", "kind": "code" }
   ],
   "referencePath": "reference/search.py",
   "reportPrompt": "Опишите, где приближённый поиск может потерять документы и как вы это измерили.",
-  "expectedMarkers": ["corpus:12", "lexicalrecall@5:0.87", "exactrecall@5:0.93", "approxrecall@5:0.93"],
+  "expectedMarkers": ["corpus:8", "lexicalrecall@5:0.72", "exactrecall@5:0.72", "approxrecall@5:0.72", "p95ms:"],
   "rubric": [
     "CLI запускается командой python -m search",
     "Размер корпуса 12",

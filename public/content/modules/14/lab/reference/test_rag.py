@@ -1,22 +1,35 @@
 """Тесты эталонного решения."""
 
+import os
+
 import rag
 
 
-def test_paragraph_chunks_fewer():
-    documents, _, _ = rag.docs()
-    assert len(rag.paragraph_chunks(documents[0])) < len(rag.fixed_chunks(documents[0]))
+def path():
+    return os.path.join(os.path.dirname(__file__), "..", "docs.jsonl")
 
 
-def test_paragraph_finds_all():
-    documents, queries, gold = rag.docs()
-    hits = sum(1 for doc, query, g in zip(documents, queries, gold) if g in rag.retrieve(rag.paragraph_chunks(doc), query))
-    assert hits == 3
+def test_answer_with_citation():
+    docs = rag.load(path())
+    result = rag.answer(docs, "что возвращает повторная доставка в версии 2", 2)
+    assert result["status"] == "answered" and result["citation"] == "api-v2"
+
+
+def test_refusal():
+    docs = rag.load(path())
+    result = rag.answer(docs, "какой курс доллара", 1)
+    assert result["status"] == "refused"
+
+
+def test_outdated():
+    docs = rag.load(path())
+    result = rag.answer(docs, "что возвращает повторная доставка в версии 1", 2)
+    assert result["status"] == "outdated"
 
 
 if __name__ == "__main__":
-    for test in [test_paragraph_chunks_fewer, test_paragraph_finds_all]:
+    for test in [test_answer_with_citation, test_refusal, test_outdated]:
         test()
         print(f"OK {test.__name__}")
-    print("Пройдено тестов: 2")
+    print("Пройдено тестов: 3")
 

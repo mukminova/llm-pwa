@@ -1,15 +1,17 @@
 """Тесты лабораторной."""
 
+import os
+
 import rag
 
 
-def test_paragraph_chunks_fewer():
-    documents, _, _ = rag.docs()
-    assert len(rag.paragraph_chunks(documents[0])) < len(rag.fixed_chunks(documents[0]))
+def test_load():
+    path = os.path.join(os.path.dirname(__file__), "..", "docs.jsonl")
+    assert len(rag.load(path)) == 5
 
 
 if __name__ == "__main__":
-    test_paragraph_chunks_fewer()
-    print("OK test_paragraph_chunks_fewer")
+    test_load()
+    print("OK test_load")
     print("Пройдено тестов: 1")
 

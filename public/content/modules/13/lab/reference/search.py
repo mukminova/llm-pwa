@@ -1,38 +1,32 @@
 """Сравнение лексического, точного и приближённого поиска (эталон)."""
 
+import json
 import math
+import random
+import time
+from collections import Counter
 
 
-def corpus():
-    docs = [
-        "повтор доставка api",
-        "версия api повтор",
-        "доставка инцидент",
-        "инцидент api v2",
-        "миграция схема",
-        "миграция повтор",
-        "api версия поиск",
-        "поиск документация",
-        "документация api",
-        "повтор инцидент",
-        "схема миграция api",
-        "поиск api версия",
-    ]
-    queries = ["повтор api", "инцидент доставка", "миграция схема"]
-    relevance = [
-        [0, 1, 6, 8, 9],
-        [2, 3, 9],
-        [4, 5, 10],
-    ]
-    vocab = sorted({w for d in docs + queries for w in d.split()})
-    vectors = {d: one_hot(d, vocab) for d in docs}
-    qvec = {q: one_hot(q, vocab) for q in queries}
-    return docs, queries, relevance, (vectors, qvec, vocab)
+def load_docs(path):
+    return [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
 
 
-def one_hot(text, vocab):
-    toks = text.split()
-    return [1.0 if w in toks else 0.0 for w in vocab]
+def tokenize(text):
+    return text.lower().split()
+
+
+def build_tfidf(docs):
+    n = len(docs)
+    df = Counter()
+    for doc in docs:
+        for word in set(tokenize(doc["text"])):
+            df[word] += 1
+    idf = {word: math.log(n / df[word]) + 1 for word in df}
+    vectors = {}
+    for doc in docs:
+        tf = Counter(tokenize(doc["text"]))
+        vectors[doc["id"]] = [tf.get(word, 0) * idf[word] for word in sorted(idf)]
+    return vectors, sorted(idf)
 
 
 def cosine(a, b):
@@ -42,46 +36,91 @@ def cosine(a, b):
     return dot / (na * nb) if na and nb else 0.0
 
 
-def lexical(docs, query):
-    qt = set(query.split())
-    return sorted(range(len(docs)), key=lambda i: (-len(qt & set(docs[i].split())), i))[:5]
+def bm25(docs, query, k1=1.5, b=0.75):
+    n = len(docs)
+    q = tokenize(query)
+    lengths = [len(tokenize(doc["text"])) for doc in docs]
+    avg = sum(lengths) / n
+    df = Counter()
+    for doc in docs:
+        for word in set(tokenize(doc["text"])):
+            df[word] += 1
+    scores = []
+    for i, doc in enumerate(docs):
+        tf = Counter(tokenize(doc["text"]))
+        score = 0.0
+        for word in q:
+            if word not in df:
+                continue
+            idf = math.log((n - df[word] + 0.5) / (df[word] + 0.5) + 1)
+            f = tf[word]
+            score += idf * f * (k1 + 1) / (f + k1 * (1 - b + b * lengths[i] / avg))
+        scores.append((score, doc["id"]))
+    return [doc_id for _, doc_id in sorted(scores, key=lambda pair: (-pair[0], pair[1]))[:5]]
 
 
-def exact(docs, query, vectors):
-    vecs, qvec, _ = vectors
-    return sorted(range(len(docs)), key=lambda i: (-cosine(vecs[docs[i]], qvec[query]), i))[:5]
+def exact_topk(docs, query, vectors, k=5):
+    vecs, vocab = vectors
+    qvec = [0.0] * len(vocab)
+    for i, word in enumerate(vocab):
+        if word in query.lower().split():
+            qvec[i] = 1.0
+    return [doc["id"] for doc in sorted(docs, key=lambda d: (-cosine(vecs[d["id"]], qvec), d["id"]))[:k]]
 
 
-def approx(docs, query, vectors):
-    vecs, qvec, vocab = vectors
-    rng = __import__("random").Random(0)
-    planes = [[rng.gauss(0, 1) for _ in vocab] for _ in range(4)]
+def approx_topk(docs, query, vectors, k=5):
+    vecs, vocab = vectors
+    rng = random.Random(0)
+    planes = [[rng.gauss(0, 1) for _ in vocab] for _ in range(8)]
 
     def bucket(vec):
         return tuple(1 if sum(p * x for p, x in zip(plane, vec)) >= 0 else 0 for plane in planes)
 
-    qb = bucket(qvec[query])
-    candidates = [i for i, d in enumerate(docs) if bucket(vecs[d]) == qb]
-    if len(candidates) < 5:
-        candidates = list(range(len(docs)))
-    return sorted(candidates, key=lambda i: (-cosine(vecs[docs[i]], qvec[query]), i))[:5]
+    qvec = [0.0] * len(vocab)
+    for i, word in enumerate(vocab):
+        if word in query.lower().split():
+            qvec[i] = 1.0
+    qb = bucket(qvec)
+    candidates = [d for d in docs if bucket(vecs[d["id"]]) == qb]
+    if len(candidates) < k:
+        candidates = docs
+    return [d["id"] for d in sorted(candidates, key=lambda d: (-cosine(vecs[d["id"]], qvec), d["id"]))[:k]]
 
 
-def recall_at_5(ranked, relevant):
+def recall_at_k(ranked, relevant):
     if not relevant:
         return 0.0
     return len(set(ranked) & set(relevant)) / len(relevant)
 
 
+def p95(values):
+    values = sorted(values)
+    return values[min(len(values) - 1, int(math.ceil(0.95 * len(values)) - 1))]
+
+
 def main():
-    docs, queries, relevance, vectors = corpus()
-    lex = sum(recall_at_5(lexical(docs, q), rel) for q, rel in zip(queries, relevance)) / len(queries)
-    ex = sum(recall_at_5(exact(docs, q, vectors), rel) for q, rel in zip(queries, relevance)) / len(queries)
-    ap = sum(recall_at_5(approx(docs, q, vectors), rel) for q, rel in zip(queries, relevance)) / len(queries)
+    docs = load_docs("docs.jsonl")
+    vectors = build_tfidf(docs)
+    queries = {
+        "повторная доставка версия": ["api-v1", "api-v2", "adr-001", "inc-001"],
+        "миграция версия 2": ["migration", "api-v2", "inc-002"],
+        "ошибка валидации 422": ["api-v2", "migration"],
+    }
+    latencies = []
+    for query in queries:
+        started = time.perf_counter()
+        bm25(docs, query)
+        exact_topk(docs, query, vectors)
+        approx_topk(docs, query, vectors)
+        latencies.append((time.perf_counter() - started) * 1000)
+    lex = sum(recall_at_k(bm25(docs, q), rel) for q, rel in queries.items()) / len(queries)
+    ex = sum(recall_at_k(exact_topk(docs, q, vectors), rel) for q, rel in queries.items()) / len(queries)
+    ap = sum(recall_at_k(approx_topk(docs, q, vectors), rel) for q, rel in queries.items()) / len(queries)
     print(f"Corpus: {len(docs)}")
     print(f"Lexical Recall@5: {lex:.2f}")
     print(f"Exact Recall@5: {ex:.2f}")
     print(f"Approx Recall@5: {ap:.2f}")
+    print(f"p95 ms: {p95(latencies):.2f}")
     return 0
 
 

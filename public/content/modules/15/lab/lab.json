@@ -11,7 +11,7 @@
   ],
   "referencePath": "reference/agent.py",
   "reportPrompt": "Опишите, как вы обрабатываете ошибки инструментов и где останавливаете цикл агента.",
-  "expectedMarkers": ["validroute:ok", "badargs:ok", "timeout:ok", "unknowntool:ok", "stopat3:ok"],
+  "expectedMarkers": ["validroute:ok", "badargs:ok", "timeout:ok", "unknowntool:ok", "stopat3:ok", "fixedroute:ok", "modelchoice:ok"],
   "rubric": [
     "CLI запускается командой python -m agent",
     "Валидный маршрут отвечает",
