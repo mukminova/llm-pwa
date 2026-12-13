@@ -107,6 +107,29 @@ export function NotePanel({ itemId, content, bookmarked, onNote, onBookmark }: {
   onNote: (value: string) => void;
   onBookmark: () => void;
 }) {
+  const [saveError, setSaveError] = useState(false);
+  const [draftValue, setDraftValue] = useState(content);
+
+  const save = async (value: string) => {
+    setDraftValue(value);
+    try {
+      await onNote(value);
+      setSaveError(false);
+    } catch {
+      setSaveError(true);
+    }
+  };
+
+  const download = () => {
+    const blob = new Blob([draftValue], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = `заметка-${itemId}.txt`;
+    anchor.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <section className="note-panel" data-item={itemId}>
       <div className="note-panel-head">
@@ -117,10 +140,20 @@ export function NotePanel({ itemId, content, bookmarked, onNote, onBookmark }: {
       </div>
       <textarea
         className="field note-area"
-        defaultValue={content}
+        value={draftValue}
         placeholder="Личная заметка к этому элементу"
-        onBlur={(event) => onNote(event.currentTarget.value)}
+        onChange={(event) => setDraftValue(event.currentTarget.value)}
+        onBlur={(event) => void save(event.currentTarget.value)}
       />
+      {saveError && (
+        <div className="feedback err">
+          Не удалось сохранить заметку. Текст остался на экране.
+          <div className="data-actions">
+            <button className="btn" type="button" onClick={() => void save(draftValue)}>Повторить</button>
+            <button className="btn" type="button" onClick={download}>Скачать текст</button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

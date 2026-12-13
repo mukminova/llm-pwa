@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { useRegisterSW } from 'virtual:pwa-register/react';
 import { useAppState } from './state';
 import CoursePage from './pages/CoursePage';
 import ModulePage from './pages/ModulePage';
@@ -26,25 +27,17 @@ function Nav() {
 }
 
 function PwaBanner() {
-  const [needRefresh, setNeedRefresh] = useState(false);
-  const [offlineReady, setOfflineReady] = useState(false);
-
-  useEffect(() => {
-    const onRefresh = () => setNeedRefresh(true);
-    const onReady = () => setOfflineReady(true);
-    window.addEventListener('pwa-need-refresh', onRefresh);
-    window.addEventListener('pwa-offline-ready', onReady);
-    return () => {
-      window.removeEventListener('pwa-need-refresh', onRefresh);
-      window.removeEventListener('pwa-offline-ready', onReady);
-    };
-  }, []);
+  const {
+    needRefresh: [needRefresh],
+    offlineReady: [offlineReady, setOfflineReady],
+    updateServiceWorker,
+  } = useRegisterSW();
 
   if (needRefresh) {
     return (
       <div className="pwa-banner">
-        <span>Доступна новая версия приложения.</span>
-        <button className="btn" type="button" onClick={() => window.location.reload()}>Обновить</button>
+        <span>Доступна новая версия. Черновики сохраняются автоматически.</span>
+        <button className="btn" type="button" onClick={() => updateServiceWorker(true)}>Обновить</button>
       </div>
     );
   }
@@ -62,6 +55,18 @@ function PwaBanner() {
 export default function App() {
   const location = useLocation();
   const { error } = useAppState();
+  const [isOffline, setIsOffline] = useState(typeof navigator !== 'undefined' ? !navigator.onLine : false);
+
+  useEffect(() => {
+    const onOffline = () => setIsOffline(true);
+    const onOnline = () => setIsOffline(false);
+    window.addEventListener('offline', onOffline);
+    window.addEventListener('online', onOnline);
+    return () => {
+      window.removeEventListener('offline', onOffline);
+      window.removeEventListener('online', onOnline);
+    };
+  }, []);
 
   useEffect(() => {
     const match = location.pathname.match(/^\/modules\/(\d+)\/items\/(.+)$/);
@@ -103,6 +108,11 @@ export default function App() {
       <a className="skip-link" href="#main">К содержанию</a>
       <Nav />
       <PwaBanner />
+      {isOffline && (
+        <div className="pwa-banner">
+          <span>Вы офлайн. Черновики сохраняются локально; доступны загруженные офлайн-модули.</span>
+        </div>
+      )}
       <main id="main">
         <Routes>
           <Route path="/" element={<CoursePage />} />

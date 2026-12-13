@@ -13,26 +13,20 @@ test('урок 01-01 завершается и даёт 1 из 100', async ({ pa
 test('пять завершённых модулей дают ровно 25 %', async ({ page }) => {
   await page.goto('/course');
   await page.evaluate(async () => {
-    await new Promise<void>((resolve, reject) => {
-      const open = indexedDB.open('llm-pwa');
-      open.onsuccess = () => {
-        const tx = open.result.transaction('completions', 'readwrite');
-        const store = tx.objectStore('completions');
-        for (const module of ['01', '02', '03', '04', '05']) {
-          for (const suffix of ['01', '02', '03', '04', '05']) {
-            store.put({
-              key: `1.0.0:${module}-${suffix}`,
-              itemId: `${module}-${suffix}`,
-              courseVersion: '1.0.0',
-              completedAt: Date.now(),
-              method: 'e2e',
-            });
-          }
+    const db = (window as unknown as { __LLM_PWA_DB__?: { transaction: (mode: string, table: unknown, scope: () => Promise<void>) => Promise<unknown>; completions: { put: (value: unknown) => Promise<unknown> } } }).__LLM_PWA_DB__;
+    if (!db) throw new Error('test DB hook is not available');
+    await db.transaction('rw', db.completions, async () => {
+      for (const module of ['01', '02', '03', '04', '05']) {
+        for (const suffix of ['01', '02', '03', '04', '05']) {
+          await db.completions.put({
+            key: `1.0.0:${module}-${suffix}`,
+            itemId: `${module}-${suffix}`,
+            courseVersion: '1.0.0',
+            completedAt: Date.now(),
+            method: 'e2e',
+          });
         }
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject();
-      };
-      open.onerror = () => reject();
+      }
     });
   });
   await page.goto('/progress');
