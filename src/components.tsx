@@ -108,6 +108,7 @@ export function NotePanel({ itemId, content, bookmarked, onNote, onBookmark }: {
   onBookmark: () => void;
 }) {
   const [saveError, setSaveError] = useState(false);
+  const [saveErrorText, setSaveErrorText] = useState('');
   const [draftValue, setDraftValue] = useState(content);
 
   const save = async (value: string) => {
@@ -115,8 +116,11 @@ export function NotePanel({ itemId, content, bookmarked, onNote, onBookmark }: {
     try {
       await onNote(value);
       setSaveError(false);
-    } catch {
+    } catch (reason) {
       setSaveError(true);
+      setSaveErrorText(reason instanceof DOMException && reason.name === 'QuotaExceededError'
+        ? 'Превышена квота хранилища. Текст остался на экране.'
+        : 'Не удалось сохранить заметку. Текст остался на экране.');
     }
   };
 
@@ -147,7 +151,7 @@ export function NotePanel({ itemId, content, bookmarked, onNote, onBookmark }: {
       />
       {saveError && (
         <div className="feedback err">
-          Не удалось сохранить заметку. Текст остался на экране.
+          {saveErrorText}
           <div className="data-actions">
             <button className="btn" type="button" onClick={() => void save(draftValue)}>Повторить</button>
             <button className="btn" type="button" onClick={download}>Скачать текст</button>

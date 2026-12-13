@@ -29,6 +29,17 @@ export default defineConfig({
       workbox: {
         navigateFallback: '/index.html',
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json,md,jsonl,txt,py}'],
+        globIgnores: ['**/modules/0[2-9]/**', '**/modules/1[0-9]/**', '**/modules/20/**'],
+        runtimeCaching: [
+          {
+            urlPattern: /\/content\/modules\//,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'modules',
+              expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 90 },
+            },
+          },
+        ],
       },
     }),
   ],
