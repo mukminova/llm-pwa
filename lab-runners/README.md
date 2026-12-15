@@ -6,7 +6,7 @@
 
 - `compose.yml` — Python API + Kafka (опционально).
 - `inference/app.py` — FastAPI сервис с потоковой выдачей и контрактом ошибок.
-- `kotlin/AssistantController.kt` — WebFlux-контроллер со стримингом и отменой.
+- `kotlin/` — Spring Boot (WebFlux) приложение с контроллером, стримингом и отменой.
 - `gatling/AssistantSimulation.scala` — нагрузочный сценарий.
 
 ## Запуск
@@ -15,6 +15,9 @@
 cd lab-runners
 docker compose up --build
 ```
+
+Сборка Kotlin-образа скачивает Gradle-зависимости при первом запуске — нужен доступ к
+Maven Central.
 
 Проверка:
 
